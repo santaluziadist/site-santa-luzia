@@ -1,0 +1,11 @@
+{
+  "name": "site-santa-luzia",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "build": "node scripts/build-journey.cjs"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/linux-x64": "4.1.0"
+  }
+}
