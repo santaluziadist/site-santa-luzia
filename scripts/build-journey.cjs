@@ -1,0 +1,21 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const ffmpeg = require('@ffmpeg-installer/linux-x64').path || require.resolve('@ffmpeg-installer/linux-x64/ffmpeg');
+const root = path.resolve(__dirname, '..');
+const dist = path.join(root, 'dist');
+fs.rmSync(dist, { recursive: true, force: true });
+fs.mkdirSync(dist, { recursive: true });
+const exclude = new Set(['node_modules', 'dist', 'scripts', 'package.json', 'package-lock.json', 'vercel.json']);
+for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+  if (entry.name.startsWith('.') || exclude.has(entry.name)) continue;
+  fs.cpSync(path.join(root, entry.name), path.join(dist, entry.name), { recursive: true });
+}
+const source = path.join(root,'assets','3D_animation_of_nutritional_formula_ff3e5dc4.mp4');
+const target = path.join(dist,'assets','journey-frames');
+fs.mkdirSync(target, { recursive:true });
+const command = spawnSync(ffmpeg, ['-hide_banner','-loglevel','error','-i',source,'-an','-vf','fps=24,scale=432:768:flags=lanczos,tile=4x3','-frames:v','20','-q:v','3','-y',path.join(target,'sheet-%02d.jpg')], {stdio:'inherit'});
+if (command.status !== 0 || command.error) throw new Error('Unable to create journey frame atlas: '+ (command.error || command.status));
+const sheets = fs.readdirSync(target).filter(name => /^sheet-\d\d\.jpg$/.test(name));
+if(sheets.length !== 20) throw new Error('Expected 20 atlas sheets; found '+sheets.length);
+console.log('Journey: 240 frames, 20 atlas sheets, 24 fps.');
