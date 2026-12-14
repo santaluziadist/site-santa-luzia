@@ -1054,12 +1054,74 @@ html.journey-ready{
 .hero .showcase .product{transition:transform .68s cubic-bezier(.22,.61,.36,1),opacity .42s ease,filter .68s ease,width .68s ease,height .68s ease}
 @media(prefers-reduced-motion:reduce){.hero .showcase .product,.hero .showcase .product img{transition:none}}
 </style>
+<style id="hero-quality-pass">
+/* Approved hero composition; independent of the scroll-driven background. */
+.hero .showcase{--hero-card-width:215px;--hero-card-height:360px;--hero-side-offset:52%;--hero-side-scale:.71;--hero-motion:cubic-bezier(.22,.61,.36,1)}
+.hero .showcase .product:is(.center,.left,.right,.parked){
+  width:var(--hero-card-width);height:var(--hero-card-height);
+  transition:transform .62s var(--hero-motion),opacity .38s ease-out;
+  will-change:auto;filter:none;box-shadow:0 16px 38px rgba(19,46,90,.11);
+  transform-style:flat;background:#fff;
+}
+.hero .showcase .product img,.hero .showcase .product.center img{height:80%;object-position:center center;transition:none}
+.hero .showcase .product.center{transform:translate3d(0,0,0) scale(1);opacity:1;z-index:4}
+.hero .showcase .product.left{transform:translate3d(calc(-1 * var(--hero-side-offset)),16px,0) scale(var(--hero-side-scale));opacity:.78;z-index:2}
+.hero .showcase .product.right{transform:translate3d(var(--hero-side-offset),16px,0) scale(var(--hero-side-scale));opacity:.78;z-index:2}
+.hero .showcase .product.parked{transform:translate3d(var(--park-x,145%),16px,0) scale(.65);opacity:0;z-index:1}
+.hero .showcase .product-card{opacity:0;pointer-events:none;transition:opacity .20s ease-out;animation:none;transform:none;bottom:13px}
+.hero .showcase .center .product-card{opacity:1}
+.hero .showcase .glow{animation:none;opacity:.72}
+.hero .showcase .product:focus-visible,.hero-pause:focus-visible,.hero-menu-toggle:focus-visible,.hero .button:focus-visible{outline:2px solid #0759c8;outline-offset:4px}
+.hero-pause{position:absolute;z-index:8;bottom:0;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#536885;opacity:.68;cursor:pointer}
+.hero-pause:hover,.hero-pause:focus-visible{opacity:1;background:rgba(255,255,255,.75)}
+.hero-pause svg{width:14px;height:14px}
+.hero .showcase .pager{bottom:7px;left:calc(50% + 46px)}
+.hero .topbar .hero-menu-toggle{display:none}
+.hero .intro{color:#455974}
+.hero .hero-grid>div:first-child{animation:heroEnter .48s cubic-bezier(.22,.61,.36,1) both}
+@media(min-width:1200px){
+  .journey-ready .hero .hero-grid{grid-template-columns:minmax(0,1fr) var(--journey-slot) minmax(0,1fr);column-gap:clamp(14px,1.35vw,26px)}
+  .journey-ready .hero .hero-grid h1{font-size:clamp(45px,3.88vw,68px);line-height:1.055;text-wrap:balance}
+  .journey-ready .hero .intro{max-width:440px}
+  .journey-ready .hero .showcase{--hero-card-width:min(270px,63%);--hero-card-height:clamp(280px,calc(100dvh - 225px),400px);--hero-side-offset:55%;height:clamp(330px,calc(100dvh - 155px),500px)}
+  .journey-ready .hero .showcase .product:is(.center,.left,.right,.parked){width:var(--hero-card-width);height:var(--hero-card-height)}
+  .journey-ready .hero .showcase .product.left{transform:translate3d(calc(-1 * var(--hero-side-offset)),16px,0) scale(var(--hero-side-scale))}
+  .journey-ready .hero .showcase .product.right{transform:translate3d(var(--hero-side-offset),16px,0) scale(var(--hero-side-scale))}
+  .journey-ready .hero .showcase .product.center{transform:translate3d(0,0,0) scale(1)}
+}
+@media(min-width:901px) and (max-width:1199px){
+  .hero .showcase{--hero-card-width:245px;--hero-card-height:385px}
+  .journey-ready .hero .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px}
+  .journey-ready .hero .hero-grid h1{font-size:clamp(38px,4.2vw,52px)}
+}
+@media(max-width:900px){
+  .hero .topbar .hero-menu-toggle{display:grid;place-items:center;position:absolute;right:16px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(255,255,255,.80);backdrop-filter:blur(18px);color:var(--ink);pointer-events:auto;cursor:pointer}
+  .hero-menu-toggle svg{width:21px;height:21px}
+  .hero .topbar nav{display:none;position:absolute;top:60px;right:16px;left:auto;margin:0;padding:8px;max-width:calc(100vw - 32px);width:270px;border-radius:22px;background:rgba(255,255,255,.96);flex-direction:column;align-items:stretch;gap:2px;box-shadow:0 12px 38px rgba(26,66,125,.14)}
+  .hero .topbar nav[data-open="true"]{display:flex}
+  .hero .topbar nav a{min-height:44px;display:flex;align-items:center;padding:10px 15px;font-size:14px}
+  .journey-ready .hero .hero-grid{width:min(560px,calc(100% - 40px));text-align:center;gap:18px}
+  .journey-ready .hero .hero-grid h1{font-size:clamp(32px,7.7vw,48px);line-height:1.10;letter-spacing:-.045em;margin-inline:auto}
+  .journey-ready .hero .intro{font-size:16px;margin:17px auto 20px}
+  .hero .buttons{justify-content:center}
+  .hero .showcase{--hero-card-width:clamp(170px,48vw,245px);--hero-card-height:clamp(280px,80vw,390px);--hero-side-offset:52%;height:calc(var(--hero-card-height) + 54px);transform:none}
+  .hero .showcase .glow{max-width:100%}
+  .hero .showcase .product-card{left:12px;right:12px}
+  .hero .showcase .product-card .flavor{font-size:15px}
+}
+@media(max-width:380px){.hero .button{padding-inline:17px}.hero .buttons{gap:8px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero .hero-grid>div:first-child,.hero .showcase .product-card{animation:none;transition:none}
+  .hero .showcase .product:is(.center,.left,.right,.parked){transition:none}
+}
+</style>
 </head>
 <body>
   <main><section class="hero">
     <header class="topbar">
       <a class="brand" href="#inicio" aria-label="Santa Luzia Distribuidora"><img src="assets/santa-luzia-symbol.png" alt="" decoding="async"><span>Santa Luzia<small>Distribuidora</small></span></a>
-      <nav aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#empresa">A empresa</a><a href="#prova-social">Instituições</a><a href="#problema">Desafios e soluções</a><a href="#produtos">Produtos</a><a href="#faq">FAQ</a><a href="#contato">Contato</a></nav>
+      <button type="button" class="hero-menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="hero-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button><nav id="hero-nav" aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#empresa">A empresa</a><a href="#prova-social">Instituições</a><a href="#problema">Desafios e soluções</a><a href="#produtos">Produtos</a><a href="#faq">FAQ</a><a href="#contato">Contato</a></nav>
       
     </header>
     <div class="hero-atmosphere" aria-hidden="true">
@@ -1104,7 +1166,7 @@ html.journey-ready{
         <div class="glow"></div>
         <div class="product left"><img src="" alt="" decoding="async"></div><div class="product center"><img src="" alt="" decoding="async"><div class="product-card"><div class="topline"><span>EnergyZip</span><span id="volume">200 ml</span></div><div class="flavor" id="flavor">Baunilha</div><div class="benefits" id="benefits"></div></div></div><div class="product right"><img src="" alt="" decoding="async"></div>
         <button class="carousel-arrow prev" type="button" aria-label="Produto anterior">‹</button><button class="carousel-arrow next" type="button" aria-label="Próximo produto">›</button>
-        <div class="pager" aria-label="Escolha um produto"></div>
+        <div class="pager" aria-label="Escolha um produto"></div><button type="button" class="hero-pause" aria-label="Pausar carrossel" aria-pressed="false"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 4h3v12H6zM11 4h3v12h-3z"/></svg></button>
       </div>
     </section>
   </section>
@@ -1565,6 +1627,13 @@ html.journey-ready{
       {src:"assets/energyzip-morango.png",alt:"EnergyZip sabor morango",flavor:"Morango",benefits:["Vitamina C","Selênio + Zinco"]}
     ];
     const header=document.querySelector(".topbar");let lastScrollY=window.scrollY;window.addEventListener("scroll",()=>{const y=window.scrollY;if(y<=18){header.classList.remove("is-hidden")}else if(y>lastScrollY+5){header.classList.add("is-hidden")}else if(y<lastScrollY-5){header.classList.remove("is-hidden")}lastScrollY=y},{passive:true});
+    const menuToggle=header.querySelector(".hero-menu-toggle"),heroNav=header.querySelector("#hero-nav");
+    function setHeroMenu(open){heroNav.dataset.open=String(open);menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");}
+    menuToggle.addEventListener("click",()=>setHeroMenu(menuToggle.getAttribute("aria-expanded")!=="true"));
+    document.addEventListener("keydown",event=>{if(event.key==="Escape"&&menuToggle.getAttribute("aria-expanded")==="true"){setHeroMenu(false);menuToggle.focus();}});
+    document.addEventListener("click",event=>{if(!header.contains(event.target))setHeroMenu(false);});
+    heroNav.addEventListener("click",event=>{if(event.target.closest("a"))setHeroMenu(false);});
+    window.matchMedia("(min-width:901px)").addEventListener("change",()=>setHeroMenu(false));
     const navLinks=[...document.querySelectorAll(".topbar nav a[href^='#']")];
     const navTargets=navLinks.map(link=>document.querySelector(link.getAttribute("href"))).filter(Boolean);
     if(navTargets.length){
@@ -1581,7 +1650,7 @@ html.journey-ready{
     const heroShowcase=document.querySelector(".hero .showcase");
     const pager=heroShowcase.querySelector(".pager"),flavor=heroShowcase.querySelector("#flavor"),benefits=heroShowcase.querySelector("#benefits");
     const previous=heroShowcase.querySelector(".carousel-arrow.prev"),next=heroShowcase.querySelector(".carousel-arrow.next");
-    const productCard=heroShowcase.querySelector(".product-card");
+    const productCard=heroShowcase.querySelector(".product-card"),pauseButton=heroShowcase.querySelector(".hero-pause");
     const motionPreference=window.matchMedia("(prefers-reduced-motion: reduce)");
     const heroCards=[...heroShowcase.querySelectorAll(":scope > .product")];
     // Each product owns a permanent card. No asynchronous reassignment of images or metadata.
@@ -1590,13 +1659,17 @@ html.journey-ready{
       card.className="product parked";
       heroShowcase.insertBefore(card,previous);heroCards.push(card);
     }
-    let current=0,heroTimer=0,heroVisible=false,heroPaused=false;
+    let current=0,heroTimer=0,heroVisible=false,heroPaused=false,manualPause=false,hoverPause=false;
     const heroMod=n=>(n+products.length)%products.length;
     heroCards.forEach((card,i)=>{
       const img=card.querySelector("img");
       img.src=products[i].src;img.alt=products[i].alt;
       img.loading="eager";img.decoding="async";
       card.dataset.productIndex=String(i);
+      
+      const copy=card.querySelector(".product-card");
+      if(!copy){const label=productCard.cloneNode(true);label.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));card.append(label);}
+    
     });
     products.forEach((_,i)=>{
       const button=document.createElement("button");button.type="button";
@@ -1620,15 +1693,23 @@ html.journey-ready{
         card.className="product "+role;
         card.setAttribute("aria-hidden",role==="parked"?"true":"false");
       });
-      const active=products[current];heroCards[current].append(productCard);
-      flavor.textContent=active.flavor;
-      benefits.replaceChildren(...active.benefits.map(item=>{const span=document.createElement("span");span.textContent=item;return span;}));
+      heroCards.forEach((card,i)=>{
+        const copy=card.querySelector(".product-card");
+        const active=products[i];
+        copy.querySelector(".flavor").textContent=active.flavor;
+        copy.querySelector(".benefits").replaceChildren(...active.benefits.map(item=>{const span=document.createElement("span");span.textContent=item;return span;}));
+        copy.setAttribute("aria-hidden",String(i!==current));
+        const side=i!==current&&!card.classList.contains("parked");
+        card.tabIndex=side?0:-1;
+        if(side){card.setAttribute("role","button");card.setAttribute("aria-label","Mostrar "+active.alt);}
+        else{card.removeAttribute("role");card.removeAttribute("aria-label");}
+      });
       [...pager.children].forEach((button,i)=>{button.classList.toggle("active",i===current);button.setAttribute("aria-pressed",String(i===current));});
     }
     function scheduleHero(){
       clearTimeout(heroTimer);heroTimer=0;
-      if(document.hidden||!heroVisible||heroPaused||motionPreference.matches)return;
-      heroTimer=setTimeout(()=>{heroTimer=0;if(!document.hidden&&heroVisible&&!heroPaused)rotateCarousel(1);},5400);
+      if(document.hidden||!heroVisible||heroPaused||manualPause||hoverPause||motionPreference.matches)return;
+      heroTimer=setTimeout(()=>{heroTimer=0;if(!document.hidden&&heroVisible&&!heroPaused&&!manualPause&&!hoverPause&&!motionPreference.matches)rotateCarousel(1);},5400);
     }
     function goTo(index,manual=false){
       const target=heroMod(index);
@@ -1644,6 +1725,20 @@ html.journey-ready{
       const card=event.target.closest(".product");if(!card)return;
       if(card.classList.contains("left"))rotateCarousel(-1,true);
       else if(card.classList.contains("right"))rotateCarousel(1,true);
+    });
+    pauseButton.addEventListener("click",()=>{
+      manualPause=!manualPause;
+      pauseButton.setAttribute("aria-pressed",String(manualPause));
+      pauseButton.setAttribute("aria-label",manualPause?"Retomar carrossel":"Pausar carrossel");
+      pauseButton.querySelector("path").setAttribute("d",manualPause?"M7 4l9 6-9 6z":"M6 4h3v12H6zM11 4h3v12h-3z");
+      scheduleHero();
+    });
+    heroShowcase.addEventListener("pointerenter",event=>{if(event.pointerType==="mouse"){hoverPause=true;scheduleHero();}});
+    heroShowcase.addEventListener("pointerleave",()=>{hoverPause=false;scheduleHero();});
+    heroShowcase.addEventListener("keydown",event=>{
+      const card=event.target.closest(".product");
+      if(card&&(event.key==="Enter"||event.key===" ")){event.preventDefault();card.click();}
+      if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();rotateCarousel(event.key==="ArrowLeft"?-1:1,true);}
     });
     heroShowcase.addEventListener("focusin",()=>{heroPaused=true;scheduleHero();});
     heroShowcase.addEventListener("focusout",event=>{if(!heroShowcase.contains(event.relatedTarget)){heroPaused=false;scheduleHero();}});
