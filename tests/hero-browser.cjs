@@ -1,0 +1,61 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname,'../dist');
+const types={'.html':'text/html; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.js':'text/javascript','.css':'text/css','.mp4':'video/mp4'};
+const server=http.createServer((req,res)=>{
+  const name=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+  const file=path.resolve(root,'.'+(name==='/'?'/index.html':name));
+  if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}
+  res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');
+  fs.createReadStream(file).pipe(res);
+});
+(async()=>{
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const browser=await chromium.launch({headless:true});
+  const url='http://127.0.0.1:'+server.address().port;
+  try{
+    for(const width of [1440,1024,768,390]){
+      const page=await browser.newPage({viewport:{width,height:width<900?844:900}});
+      const errors=[];page.on('pageerror',e=>errors.push(e.message));
+      await page.goto(url,{waitUntil:'domcontentloaded'});
+      await page.waitForFunction(()=>document.documentElement.classList.contains('journey-ready'));
+      const snapshot=()=>page.evaluate(()=>[...document.querySelectorAll('.hero .showcase > .product')].map(x=>({role:x.className,src:x.querySelector('img').getAttribute('src'),flavor:x.querySelector('.flavor').textContent})));
+      const initial=await snapshot();assert.equal(initial.length,4);
+      const expected=initial.map(({src,flavor})=>({src,flavor}));
+      for(let i=0;i<12;i++){
+        await page.locator('.hero .showcase .carousel-arrow.next').evaluate(x=>x.click());
+        if(i%3===0)await page.locator('.hero .showcase .carousel-arrow.prev').evaluate(x=>x.click());
+        const state=await snapshot();
+        for(const role of ['center','left','right','parked'])assert.equal(state.filter(x=>x.role==='product '+role).length,1);
+        assert.deepEqual(state.map(({src,flavor})=>({src,flavor})),expected);
+      }
+      if(width<=900){
+        await page.locator('.hero-menu-toggle').click();
+        assert.equal(await page.locator('#hero-nav').isVisible(),true);
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('#hero-nav').isVisible(),false);
+      }
+      await page.locator('.hero-pause').evaluate(x=>x.click());
+      assert.equal(await page.locator('.hero-pause').getAttribute('aria-pressed'),'true');
+      const before=await snapshot();
+      await page.evaluate(()=>window.scrollTo({top:document.querySelector('main').offsetHeight/2,behavior:'instant'}));
+      await page.waitForTimeout(850);
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      await page.waitForTimeout(700);
+      assert.deepEqual(await snapshot(),before);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Horizontal overflow at '+width);
+      assert.deepEqual(errors,[]);
+      await page.screenshot({path:'hero-'+width+'.png'});
+      console.log('PASS '+width+'px: carousel roles, metadata, pause, scroll, mobile navigation and no page errors');
+      await page.close();
+    }
+    const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+    await page.goto(url,{waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('.journey-layer').isVisible(),false);
+    await page.close();
+    console.log('PASS reduced motion');
+  }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());
