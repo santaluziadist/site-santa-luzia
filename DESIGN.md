@@ -20,3 +20,8 @@ Escopo: site institucional. A versão em produção não deve ser alterada sem a
 - https://github.com/VoltAgent/awesome-claude-design e https://github.com/VoltAgent/awesome-design-md — referências, não copiar identidades.
 - Figma MCP para protótipos e componentes quando disponíveis; Playwright para testes reais; distinguir Playwright executável de MCP conectado.
 - Não tratar leitura de documentação como instalação ou execução de auditoria. Registrar evidências e limitações em cada entrega.
+
+## Refinamento do Hero
+- Indicadores discretos abaixo do produto; setas laterais ocultas mesmo em foco; manter teclado e pausa acessível.
+- Quadros na resolução nativa 720×1280, atlas de seis quadros e cache limitado.
+- Movimento ambiente suave nas camadas decorativas, com pausa e movimento reduzido. Vídeo central exclusivamente controlado pela rolagem.

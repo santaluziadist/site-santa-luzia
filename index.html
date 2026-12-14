@@ -1116,6 +1116,31 @@ html.journey-ready{
   .hero .showcase .product:is(.center,.left,.right,.parked){transition:none}
 }
 </style>
+<style id="hero-motion-polish">
+/* Scroll owns the video; only independent decorative layers move at rest. */
+.hero .showcase .carousel-arrow{display:none!important}
+.hero .showcase .pager,.hero .showcase:focus-within .pager{opacity:1;pointer-events:auto;left:50%;bottom:auto;top:calc(50% + var(--hero-card-height)/2 + 3px);transform:translateX(-50%);align-items:center;gap:3px;height:44px}
+.hero .showcase .pager button,.hero .showcase .pager button.active{width:25px;height:44px;padding:0;position:relative;background:transparent;border:0;border-radius:8px;transition:none}
+.hero .showcase .pager button::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:99px;transform:translate(-50%,-50%);background:#a7bbd4;transition:transform .24s ease,background .24s ease}
+.hero .showcase .pager button.active::after{background:#146ff4;transform:translate(-50%,-50%) scaleX(2.5)}
+.hero .showcase .pager button:hover::after{background:#146ff4}
+.hero .hero-pause{top:calc(50% + var(--hero-card-height)/2 + 3px);bottom:auto;left:calc(50% + 83px);opacity:.58}
+.hero .hero-pause:hover,.hero .hero-pause:focus-visible{opacity:1}
+.hero .hero-silk{width:106%;left:-3%;transform-origin:50% 100%;animation:heroSilkDrift 9s ease-in-out infinite alternate}
+.hero .hero-atmosphere::after{content:"";position:absolute;inset:-8%;background:radial-gradient(ellipse at 10% 85%,rgba(101,179,255,.14),transparent 40%),radial-gradient(ellipse at 89% 22%,rgba(255,255,255,.27),transparent 42%);animation:heroLightDrift 12s ease-in-out infinite alternate;pointer-events:none}
+.hero[data-ambient-paused="true"] .hero-silk,.hero[data-ambient-paused="true"] .hero-atmosphere::after{animation-play-state:paused}
+.hero .hero-grid>div:first-child{animation:none}
+.hero .hero-grid>div:first-child :is(.eyebrow,h1,.intro,.buttons){animation:heroReveal .62s cubic-bezier(.22,.61,.36,1) both}
+.hero .hero-grid>div:first-child h1{animation-delay:.06s}
+.hero .hero-grid>div:first-child .intro{animation-delay:.12s}
+.hero .hero-grid>div:first-child .buttons{animation-delay:.18s}
+.hero .showcase{animation:heroReveal .72s .08s cubic-bezier(.22,.61,.36,1) both}
+@keyframes heroReveal{from{opacity:0;translate:0 13px}to{opacity:1;translate:0 0}}
+@keyframes heroSilkDrift{from{transform:translate3d(-1%,2px,0) scaleY(.98)}to{transform:translate3d(1%,-9px,0) scaleY(1.035)}}
+@keyframes heroLightDrift{from{transform:translate3d(-1%,1%,0);opacity:.50}to{transform:translate3d(1%,-1%,0);opacity:1}}
+@media(max-width:900px){.hero .showcase .pager,.hero .showcase:focus-within .pager,.hero .hero-pause{top:calc(50% + var(--hero-card-height)/2 - 1px)}}
+@media(prefers-reduced-motion:reduce){.hero .hero-silk,.hero .hero-atmosphere::after,.hero .showcase,.hero .hero-grid>div:first-child :is(.eyebrow,h1,.intro,.buttons){animation:none}.hero .showcase .pager button::after{transition:none}}
+</style>
 </head>
 <body>
   <main><section class="hero">
@@ -1166,7 +1191,7 @@ html.journey-ready{
         <div class="glow"></div>
         <div class="product left"><img src="" alt="" decoding="async"></div><div class="product center"><img src="" alt="" decoding="async"><div class="product-card"><div class="topline"><span>EnergyZip</span><span id="volume">200 ml</span></div><div class="flavor" id="flavor">Baunilha</div><div class="benefits" id="benefits"></div></div></div><div class="product right"><img src="" alt="" decoding="async"></div>
         <button class="carousel-arrow prev" type="button" aria-label="Produto anterior">‹</button><button class="carousel-arrow next" type="button" aria-label="Próximo produto">›</button>
-        <div class="pager" aria-label="Escolha um produto"></div><button type="button" class="hero-pause" aria-label="Pausar carrossel" aria-pressed="false"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 4h3v12H6zM11 4h3v12h-3z"/></svg></button>
+        <div class="pager" aria-label="Escolha um produto"></div><button type="button" class="hero-pause" aria-label="Pausar animações automáticas do Hero" aria-pressed="false"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 4h3v12H6zM11 4h3v12h-3z"/></svg></button>
       </div>
     </section>
   </section>
@@ -1651,6 +1676,7 @@ html.journey-ready{
     const pager=heroShowcase.querySelector(".pager"),flavor=heroShowcase.querySelector("#flavor"),benefits=heroShowcase.querySelector("#benefits");
     const previous=heroShowcase.querySelector(".carousel-arrow.prev"),next=heroShowcase.querySelector(".carousel-arrow.next");
     const productCard=heroShowcase.querySelector(".product-card"),pauseButton=heroShowcase.querySelector(".hero-pause");
+    const heroRoot=heroShowcase.closest(".hero");
     const motionPreference=window.matchMedia("(prefers-reduced-motion: reduce)");
     const heroCards=[...heroShowcase.querySelectorAll(":scope > .product")];
     // Each product owns a permanent card. No asynchronous reassignment of images or metadata.
@@ -1708,6 +1734,7 @@ html.journey-ready{
     }
     function scheduleHero(){
       clearTimeout(heroTimer);heroTimer=0;
+      heroRoot.dataset.ambientPaused=String(document.hidden||!heroVisible||manualPause||motionPreference.matches);
       if(document.hidden||!heroVisible||heroPaused||manualPause||hoverPause||motionPreference.matches)return;
       heroTimer=setTimeout(()=>{heroTimer=0;if(!document.hidden&&heroVisible&&!heroPaused&&!manualPause&&!hoverPause&&!motionPreference.matches)rotateCarousel(1);},5400);
     }
@@ -1729,7 +1756,7 @@ html.journey-ready{
     pauseButton.addEventListener("click",()=>{
       manualPause=!manualPause;
       pauseButton.setAttribute("aria-pressed",String(manualPause));
-      pauseButton.setAttribute("aria-label",manualPause?"Retomar carrossel":"Pausar carrossel");
+      pauseButton.setAttribute("aria-label",manualPause?"Retomar animações automáticas do Hero":"Pausar animações automáticas do Hero");
       pauseButton.querySelector("path").setAttribute("d",manualPause?"M7 4l9 6-9 6z":"M6 4h3v12H6zM11 4h3v12h-3z");
       scheduleHero();
     });
@@ -2228,7 +2255,7 @@ html.journey-ready{
   const desktop=matchMedia('(min-width:1200px)');
   const layer=document.createElement('div');layer.className='journey-layer';layer.setAttribute('aria-hidden','true');
   const canvas=document.createElement('canvas');
-  const W=432,H=768,TOTAL=240,PER=12,SHEETS=20;
+  const W=720,H=1280,TOTAL=240,PER=6,SHEETS=40;
   canvas.width=W;canvas.height=H;layer.append(canvas);main.prepend(layer);
   const ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});if(!ctx)return;
   const frameCanvas=document.createElement('canvas');frameCanvas.width=W;frameCanvas.height=H;
@@ -2288,14 +2315,14 @@ html.journey-ready{
   const sheetFor=n=>clamp(Math.floor(n/PER),0,SHEETS-1);
   function getBlob(i){
     if(!blobs.has(i)){
-      const p=fetch('assets/journey-frames/sheet-'+String(i+1).padStart(2,'0')+'.jpg',{cache:'force-cache'})
+      const p=fetch('assets/journey-frames-hd/sheet-'+String(i+1).padStart(2,'0')+'.jpg',{cache:'force-cache'})
         .then(r=>{if(!r.ok)throw Error('Frame atlas '+r.status);return r.blob();});
       blobs.set(i,p);p.catch(()=>blobs.delete(i));
     }
     return blobs.get(i);
   }
   function trim(){
-    const keep=desktop.matches?7:4;
+    const keep=desktop.matches?5:4;
     const center=sheetFor(current),goal=sheetFor(target);
     const distance=i=>Math.min(Math.abs(i-center),Math.abs(i-goal));
     const candidates=[...decoded.keys()].sort((a,b)=>distance(b)-distance(a));
@@ -2325,7 +2352,7 @@ html.journey-ready{
     frameCtx.globalCompositeOperation='source-over';
     frameCtx.clearRect(0,0,W,H);
     frameCtx.filter='saturate(1.17) contrast(1.025)';
-    frameCtx.drawImage(img,(local%4)*W,Math.floor(local/4)*H,W,H,0,0,W,H);
+    frameCtx.drawImage(img,(local%2)*W,Math.floor(local/2)*H,W,H,0,0,W,H);
     frameCtx.filter='none';
     const fx=.5,fy=.5;
     const usable=viewportH-headerHeight;
@@ -2333,7 +2360,7 @@ html.journey-ready{
     const region=mobile?Math.min(370,Math.max(180,viewportH*.36)):usable;
     const scale=mobile?Math.min(viewportW*.94/W,region/H):Math.min(viewportW*.58/W,usable*1.28/H);
     const dw=W*scale,dh=H*scale;
-    const dx=viewportW/2-fx*dw;
+    const dx=viewportW/2-fx*dw-(desktop.matches?Math.min(38,viewportW*.025):0);
     // Center the first subject optically between the hero's two foreground columns.
     // Ease the offset away as the original sequence advances; no timing changes.
     const introProgress=clamp(frame/32,0,1);
@@ -2369,7 +2396,7 @@ html.journey-ready{
     const distance=target-current;
     current=Math.abs(distance)<.35?target:current+distance*(1-Math.exp(-dt/65));
     const desired=Math.round(current),i=sheetFor(desired),j=sheetFor(target);
-    for(const k of new Set([i,i-1,i+1,j,j-1,j+1]))decode(k).catch(()=>{});
+    for(const k of new Set([i,j,j+1,j-1]))decode(k).catch(()=>{});
     paint(desired);
     // The footer naturally covers the fixed background; no artificial fades.
     if(Math.abs(target-current)>.35) schedule(); else lastTime=0;
@@ -2377,7 +2404,8 @@ html.journey-ready{
   async function warm(){
     let next=0;
     const worker=async()=>{while(next<SHEETS&&active){const i=next++;try{await getBlob(i);}catch(e){}}};
-    await Promise.all([worker(),worker(),worker()]);
+    if(navigator.connection?.saveData)return;
+    await Promise.all([worker(),worker()]);
   }
   async function start(){
     if(started||reduced.matches)return;started=true;

@@ -24,10 +24,13 @@ const server=http.createServer((req,res)=>{
       await page.waitForFunction(()=>document.documentElement.classList.contains('journey-ready'));
       const snapshot=()=>page.evaluate(()=>[...document.querySelectorAll('.hero .showcase > .product')].map(x=>({role:x.className,src:x.querySelector('img').getAttribute('src'),flavor:x.querySelector('.flavor').textContent})));
       const initial=await snapshot();assert.equal(initial.length,4);
+      assert.equal(await page.locator('.hero .showcase .carousel-arrow.next').isVisible(),false);
+      assert.equal(await page.locator('.hero .showcase .pager').isVisible(),true);
+      assert.equal(await page.locator('.hero .showcase .pager button').count(),4);
       const expected=initial.map(({src,flavor})=>({src,flavor}));
       for(let i=0;i<12;i++){
-        await page.locator('.hero .showcase .carousel-arrow.next').evaluate(x=>x.click());
-        if(i%3===0)await page.locator('.hero .showcase .carousel-arrow.prev').evaluate(x=>x.click());
+        await page.locator('.hero .showcase .pager button').nth((i+1)%4).evaluate(x=>x.click());
+        if(i%3===0)await page.locator('.hero .showcase .pager button').nth(i%4).evaluate(x=>x.click());
         const state=await snapshot();
         for(const role of ['center','left','right','parked'])assert.equal(state.filter(x=>x.role==='product '+role).length,1);
         assert.deepEqual(state.map(({src,flavor})=>({src,flavor})),expected);
@@ -40,6 +43,7 @@ const server=http.createServer((req,res)=>{
       }
       await page.locator('.hero-pause').evaluate(x=>x.click());
       assert.equal(await page.locator('.hero-pause').getAttribute('aria-pressed'),'true');
+      assert.equal(await page.locator('.hero').getAttribute('data-ambient-paused'),'true');
       const before=await snapshot();
       await page.evaluate(()=>window.scrollTo({top:document.querySelector('main').offsetHeight/2,behavior:'instant'}));
       await page.waitForTimeout(850);
