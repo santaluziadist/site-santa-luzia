@@ -1006,6 +1006,48 @@ html.journey-ready{
 @media(prefers-reduced-motion:reduce){.journey-layer{display:none!important}}
 </style>
 
+<style id="hero-premium-refinement">
+/* Foreground layers are confined to the hero. The continuous video is unchanged. */
+.hero-atmosphere{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 0% 0%,rgba(125,185,246,.25),transparent 36%),radial-gradient(ellipse at 100% 12%,rgba(155,187,245,.18),transparent 38%),radial-gradient(ellipse at 0% 100%,rgba(113,178,247,.13),transparent 35%),radial-gradient(ellipse at 100% 100%,rgba(127,175,242,.12),transparent 35%)}
+.hero-silk{display:block;position:absolute;bottom:-1px;left:0;width:100%;height:clamp(135px,24vh,275px);overflow:visible}
+.hero-grid h1 em{color:inherit;font-style:normal}
+.hero .topbar{top:clamp(12px,2vh,22px);left:0;right:0;width:100%;height:64px;padding:0 clamp(24px,3.4vw,64px);background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+.hero .topbar .brand{position:absolute;left:clamp(24px,3.4vw,64px);top:50%;transform:translateY(-50%);pointer-events:auto;flex:none}
+.hero .topbar nav{display:flex;align-items:center;justify-content:center;gap:clamp(2px,.75vw,13px);margin:0 auto;padding:9px 14px;min-height:58px;width:max-content;max-width:100%;border:1px solid rgba(255,255,255,.89);border-radius:999px;background:rgba(255,255,255,.58);backdrop-filter:blur(24px) saturate(1.25);-webkit-backdrop-filter:blur(24px) saturate(1.25);box-shadow:0 12px 38px rgba(26,66,125,.11),inset 0 1px 0 rgba(255,255,255,.9);pointer-events:auto}
+.hero .topbar nav a{white-space:nowrap;padding:10px clamp(9px,1vw,15px);font-size:clamp(12px,1vw,14px)}
+.hero .topbar nav a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hero .topbar .brand:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:8px}
+.hero .showcase .carousel-arrow,.hero .showcase .pager{opacity:0;pointer-events:none;transition:opacity .22s ease}
+.hero .showcase:focus-within .carousel-arrow,.hero .showcase:focus-within .pager{opacity:1;pointer-events:auto}
+.hero .showcase .carousel-arrow:focus-visible,.hero .showcase .pager button:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.hero .showcase .product{cursor:pointer}
+.hero .showcase .product.center{background:rgba(255,255,255,.94)}
+.hero .showcase .product.left,.hero .showcase .product.right{background:rgba(255,255,255,.86)}
+@media(min-width:1200px){
+  .journey-ready main>.hero{min-height:100dvh;padding-top:94px;padding-bottom:0}
+  .journey-ready .hero .hero-grid{width:min(1580px,calc(100% - clamp(64px,7.4vw,120px)));min-height:calc(100dvh - 94px);padding:16px 0 24px;column-gap:clamp(10px,1.1vw,24px);align-items:center}
+  .journey-ready .hero .hero-grid>div:first-child{align-self:center}
+  .journey-ready .hero .hero-grid h1{font-size:clamp(39px,3.45vw,64px);letter-spacing:-.055em;line-height:1.06;text-wrap:balance}
+  .journey-ready .hero .intro{margin-top:22px;margin-bottom:27px;font-size:clamp(15px,1.2vw,18px)}
+  .journey-ready .hero .showcase{height:clamp(350px,calc(100dvh - 140px),550px);overflow:visible}
+  .journey-ready .hero .showcase .product.center{width:min(330px,72%);height:clamp(315px,calc(100dvh - 185px),470px);transform:translate3d(0,0,0)}
+  .journey-ready .hero .showcase .product.left,.journey-ready .hero .showcase .product.right{height:clamp(225px,calc((100dvh - 185px)*.70),335px)}
+  .journey-ready .hero .showcase .product.left{transform:translate3d(-70%,20px,-70px) scale(.92) rotateY(10deg)}
+  .journey-ready .hero .showcase .product.right{transform:translate3d(70%,20px,-70px) scale(.92) rotateY(-10deg)}
+}
+@media(min-width:901px) and (max-width:1279px){
+  .hero .topbar nav{margin-left:auto;margin-right:0;gap:2px;padding:7px 9px}
+  .hero .topbar nav a{padding:10px 9px;font-size:12px}
+}
+@media(max-width:900px){
+  .hero .topbar{top:10px;height:50px;padding:0 16px}
+  .hero .topbar .brand{left:16px;background:rgba(255,255,255,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.85);border-radius:999px;padding:7px 13px;box-shadow:0 6px 20px rgba(30,70,115,.07)}
+  .hero .topbar .brand img{width:29px;height:29px}
+  .hero .topbar nav{display:none}
+  .hero-silk{height:170px}
+}
+@media(prefers-reduced-motion:reduce){.hero .showcase .carousel-arrow,.hero .showcase .pager{transition:none}}
+</style>
 </head>
 <body>
   <main><section class="hero">
@@ -1014,6 +1056,36 @@ html.journey-ready{
       <nav aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#empresa">A empresa</a><a href="#prova-social">Instituições</a><a href="#problema">Desafios e soluções</a><a href="#produtos">Produtos</a><a href="#faq">FAQ</a><a href="#contato">Contato</a></nav>
       
     </header>
+    <div class="hero-atmosphere" aria-hidden="true">
+      <svg class="hero-silk" viewBox="0 0 1600 300" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <linearGradient id="heroSilkFront" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color="#eaf4ff" stop-opacity=".45"/>
+            <stop offset=".26" stop-color="#b6d8ff" stop-opacity=".58"/>
+            <stop offset=".48" stop-color="#f6faff" stop-opacity=".78"/>
+            <stop offset=".68" stop-color="#d0e5ff" stop-opacity=".46"/>
+            <stop offset="1" stop-color="#84b8f2" stop-opacity=".60"/>
+          </linearGradient>
+          <linearGradient id="heroSilkBack" x1="0" y1=".15" x2="1" y2=".8">
+            <stop offset="0" stop-color="#c2dfff" stop-opacity=".64"/>
+            <stop offset=".45" stop-color="#eef6ff" stop-opacity=".24"/>
+            <stop offset="1" stop-color="#9dc9fa" stop-opacity=".52"/>
+          </linearGradient>
+          <linearGradient id="heroSilkEdge" x1="0" y1="0" x2="1" y2=".2">
+            <stop offset="0" stop-color="#fff" stop-opacity=".5"/>
+            <stop offset=".3" stop-color="#fff" stop-opacity=".94"/>
+            <stop offset=".65" stop-color="#fff" stop-opacity=".27"/>
+            <stop offset="1" stop-color="#fff" stop-opacity=".94"/>
+          </linearGradient>
+          <filter id="heroSilkSoft" x="-.2" y="-.3" width="1.4" height="1.6"><feGaussianBlur stdDeviation="9"/></filter>
+        </defs>
+        <path d="M-60 128 C 184 62 330 187 535 249 S 867 300 1082 254 S 1402 55 1660 91 L1660 320 H-60Z" fill="url(#heroSilkBack)" filter="url(#heroSilkSoft)"/>
+        <path d="M-40 157 C 181 101 333 223 561 280 S 950 300 1124 239 S 1421 100 1640 109 L1640 310 H-40Z" fill="url(#heroSilkFront)"/>
+        <path d="M-40 157 C 181 101 333 223 561 280 S 950 300 1124 239 S 1421 100 1640 109" fill="none" stroke="url(#heroSilkEdge)" stroke-width="3.2"/>
+        <path d="M-30 203 C 176 144 361 265 598 298 S 1012 291 1195 219 S 1480 162 1630 131" fill="none" stroke="white" stroke-opacity=".56" stroke-width="12" filter="url(#heroSilkSoft)"/>
+        <path d="M-30 205 C 176 144 361 265 598 298 S 1012 291 1195 219 S 1480 162 1630 131" fill="none" stroke="url(#heroSilkEdge)" stroke-width="1.6"/>
+      </svg>
+    </div>
     <section class="hero-grid" id="inicio">
       <div>
         <p class="eyebrow">Nutrição que transforma</p>
@@ -1564,6 +1636,7 @@ html.journey-ready{
       for(let i=0;i<steps;i++)await rotateCarousel(direction,manual&&i===steps-1);
     };
     previous.onclick=()=>rotateCarousel(-1,true);next.onclick=()=>rotateCarousel(1,true);
+    document.querySelector(".hero .showcase").addEventListener("click",event=>{const card=event.target.closest(".product");if(!card)return;if(card.classList.contains("left"))rotateCarousel(-1,true);else if(card.classList.contains("right"))rotateCarousel(1,true);});
     initCarousel();timer=setInterval(()=>rotateCarousel(1),5400);
     const aboutSection=document.querySelector(".about-section");
     if(aboutSection){
