@@ -1,0 +1,22 @@
+# Santa Luzia — Design e qualidade (V2.0)
+Escopo: site institucional. A versão em produção não deve ser alterada sem aprovação.
+## Decisões do usuário
+- Identidade azul e branca, tipografia, textos, fotografias e produtos originais; refinamento não significa redesign.
+- Hero: texto maior à esquerda, vídeo central protagonista, carrossel menor à direita. Título inteiro em azul-marinho, sem destaque cromático em “cada momento”. Logo separada no canto superior esquerdo; menu central flutuante, arredondado e translúcido.
+- Ondas e reflexos azuis são camadas independentes do vídeo, atrás do conteúdo. O fundo preenche a tela pela extensão das cores, sem esticar o objeto central.
+- Uma animação contínua original de 10 s, 240 quadros, com progresso linear reversível pela rolagem, sem mapeamento forçado por seção. Não alterar o vídeo sem autorização.
+- Ajustar uma seção de cada vez; aprovar Hero antes de seguir para Quem somos. Branch de prévia: plan-scroll-video.
+## Critérios técnicos
+- Preservar hierarquia, contraste, imagens reais, espaçamento e consistência de componentes.
+- Priorizar transform/opacity em animações; estado e dados devem mudar juntos. Testar interrupções rápidas, retorno de aba e navegação fora da área visível.
+- Oferecer controle de pausa, teclado, foco visível, navegação móvel e alternativas para movimento reduzido.
+- Validar desktop e mobile (1440, 1024, 768, 390 px), sem transbordamento horizontal, console sem erros relevantes; conferir screenshots e scroll.
+## Referências de trabalho (consultar conforme tarefa)
+- https://github.com/emilkowalski/skills — engenharia de animações, performance e interrupções.
+- https://github.com/pbakaus/impeccable — crítica, auditoria, refinamento, responsividade.
+- https://github.com/Leonxlnx/taste-skill — direção de arte e consistência; a narrativa animada aprovada é exceção deliberada ao padrão da skill.
+- https://github.com/nextlevelbuilder/ui-ux-pro-max-skill — UX, tokens, hierarquia, acessibilidade.
+- https://github.com/kylezantos/design-motion-principles — movimento contextual e auditoria.
+- https://github.com/VoltAgent/awesome-claude-design e https://github.com/VoltAgent/awesome-design-md — referências, não copiar identidades.
+- Figma MCP para protótipos e componentes quando disponíveis; Playwright para testes reais; distinguir Playwright executável de MCP conectado.
+- Não tratar leitura de documentação como instalação ou execução de auditoria. Registrar evidências e limitações em cada entrega.
