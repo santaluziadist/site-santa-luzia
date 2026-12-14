@@ -931,9 +931,10 @@ html.journey-ready{
   --journey-slot:min(30vw,calc((100dvh - var(--journey-header) - 18px)*.5625));
   --journey-gap:clamp(15px,1.7vw,26px);
 }
-.journey-ready main{position:relative;isolation:isolate;background:#fff}
-.journey-ready .journey-layer{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:linear-gradient(90deg,#fbfdff 0%,#fff 25%,#fff 75%,#fbfdff 100%);transition:opacity .16s linear}
-.journey-ready .journey-layer canvas{display:block;position:absolute;left:50%;top:calc(var(--journey-header) + (100dvh - var(--journey-header))/2);transform:translate(-50%,-50%);height:calc(100dvh - var(--journey-header) - 18px);width:var(--journey-slot);object-fit:contain;max-width:100%;mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-repeat:no-repeat}
+.journey-ready body{background:#fff}
+.journey-ready main{position:relative;isolation:isolate;background:transparent}
+.journey-ready .journey-layer{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#fff}
+.journey-ready .journey-layer canvas{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill}
 .journey-ready main>section{background:transparent;border-top-color:transparent;overflow:clip}
 .journey-ready main>section:before,.journey-ready main>section:after{display:none}
 .journey-ready .topbar.is-hidden{opacity:1;transform:none;pointer-events:auto}
@@ -993,13 +994,12 @@ html.journey-ready{
 }
 @media(max-width:1199px){
   html.journey-ready{--journey-mobile-height:clamp(180px,36dvh,370px)}
-  .journey-ready .journey-layer canvas{top:calc(var(--journey-header) + var(--journey-mobile-height)/2);height:var(--journey-mobile-height);width:auto;max-width:82vw}
-  .journey-ready .journey-layer{background:#fff}
+  
   .journey-ready main{padding-top:var(--journey-header)}
   .journey-ready main>section{padding-top:calc(var(--journey-mobile-height) + 22px);min-height:calc(100dvh - var(--journey-header))}
   .journey-ready main>.hero{padding-top:calc(var(--journey-mobile-height) + 14px)}
   .journey-ready .hero-grid{min-height:0;padding-top:18px}
-  .journey-ready :is(.hero-grid,.about-wrap,.social-wrap,.challenge-wrap,.portfolio-wrap,.faq-wrap,.cta-wrap){background:#fff;border-radius:0}
+  .journey-ready :is(.hero-grid,.about-wrap,.social-wrap,.challenge-wrap,.portfolio-wrap,.faq-wrap,.cta-wrap){background:rgba(255,255,255,.92);border-radius:0}
   .journey-ready section[id]{scroll-margin-top:var(--journey-header)}
 }
 @media(max-width:900px){html.journey-ready{--journey-header:68px}}
@@ -2044,9 +2044,71 @@ html.journey-ready{
   layer.className='journey-layer';layer.setAttribute('aria-hidden','true');
   const canvas=document.createElement('canvas');
   const W=432,H=768,FPS=24,TOTAL=240,PER=12,SHEETS=20;
-  canvas.width=W;canvas.height=H;layer.append(canvas);main.prepend(layer);
+  layer.append(canvas);main.prepend(layer);
   const ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});if(!ctx)return;
-  const stages=[['.hero',0],['#empresa',1.0],['#prova-social',2.45],['#problema',3.15],['#produtos',3.85],['#faq',5.75],['#contato',8.05]];
+  // Actual moments inspected in the original 240-frame clip.
+// Within each section the scene remains on-topic, with continuous transitions.
+  const stages=[['.hero',0,.50],['#empresa',1.75,2.20],['#prova-social',2.95,3.35],['#problema',4.05,4.45],['#produtos',4.95,5.65],['#faq',6.95,7.85],['#contato',8.75,239/24]];
+  // Reframe the existing footage only; interpolate the focal point with its motion.
+  const focusTrack=[[0,.50,.27],[.50,.50,.29],[1.0,.50,.55],[1.5,.58,.72],[1.75,.57,.61],[2.2,.57,.38],[2.75,.51,.53],[3.15,.49,.51],[3.5,.52,.62],[4.05,.55,.65],[4.45,.56,.55],[4.95,.56,.60],[5.25,.53,.55],[5.65,.52,.32],[6.25,.50,.56],[6.75,.53,.76],[6.95,.53,.78],[7.25,.51,.75],[7.85,.51,.61],[8.25,.53,.59],[8.75,.54,.62],[9.96,.53,.58]];
+  const frameCanvas=document.createElement('canvas');frameCanvas.width=W;frameCanvas.height=H;
+  const frameCtx=frameCanvas.getContext('2d');
+  const sample=document.createElement('canvas');sample.width=8;sample.height=24;
+  const sampleCtx=sample.getContext('2d',{willReadFrequently:true});
+  const bg=document.createElement('canvas');bg.width=48;bg.height=48;
+  const bgCtx=bg.getContext('2d');
+  let viewportW=1,viewportH=1,headerHeight=76;
+  function focal(t){
+    for(let i=1;i<focusTrack.length;i++){
+      const a=focusTrack[i-1],b=focusTrack[i];
+      if(t<=b[0]){const p=clamp((t-a[0])/(b[0]-a[0]),0,1);return [a[1]+(b[1]-a[1])*p,a[2]+(b[2]-a[2])*p];}
+    }
+    return focusTrack[focusTrack.length-1].slice(1);
+  }
+  function resizeCanvas(){
+    const box=layer.getBoundingClientRect();
+    const width=Math.max(1,Math.round(box.width||innerWidth)),height=Math.max(1,Math.round(box.height||innerHeight));
+    const ratio=Math.min(devicePixelRatio||1,1.4,1920/width,1440/height);
+    const pw=Math.round(width*ratio),ph=Math.round(height*ratio);
+    if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;drawn=-1;}
+    viewportW=width;viewportH=height;
+    headerHeight=parseFloat(getComputedStyle(root).getPropertyValue('--journey-header'))||76;
+  }
+  function extendBackground(dx,dy,dw,dh){
+    // Extend the actual neutral tones of the frame across the viewport;
+    // no stretched objects and no visible portrait-video rectangle.
+    sampleCtx.clearRect(0,0,8,24);
+    sampleCtx.drawImage(frameCanvas,0,0,Math.round(W*.045),H,0,0,4,24);
+    sampleCtx.drawImage(frameCanvas,Math.round(W*.955),0,W-Math.round(W*.955),H,4,0,4,24);
+    const pixels=sampleCtx.getImageData(0,0,8,24).data;
+    const colors=[];
+    for(let row=0;row<24;row++){
+      const pair=[];
+      for(let side=0;side<2;side++){
+        const rgb=[0,0,0];for(let j=0;j<4;j++)for(let k=0;k<3;k++)rgb[k]+=pixels[(row*8+side*4+j)*4+k]/4;
+        const neutral=clamp((rgb[0]+rgb[1]+rgb[2])/3,212,249);
+        pair.push(rgb.map(v=>clamp(neutral+(v-neutral)*.25,210,252)));
+      }colors.push(pair);
+    }
+    const data=bgCtx.createImageData(48,48);
+    for(let y=0;y<48;y++){
+      const sy=clamp(((y+.5)/48*viewportH-dy)/dh*23,0,23);
+      const a=Math.floor(sy),b=Math.min(23,a+1),p=sy-a;
+      const edge=colors[a].map((rgb,s)=>rgb.map((v,k)=>v+(colors[b][s][k]-v)*p));
+      for(let x=0;x<48;x++){
+        const px=(x+.5)/48*viewportW;
+        const u=clamp((px-dx)/dw,0,1);
+        const dist=px<dx?dx-px:px>dx+dw?px-dx-dw:0;
+        const fade=clamp(dist/Math.max(1,viewportW*.27),0,1);
+        const w=fade*fade*(3-2*fade);
+        const idx=(y*48+x)*4;
+        for(let k=0;k<3;k++){const base=edge[0][k]*(1-u)+edge[1][k]*u;data.data[idx+k]=Math.round(base+(255-base)*w);}
+        data.data[idx+3]=255;
+      }
+    }
+    bgCtx.putImageData(data,0,0);
+    ctx.drawImage(bg,0,0,viewportW,viewportH);
+  }
   const blobs=new Map(),decoded=new Map(),pending=new Map();
   let active=false,raf=0,lastTime=0,current=0,target=0,drawn=-1,anchors=[],end=1,footerAt=1,started=false;
   const desktop=matchMedia('(min-width:1200px)');
@@ -2086,26 +2148,58 @@ html.journey-ready{
     const index=sheetFor(frame),img=decoded.get(index);
     if(!img||frame===drawn)return false;
     const local=frame%PER;
-    ctx.drawImage(img,(local%4)*W,Math.floor(local/4)*H,W,H,0,0,W,H);
+    frameCtx.globalCompositeOperation='source-over';
+    frameCtx.clearRect(0,0,W,H);
+    frameCtx.drawImage(img,(local%4)*W,Math.floor(local/4)*H,W,H,0,0,W,H);
+    const [fx,fy]=focal(frame/FPS);
+    const usable=viewportH-headerHeight;
+    const mobile=!desktop.matches;
+    const region=mobile?Math.min(370,Math.max(180,viewportH*.36)):usable;
+    const scale=mobile?Math.min(viewportW*.90/W,region*1.50/H):Math.min(viewportW*.48/W,usable*1.12/H);
+    const dw=W*scale,dh=H*scale;
+    const dx=viewportW/2-fx*dw;
+    const dy=headerHeight+region/2-fy*dh;
+    ctx.setTransform(canvas.width/viewportW,0,0,canvas.height/viewportH,0,0);
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+    extendBackground(dx,dy,dw,dh);
+    // Soft integration at all edges of the source without a player border.
+    frameCtx.globalCompositeOperation='destination-in';
+    let mask=frameCtx.createLinearGradient(0,0,W,0);
+    mask.addColorStop(0,'transparent');mask.addColorStop(.075,'#000');mask.addColorStop(.925,'#000');mask.addColorStop(1,'transparent');
+    frameCtx.fillStyle=mask;frameCtx.fillRect(0,0,W,H);
+    mask=frameCtx.createLinearGradient(0,0,0,H);
+    mask.addColorStop(0,'transparent');mask.addColorStop(.055,'#000');mask.addColorStop(.945,'#000');mask.addColorStop(1,'transparent');
+    frameCtx.fillStyle=mask;frameCtx.fillRect(0,0,W,H);
+    frameCtx.globalCompositeOperation='source-over';
+    ctx.drawImage(frameCanvas,dx,dy,dw,dh);
     drawn=frame;return true;
   }
   function measure(){
     if(!active)return;
-    const y=scrollY,header=parseFloat(getComputedStyle(root).getPropertyValue('--journey-header'))||76;
-    const view=innerHeight;
+    resizeCanvas();
+    const y=scrollY,header=headerHeight,view=viewportH;
     const top=main.getBoundingClientRect().top+y;
     footerAt=top+main.offsetHeight;
     end=Math.max(1,footerAt-view);
+    const starts=stages.map(([selector])=>{
+      const section=document.querySelector(selector);
+      return section?clamp(section.getBoundingClientRect().top+y-header,0,end):0;
+    });
     anchors=[{y:0,f:0}];
-    for(let i=1;i<stages.length;i++){
-      const [selector,t]=stages[i],section=document.querySelector(selector);
-      if(!section)continue;
-      const pos=section.getBoundingClientRect().top+y-header-(view-header)*.18;
-      const prev=anchors[anchors.length-1].y;
-      const at=clamp(pos,prev+1,end-(stages.length-i));
-      anchors.push({y:at,f:t*FPS});
+    for(let i=0;i<stages.length;i++){
+      const begin=i===0?0:starts[i],finish=i===stages.length-1?end:starts[i+1];
+      const from=stages[i][1]*FPS,to=stages[i][2]*FPS;
+      if(i>0&&begin>anchors[anchors.length-1].y)anchors.push({y:begin,f:from});
+      const span=Math.max(0,finish-begin);
+      if(i===stages.length-1)break;
+      // Reserve the last part of a section for transition to the next scene.
+      // Long sections keep their associated subject in focus instead of drifting away.
+      const travel=Math.min(view*.66,span*.58);
+      const at=finish-travel;
+      if(at>anchors[anchors.length-1].y)anchors.push({y:at,f:to});
     }
-    anchors.push({y:end,f:TOTAL-1});
+    if(end>anchors[anchors.length-1].y)anchors.push({y:end,f:TOTAL-1});
+    else anchors[anchors.length-1].f=TOTAL-1;
     schedule();
   }
   function frameAt(y){
@@ -2119,7 +2213,7 @@ html.journey-ready{
   function requestNearby(index,direction){
     decode(index).catch(()=>{});
     decode(index+direction).catch(()=>{});
-    if(desktop.matches)decode(index-direction).catch(()=>{});
+    decode(index-direction).catch(()=>{});
   }
   function refresh(now){
     raf=0;if(!active||anchors.length<2)return;
@@ -2127,7 +2221,7 @@ html.journey-ready{
     const delta=lastTime?clamp(now-lastTime,8,50):16;lastTime=now;
     const distance=target-current;
     const direction=distance>=0?1:-1;
-    current=Math.abs(distance)<.3?target:current+distance*(1-Math.exp(-delta/42));
+    current=Math.abs(distance)<.3?target:current+distance*(1-Math.exp(-delta/36));
     const desired=clamp(Math.round(current),0,TOTAL-1),desiredSheet=sheetFor(desired),targetSheet=sheetFor(target);
     requestNearby(targetSheet,direction);
     if(desiredSheet!==targetSheet)decode(desiredSheet).catch(()=>{});
@@ -2154,7 +2248,7 @@ html.journey-ready{
     try{
       await decode(0);
       if(reduced.matches)return;
-      paint(0);active=true;root.classList.add('journey-ready');measure();requestNearby(0,1);warm();
+      active=true;root.classList.add('journey-ready');measure();paint(0);requestNearby(0,1);warm();
       window.dispatchEvent(new Event('resize'));
     }catch(e){started=false;root.classList.remove('journey-ready');active=false;console.warn('Journey background unavailable; original website remains usable.',e);}
   }
