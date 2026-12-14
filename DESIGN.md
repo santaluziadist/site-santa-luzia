@@ -31,3 +31,8 @@ Escopo: site institucional. A versão em produção não deve ser alterada sem a
 - Diferenciador: uma jornada nutricional contínua, com vídeo central sincronizado, preservada integralmente. Texto comercial à esquerda, vitrine em vidro discreto à direita.
 - Indicador de navegação baseado na posição atual das seções, com transição por transform; sem setas visíveis no carrossel.
 - Novas referências consultadas: RobMitt/grill-me-skill (resolver decisões pelo contexto), obra/superpowers (evidência antes de declarar conclusão), Ilm-Alan/frontend-design (direção visual e conteúdo real), ComposioHQ/awesome-claude-skills (webapp-testing), vercel-labs/agent-skills (Web Interface Guidelines), vercel-labs/agent-browser (inspeção de navegador), mattpocock/skills (implementação e revisão), vercel-labs/skills (descoberta e gestão de skills). Não instalar dependências sem necessidade; distinguir referências de ferramentas executadas.
+
+## Hero — reconstrução integral autorizada
+- Substitui as versões anteriores de composição: direção editorial clínica, um produto por vez sem card branco, tipografia nova, navegação translúcida com seleção suave, contornos laterais no lugar das ondas, CTA e informação regional.
+- Preservados os arquivos de mídia, compositor, mapeamento linear, resolução e sincronização da jornada central; outras seções permanecem fora do escopo. Sem setas no carrossel; indicadores, pausa e teclado mantidos.
+- Verificar 1366×607 (captura real do usuário), 1440, 1024, 768 e 390, produto carregado, retorno ao Hero, movimento reduzido, ausência de overflow e Hero inteiro na primeira tela de desktop.

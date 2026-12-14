@@ -1006,287 +1006,164 @@ html.journey-ready{
 @media(prefers-reduced-motion:reduce){.journey-layer{display:none!important}}
 </style>
 
-<style id="hero-premium-refinement">
-/* Foreground layers are confined to the hero. The continuous video is unchanged. */
-.hero-atmosphere{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 0% 0%,rgba(106,173,245,.38),transparent 44%),radial-gradient(ellipse at 100% 12%,rgba(143,174,240,.29),transparent 46%),radial-gradient(ellipse at 0% 100%,rgba(103,171,247,.24),transparent 40%),radial-gradient(ellipse at 100% 100%,rgba(102,162,238,.23),transparent 42%)}
-.hero-silk{display:block;position:absolute;bottom:-1px;left:0;width:100%;height:clamp(155px,29vh,310px);overflow:visible}
-.hero-grid h1 em{color:inherit;font-style:normal}
-.hero .topbar{top:clamp(12px,2vh,22px);left:0;right:0;width:100%;height:64px;padding:0 clamp(24px,3.4vw,64px);background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
-.hero .topbar .brand{position:absolute;left:clamp(24px,3.4vw,64px);top:50%;transform:translateY(-50%);pointer-events:auto;flex:none}
-.hero .topbar nav{display:flex;align-items:center;justify-content:center;gap:clamp(2px,.75vw,13px);margin:0 auto;padding:9px 14px;min-height:58px;width:max-content;max-width:100%;border:1px solid rgba(255,255,255,.89);border-radius:999px;background:rgba(255,255,255,.58);backdrop-filter:blur(24px) saturate(1.25);-webkit-backdrop-filter:blur(24px) saturate(1.25);box-shadow:0 12px 38px rgba(26,66,125,.11),inset 0 1px 0 rgba(255,255,255,.9);pointer-events:auto}
-.hero .topbar nav a{white-space:nowrap;padding:10px clamp(9px,1vw,15px);font-size:clamp(12px,1vw,14px)}
-.hero .topbar nav a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.hero .topbar .brand:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:8px}
-.hero .showcase .carousel-arrow,.hero .showcase .pager{opacity:0;pointer-events:none;transition:opacity .22s ease}
-.hero .showcase:focus-within .carousel-arrow,.hero .showcase:focus-within .pager{opacity:1;pointer-events:auto}
-.hero .showcase .carousel-arrow:focus-visible,.hero .showcase .pager button:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
-.hero .showcase .product{cursor:pointer}
-.hero .showcase .product.center{background:rgba(255,255,255,.94)}
-.hero .showcase .product.left,.hero .showcase .product.right{background:rgba(255,255,255,.86)}
-@media(min-width:1200px){
-  .journey-ready main>.hero{min-height:100dvh;padding-top:94px;padding-bottom:0}
-  .journey-ready .hero .hero-grid{width:min(1580px,calc(100% - clamp(64px,7.4vw,120px)));min-height:calc(100dvh - 94px);padding:16px 0 24px;column-gap:clamp(10px,1.1vw,24px);align-items:center}
-  .journey-ready .hero .hero-grid>div:first-child{align-self:center}
-  .journey-ready .hero .hero-grid h1{font-size:clamp(43px,3.83vw,68px);letter-spacing:-.055em;line-height:1.06;text-wrap:balance}
-  .journey-ready .hero .intro{margin-top:22px;margin-bottom:27px;font-size:clamp(16px,1.29vw,19px)}
-  .journey-ready .hero .showcase{height:clamp(330px,calc(100dvh - 155px),500px);overflow:visible}
-  .journey-ready .hero .showcase .product.center{width:min(290px,65%);height:clamp(285px,calc(100dvh - 210px),415px);transform:translate3d(0,0,0)}
-  .journey-ready .hero .showcase .product.left,.journey-ready .hero .showcase .product.right{width:49%;height:clamp(205px,calc((100dvh - 210px)*.70),295px)}
-  .journey-ready .hero .showcase .product.left{transform:translate3d(-70%,20px,-70px) scale(.92) rotateY(10deg)}
-  .journey-ready .hero .showcase .product.right{transform:translate3d(70%,20px,-70px) scale(.92) rotateY(-10deg)}
-}
-@media(min-width:901px) and (max-width:1279px){
-  .hero .topbar nav{margin-left:auto;margin-right:0;gap:2px;padding:7px 9px}
-  .hero .topbar nav a{padding:10px 9px;font-size:12px}
-}
-@media(max-width:900px){
-  .hero .topbar{top:10px;height:50px;padding:0 16px}
-  .hero .topbar .brand{left:16px;background:rgba(255,255,255,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.85);border-radius:999px;padding:7px 13px;box-shadow:0 6px 20px rgba(30,70,115,.07)}
-  .hero .topbar .brand img{width:29px;height:29px}
-  .hero .topbar nav{display:none}
-  .hero-silk{height:170px}
-}
-@media(prefers-reduced-motion:reduce){.hero .showcase .carousel-arrow,.hero .showcase .pager{transition:none}}
 
-/* Stable carousel roles, including a fourth preloaded card outside the visible stack. */
-.hero .showcase .product.parked{width:48%;height:65%;opacity:0;z-index:1;pointer-events:none;transform:translate3d(var(--park-x,145%),24px,-190px) scale(.72);filter:blur(1.5px) saturate(.9)}
-.hero .showcase .product-card{animation:none;opacity:1;transform:none}
-.hero .showcase .product{transition:transform .68s cubic-bezier(.22,.61,.36,1),opacity .42s ease,filter .68s ease,width .68s ease,height .68s ease}
-@media(prefers-reduced-motion:reduce){.hero .showcase .product,.hero .showcase .product img{transition:none}}
-</style>
-<style id="hero-quality-pass">
-/* Approved hero composition; independent of the scroll-driven background. */
-.hero .showcase{--hero-card-width:215px;--hero-card-height:360px;--hero-side-offset:52%;--hero-side-scale:.71;--hero-motion:cubic-bezier(.22,.61,.36,1)}
-.hero .showcase .product:is(.center,.left,.right,.parked){
-  width:var(--hero-card-width);height:var(--hero-card-height);
-  transition:transform .62s var(--hero-motion),opacity .38s ease-out;
-  will-change:auto;filter:none;box-shadow:0 16px 38px rgba(19,46,90,.11);
-  transform-style:flat;background:#fff;
-}
-.hero .showcase .product img,.hero .showcase .product.center img{height:80%;object-position:center center;transition:none}
-.hero .showcase .product.center{transform:translate3d(0,0,0) scale(1);opacity:1;z-index:4}
-.hero .showcase .product.left{transform:translate3d(calc(-1 * var(--hero-side-offset)),16px,0) scale(var(--hero-side-scale));opacity:.78;z-index:2}
-.hero .showcase .product.right{transform:translate3d(var(--hero-side-offset),16px,0) scale(var(--hero-side-scale));opacity:.78;z-index:2}
-.hero .showcase .product.parked{transform:translate3d(var(--park-x,145%),16px,0) scale(.65);opacity:0;z-index:1}
-.hero .showcase .product-card{opacity:0;pointer-events:none;transition:opacity .20s ease-out;animation:none;transform:none;bottom:13px}
-.hero .showcase .center .product-card{opacity:1}
-.hero .showcase .glow{animation:none;opacity:.72}
-.hero .showcase .product:focus-visible,.hero-pause:focus-visible,.hero-menu-toggle:focus-visible,.hero .button:focus-visible{outline:2px solid #0759c8;outline-offset:4px}
-.hero-pause{position:absolute;z-index:8;bottom:0;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#536885;opacity:.68;cursor:pointer}
-.hero-pause:hover,.hero-pause:focus-visible{opacity:1;background:rgba(255,255,255,.75)}
-.hero-pause svg{width:14px;height:14px}
-.hero .showcase .pager{bottom:7px;left:calc(50% + 46px)}
+
+
+
+<style id="hero-reimagined">
+/* Direction: clinical editorial. No stacked cards, no decorative waves, no boxed video. */
+.hero{--hero-ink:#10253c;--hero-blue:#0959d7;--hero-muted:#425d76;--hero-ease:cubic-bezier(.22,.61,.36,1);--hero-edge:clamp(28px,4.2vw,72px);background:#f5faff}
+.hero .hero-atmosphere{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;background:linear-gradient(90deg,rgba(248,252,255,.79),rgba(248,252,255,.18) 33%,transparent 46%,transparent 58%,rgba(231,243,255,.15) 72%,rgba(231,243,255,.60)),radial-gradient(ellipse at 0 100%,rgba(120,186,245,.32),transparent 51%),radial-gradient(ellipse at 100% 0,rgba(160,203,245,.34),transparent 48%)}
+.hero .hero-light{position:absolute;inset:-7%;background:radial-gradient(ellipse at 10% 88%,rgba(120,195,255,.21),transparent 35%),radial-gradient(ellipse at 93% 32%,rgba(255,255,255,.40),transparent 40%);animation:heroBreath 11s ease-in-out infinite alternate;pointer-events:none}
+.hero .hero-contours{position:absolute;inset:0;width:100%;height:100%;opacity:.72;animation:heroContourDrift 14s ease-in-out infinite alternate}
+.hero[data-ambient-paused="true"] :is(.hero-light,.hero-contours){animation-play-state:paused}
+.hero .topbar{top:clamp(12px,2vh,20px);left:0;right:0;width:100%;height:58px;padding:0 var(--hero-edge);background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+.hero .topbar .brand{position:absolute;left:var(--hero-edge);top:50%;transform:translateY(-50%);pointer-events:auto;gap:8px}
+.hero .topbar .brand img{width:35px;height:35px}
+.hero .topbar .brand span{font-size:18px}
+.hero .topbar nav{position:relative;display:flex;align-items:center;justify-content:center;gap:3px;margin:0 auto;padding:5px 9px;min-height:54px;width:max-content;max-width:100%;border:1px solid rgba(255,255,255,.9);border-radius:20px;background:rgba(250,253,255,.66);backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);box-shadow:0 8px 30px rgba(28,62,105,.07);pointer-events:auto}
+.hero .topbar nav a{z-index:1;display:flex;align-items:center;min-height:43px;white-space:nowrap;padding:9px clamp(8px,.85vw,14px);border-radius:14px;color:#40566e;font-size:13px;font-weight:600;transition:color .18s ease,background-color .18s ease}
+.hero .topbar nav a[aria-current="page"]{color:var(--hero-blue);background:#e5f1ff;box-shadow:none}
+.hero .topbar nav a:last-child{font-weight:700;color:var(--hero-blue)}
 .hero .topbar .hero-menu-toggle{display:none}
-.hero .intro{color:#455974}
-.hero .hero-grid>div:first-child{animation:heroEnter .48s cubic-bezier(.22,.61,.36,1) both}
+.hero .topbar nav a:focus-visible,.hero .topbar .brand:focus-visible,.hero .button:focus-visible,.hero .pager button:focus-visible,.hero .hero-pause:focus-visible,.hero .hero-discover:focus-visible{outline:2px solid #0959d7;outline-offset:3px}
+.hero .hero-skip{position:fixed;z-index:1100;top:10px;left:12px;padding:12px 18px;transform:translateY(-180%);border-radius:8px;background:#fff;color:#12386b;text-decoration:none}
+.hero .hero-skip:focus{transform:none}
+.hero .hero-grid{width:min(1560px,calc(100% - 2 * var(--hero-edge)));position:relative;display:grid;align-items:center;z-index:2;gap:30px;min-height:calc(100dvh - 82px);padding:20px 0 64px;margin:0 auto;grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
+.hero .hero-grid>div:first-child{animation:none}
+.hero .hero-copy{min-width:0;text-align:left;color:var(--hero-ink)}
+.hero .eyebrow{display:flex;align-items:center;gap:10px;letter-spacing:.08em;text-transform:uppercase;font-size:11px;line-height:1.45;font-weight:700;color:#145baa;margin:0 0 20px}
+.hero .eyebrow>span{width:24px;height:2px;flex:none;background:#146ff4;border-radius:2px}
+.hero .hero-copy h1{font-family:Manrope,"DM Sans",sans-serif;font-size:clamp(42px,4.05vw,68px);font-weight:800;line-height:1.045;letter-spacing:-.055em;color:var(--hero-ink);margin:0;max-width:100%;text-wrap:normal}
+.hero .hero-copy h1 span{font-weight:700;letter-spacing:-.058em}
+.hero .hero-copy .intro{max-width:430px;font-size:clamp(16px,1.24vw,19px);line-height:1.6;margin:22px 0 27px;color:var(--hero-muted);text-wrap:pretty}
+.hero .buttons{display:flex;gap:10px 19px;align-items:center;flex-wrap:wrap}
+.hero .hero-copy .button{min-height:52px;gap:10px;font-size:13px;letter-spacing:-.01em;transition:transform .2s var(--hero-ease),background-color .2s ease,color .2s ease;touch-action:manipulation}
+.hero .hero-copy .button-primary{padding:0 17px;border-radius:999px;background:#0959d7;color:#fff;box-shadow:0 8px 22px rgba(9,89,215,.18)}
+.hero .hero-copy .button-secondary{background:transparent;padding:0 4px;border:0;border-radius:5px;color:#153e70}
+.hero .hero-copy .button svg{width:17px;height:17px}
+.hero .hero-copy .button-secondary svg{color:inherit}
+.hero .hero-copy .button:active{transform:scale(.98)}
+.hero .hero-region{display:flex;align-items:center;gap:8px;margin-top:28px;padding-top:16px;max-width:405px;border-top:1px solid rgba(64,107,155,.18);font-size:12px;font-weight:600;color:#4b6886}
+.hero .hero-region svg{width:17px;height:17px;flex:none;color:#226cbb}
+.hero .hero-discover{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;color:#3f648a;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap;padding:8px;min-height:40px;border-radius:12px}
+.hero .hero-discover svg{width:17px;height:17px;transition:transform .2s ease}
+.hero .showcase{--stage-height:430px;position:relative;isolation:auto;display:block;min-width:0;width:100%;height:var(--stage-height);margin:0;transform:none;perspective:none;overflow:visible;text-align:left}
+.hero .hero-showcase-title{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(67,109,155,.20);padding:0 0 13px;color:#345575;font-size:12px;font-weight:700}
+.hero .hero-showcase-title span:last-child{font-weight:600;color:#557494}
+.hero .hero-product-halo{position:absolute;inset:9% 4% 20%;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(198,227,253,.50),rgba(242,249,255,.42) 49%,transparent 72%)}
+.hero .showcase .product:is(.center,.parked){position:absolute;inset:42px 0 44px;display:flex;flex-direction:column;width:auto;height:auto;border:0;border-radius:0;overflow:visible;background:transparent;box-shadow:none;filter:none;will-change:auto;cursor:default;transition:opacity .28s ease,transform .54s var(--hero-ease);transform-style:flat;mix-blend-mode:multiply}
+.hero .showcase .product::before{display:none}
+.hero .showcase .product.center{z-index:3;opacity:1;transform:translate3d(0,0,0);pointer-events:auto}
+.hero .showcase .product.parked{z-index:1;opacity:0;transform:translate3d(18px,0,0);pointer-events:none}
+.hero .hero-product-image{position:relative;display:grid;place-items:center;flex:1;min-height:0}
+.hero .hero-product-image::after{content:"";position:absolute;bottom:3px;width:34%;height:12px;border-radius:50%;background:radial-gradient(ellipse,rgba(28,63,100,.13),transparent 70%);z-index:-1}
+.hero .showcase .product img,.hero .showcase .product.center img{display:block;width:100%;height:100%;max-width:300px;max-height:100%;object-fit:contain;object-position:center;mix-blend-mode:normal;border-radius:0;transition:none;user-select:none}
+.hero .showcase .product-card{position:relative;inset:auto;width:100%;box-sizing:border-box;padding:10px 0 0;border:0;border-top:1px solid rgba(67,109,155,.18);background:transparent;box-shadow:none;backdrop-filter:none;transform:none;animation:none;text-align:left}
+.hero .showcase .product-card .topline{font-size:10px;letter-spacing:.06em;color:#426589;text-transform:uppercase}
+.hero .showcase .flavor{font:800 clamp(20px,1.8vw,27px)/1.15 Manrope,sans-serif;letter-spacing:-.045em;color:#122a45;margin:4px 0}
+.hero .showcase .benefits{display:flex;gap:7px;line-height:1.35}
+.hero .showcase .benefits span{color:#47637d;font-size:11px;font-weight:600}
+.hero .showcase .benefits span+span:before{margin-right:7px;color:#7c9cbb}
+.hero .hero-showcase-controls{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;z-index:5;height:44px}
+.hero .showcase .pager{position:relative;inset:auto;transform:none;display:flex;align-items:center;gap:2px;opacity:1;pointer-events:auto}
+.hero .showcase .pager button,.hero .showcase .pager button.active{position:relative;width:34px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:9px;background:transparent;cursor:pointer;transition:none;touch-action:manipulation}
+.hero .showcase .pager button::after{content:"";display:block;width:7px;height:7px;border-radius:99px;background:#829db9;transition:transform .22s ease,background-color .22s ease}
+.hero .showcase .pager button.active::after{background:var(--hero-blue);transform:scaleX(2.7)}
+.hero .hero-pause{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:#496985;cursor:pointer}
+.hero .hero-pause svg{width:15px;height:15px}
+.hero .hero-copy>:is(.eyebrow,h1,.intro,.buttons,.hero-region),.hero .showcase{animation:heroEditorialEnter .65s var(--hero-ease) both}
+.hero .hero-copy h1{animation-delay:.06s}
+.hero .hero-copy .intro{animation-delay:.12s}
+.hero .hero-copy .buttons{animation-delay:.18s}
+.hero .hero-copy .hero-region{animation-delay:.23s}
+.hero .showcase{animation-delay:.12s}
+@keyframes heroEditorialEnter{from{opacity:0;translate:0 15px}to{opacity:1;translate:0 0}}
+@keyframes heroBreath{from{transform:translate3d(-1%,1%,0);opacity:.65}to{transform:translate3d(1%,-1%,0);opacity:1}}
+@keyframes heroContourDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-8px,6px,0)}}
+@media(hover:hover) and (pointer:fine){.hero .hero-copy .button-primary:hover{background:#0749b2;transform:translateY(-2px)}.hero .hero-copy .button-secondary:hover{color:#0959d7;transform:translateY(-2px)}.hero .hero-discover:hover svg{transform:translateY(3px)}.hero .hero-pause:hover{background:rgba(255,255,255,.66)}}
+@media(min-width:901px){
+  .hero .topbar nav[data-indicator-ready="true"]::before{content:"";position:absolute;left:0;top:50%;width:100px;height:var(--nav-h,43px);border-radius:14px;background:rgba(207,229,255,.76);transform-origin:left center;transform:translate3d(var(--nav-x,0px),-50%,0) scaleX(var(--nav-scale,1));transition:transform .3s var(--hero-ease);pointer-events:none}
+  .hero .topbar nav[data-indicator-ready="true"] a[aria-current="page"]{background:transparent}
+}
 @media(min-width:1200px){
-  .journey-ready .hero .hero-grid{grid-template-columns:minmax(0,1fr) var(--journey-slot) minmax(0,1fr);column-gap:clamp(14px,1.35vw,26px)}
-  .journey-ready .hero .hero-grid h1{font-size:clamp(45px,3.88vw,68px);line-height:1.055;text-wrap:balance}
-  .journey-ready .hero .intro{max-width:440px}
-  .journey-ready .hero .showcase{--hero-card-width:min(270px,63%);--hero-card-height:clamp(280px,calc(100dvh - 225px),400px);--hero-side-offset:55%;height:clamp(330px,calc(100dvh - 155px),500px)}
-  .journey-ready .hero .showcase .product:is(.center,.left,.right,.parked){width:var(--hero-card-width);height:var(--hero-card-height)}
-  .journey-ready .hero .showcase .product.left{transform:translate3d(calc(-1 * var(--hero-side-offset)),16px,0) scale(var(--hero-side-scale))}
-  .journey-ready .hero .showcase .product.right{transform:translate3d(var(--hero-side-offset),16px,0) scale(var(--hero-side-scale))}
-  .journey-ready .hero .showcase .product.center{transform:translate3d(0,0,0) scale(1)}
+  .journey-ready main>.hero{min-height:100dvh;padding:82px 0 0}
+  .journey-ready .hero .hero-grid{width:min(1560px,calc(100% - 2 * var(--hero-edge)));grid-template-columns:minmax(0,1.18fr) min(27vw,calc((100dvh - 92px)*.55)) minmax(0,.92fr);column-gap:clamp(20px,2vw,40px);min-height:calc(100dvh - 82px);padding:20px 0 64px;align-items:center}
+  .journey-ready .hero .hero-copy h1{font-size:clamp(42px,4.05vw,68px);line-height:1.045}
+  .journey-ready .hero .showcase{--stage-height:clamp(320px,calc(100dvh - 170px),475px);height:var(--stage-height);width:min(100%,350px);justify-self:end;overflow:visible;transform:none}
+  .journey-ready .hero .showcase .product:is(.center,.parked){width:auto;height:auto;transform:translate3d(0,0,0)}
+  .journey-ready .hero .showcase .product.parked{transform:translate3d(18px,0,0)}
+}
+@media(min-width:1200px) and (max-height:690px){
+  .journey-ready .hero .hero-copy h1{font-size:clamp(39px,3.65vw,60px)}
+  .hero .eyebrow{margin-bottom:13px}
+  .hero .hero-copy .intro{margin:16px 0 19px}
+  .hero .hero-region{margin-top:19px;padding-top:12px}
+  .journey-ready .hero .hero-grid{padding:12px 0 51px}
+  .hero .hero-discover{bottom:5px}
 }
 @media(min-width:901px) and (max-width:1199px){
-  .hero .showcase{--hero-card-width:245px;--hero-card-height:385px}
-  .journey-ready .hero .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px}
-  .journey-ready .hero .hero-grid h1{font-size:clamp(38px,4.2vw,52px)}
+  .hero .topbar nav{margin-left:auto;margin-right:0;gap:0;padding:4px 6px}
+  .hero .topbar nav a{font-size:12px;padding-inline:8px}
+  .journey-ready .hero .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,.84fr);min-height:0;padding:12px 0 64px}
+  .hero .showcase{--stage-height:390px}
 }
 @media(max-width:900px){
-  .hero .topbar .hero-menu-toggle{display:grid;place-items:center;position:absolute;right:16px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(255,255,255,.80);backdrop-filter:blur(18px);color:var(--ink);pointer-events:auto;cursor:pointer}
-  .hero-menu-toggle svg{width:21px;height:21px}
-  .hero .topbar nav{display:none;position:absolute;top:60px;right:16px;left:auto;margin:0;padding:8px;max-width:calc(100vw - 32px);width:270px;border-radius:22px;background:rgba(255,255,255,.96);flex-direction:column;align-items:stretch;gap:2px;box-shadow:0 12px 38px rgba(26,66,125,.14)}
+  .hero{--hero-edge:22px}
+  .hero .topbar{top:10px;height:48px}
+  .hero .topbar .brand{background:rgba(255,255,255,.78);padding:7px 11px;border-radius:14px;backdrop-filter:blur(15px)}
+  .hero .topbar .brand img{width:28px;height:28px}
+  .hero .topbar .brand span{font-size:16px}
+  .hero .topbar .hero-menu-toggle{display:grid;place-items:center;position:absolute;right:var(--hero-edge);top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid #fff;border-radius:14px;background:rgba(255,255,255,.86);backdrop-filter:blur(15px);color:#173a60;pointer-events:auto;cursor:pointer}
+  .hero .hero-menu-toggle svg{width:21px;height:21px}
+  .hero .topbar nav{display:none;position:absolute;top:57px;right:var(--hero-edge);left:auto;margin:0;padding:8px;max-width:calc(100vw - 44px);width:270px;border-radius:20px;background:rgba(255,255,255,.97);flex-direction:column;align-items:stretch}
   .hero .topbar nav[data-open="true"]{display:flex}
-  .hero .topbar nav a{min-height:44px;display:flex;align-items:center;padding:10px 15px;font-size:14px}
-  .journey-ready .hero .hero-grid{width:min(560px,calc(100% - 40px));text-align:center;gap:18px}
-  .journey-ready .hero .hero-grid h1{font-size:clamp(32px,7.7vw,48px);line-height:1.10;letter-spacing:-.045em;margin-inline:auto}
-  .journey-ready .hero .intro{font-size:16px;margin:17px auto 20px}
-  .hero .buttons{justify-content:center}
-  .hero .showcase{--hero-card-width:clamp(170px,48vw,245px);--hero-card-height:clamp(280px,80vw,390px);--hero-side-offset:52%;height:calc(var(--hero-card-height) + 54px);transform:none}
-  .hero .showcase .glow{max-width:100%}
-  .hero .showcase .product-card{left:12px;right:12px}
-  .hero .showcase .product-card .flavor{font-size:15px}
+  .hero .topbar nav a{min-height:44px;padding:10px 15px}
+  .hero .hero-grid,.journey-ready .hero .hero-grid{grid-template-columns:minmax(0,1fr);width:min(540px,calc(100% - 2 * var(--hero-edge)));gap:32px;min-height:0;padding:12px 0 65px}
+  .hero .hero-copy h1{font-size:clamp(36px,8.9vw,56px)}
+  .hero .hero-copy .intro{font-size:16px;margin:16px 0 22px}
+  .hero .buttons{justify-content:flex-start}
+  .hero .hero-region{margin-top:20px}
+  .hero .showcase{--stage-height:365px;width:min(100%,320px);justify-self:center}
+  .hero .hero-product-image img{max-width:260px}
+  .hero .hero-contours{opacity:.45}
 }
-@media(max-width:380px){.hero .button{padding-inline:17px}.hero .buttons{gap:8px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .hero .hero-grid>div:first-child,.hero .showcase .product-card{animation:none;transition:none}
-  .hero .showcase .product:is(.center,.left,.right,.parked){transition:none}
-}
-</style>
-<style id="hero-motion-polish">
-/* Scroll owns the video; only independent decorative layers move at rest. */
-.hero .showcase .carousel-arrow{display:none!important}
-.hero .showcase .pager,.hero .showcase:focus-within .pager{opacity:1;pointer-events:auto;left:50%;bottom:auto;top:calc(50% + var(--hero-card-height)/2 + 3px);transform:translateX(-50%);align-items:center;gap:3px;height:44px}
-.hero .showcase .pager button,.hero .showcase .pager button.active{width:25px;height:44px;padding:0;position:relative;background:transparent;border:0;border-radius:8px;transition:none}
-.hero .showcase .pager button::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:99px;transform:translate(-50%,-50%);background:#a7bbd4;transition:transform .24s ease,background .24s ease}
-.hero .showcase .pager button.active::after{background:#146ff4;transform:translate(-50%,-50%) scaleX(2.5)}
-.hero .showcase .pager button:hover::after{background:#146ff4}
-.hero .hero-pause{top:calc(50% + var(--hero-card-height)/2 + 3px);bottom:auto;left:calc(50% + 83px);opacity:.58}
-.hero .hero-pause:hover,.hero .hero-pause:focus-visible{opacity:1}
-.hero .hero-silk{width:106%;left:-3%;transform-origin:50% 100%;animation:heroSilkDrift 9s ease-in-out infinite alternate}
-.hero .hero-atmosphere::after{content:"";position:absolute;inset:-8%;background:radial-gradient(ellipse at 10% 85%,rgba(101,179,255,.14),transparent 40%),radial-gradient(ellipse at 89% 22%,rgba(255,255,255,.27),transparent 42%);animation:heroLightDrift 12s ease-in-out infinite alternate;pointer-events:none}
-.hero[data-ambient-paused="true"] .hero-silk,.hero[data-ambient-paused="true"] .hero-atmosphere::after{animation-play-state:paused}
-.hero .hero-grid>div:first-child{animation:none}
-.hero .hero-grid>div:first-child :is(.eyebrow,h1,.intro,.buttons){animation:heroReveal .62s cubic-bezier(.22,.61,.36,1) both}
-.hero .hero-grid>div:first-child h1{animation-delay:.06s}
-.hero .hero-grid>div:first-child .intro{animation-delay:.12s}
-.hero .hero-grid>div:first-child .buttons{animation-delay:.18s}
-.hero .showcase{animation:heroReveal .72s .08s cubic-bezier(.22,.61,.36,1) both}
-@keyframes heroReveal{from{opacity:0;translate:0 13px}to{opacity:1;translate:0 0}}
-@keyframes heroSilkDrift{from{transform:translate3d(-1%,2px,0) scaleY(.98)}to{transform:translate3d(1%,-9px,0) scaleY(1.035)}}
-@keyframes heroLightDrift{from{transform:translate3d(-1%,1%,0);opacity:.50}to{transform:translate3d(1%,-1%,0);opacity:1}}
-@media(max-width:900px){.hero .showcase .pager,.hero .showcase:focus-within .pager,.hero .hero-pause{top:calc(50% + var(--hero-card-height)/2 - 1px)}}
-@media(prefers-reduced-motion:reduce){.hero .hero-silk,.hero .hero-atmosphere::after,.hero .showcase,.hero .hero-grid>div:first-child :is(.eyebrow,h1,.intro,.buttons){animation:none}.hero .showcase .pager button::after{transition:none}}
-</style>
-<style id="hero-editorial-v2">
-/* Clinical editorial: a single story, restrained glass, real products and optical alignment. */
-.hero{--hero-paper:#f7fbff;--hero-deep:#142640;--hero-accent:var(--blue);--hero-ease:cubic-bezier(.22,.61,.36,1)}
-.hero .hero-atmosphere{background:radial-gradient(ellipse at 0% 5%,rgba(139,197,250,.40),transparent 46%),radial-gradient(ellipse at 100% 0%,rgba(173,201,247,.34),transparent 48%),radial-gradient(ellipse at 95% 100%,rgba(94,163,240,.28),transparent 52%),linear-gradient(90deg,rgba(249,252,255,.60),transparent 39%,transparent 65%,rgba(246,250,255,.50))}
-.hero .hero-atmosphere::after{background:radial-gradient(ellipse at 5% 92%,rgba(117,193,255,.19),transparent 43%),radial-gradient(ellipse at 88% 30%,rgba(255,255,255,.29),transparent 44%);animation-duration:13s}
-.hero .hero-silk{height:clamp(112px,22dvh,215px);opacity:.88}
-.hero .topbar nav{background:rgba(250,253,255,.65);border:1px solid rgba(255,255,255,.86);box-shadow:0 8px 30px rgba(28,62,105,.07),inset 0 1px 0 rgba(255,255,255,.75)}
-.hero .topbar nav a{z-index:1;font-weight:600;transition:color .18s ease,background-color .18s ease;min-height:40px;display:flex;align-items:center}
-.hero .topbar nav a[aria-current="page"]{background:var(--hero-accent);box-shadow:none}
-.hero .hero-copy{min-width:0}
-.hero .hero-copy .eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;color:#1762b8;margin:0 0 22px}
-.hero .hero-copy h1{color:var(--hero-deep);font-weight:800;letter-spacing:-.055em;line-height:1.04;text-wrap:balance}
-.hero .hero-copy h1 em{color:inherit}
-.hero .hero-copy .intro{color:#455b75;line-height:1.58;text-wrap:pretty;margin:22px 0 28px;max-width:410px}
-.hero .hero-copy .button{min-height:54px;border-radius:12px;transition:transform .22s var(--hero-ease),background-color .2s ease,box-shadow .2s ease}
-.hero .hero-copy .button-primary{background:#1166e6;box-shadow:0 9px 20px rgba(17,102,230,.17)}
-.hero .hero-copy .button-secondary{background:rgba(255,255,255,.72);border-color:rgba(99,132,171,.30)}
-.hero .hero-copy .button:active{transform:translateY(0) scale(.98)}
-.hero .hero-skip{position:fixed;z-index:1100;top:10px;left:12px;padding:12px 18px;transform:translateY(-150%);border-radius:8px;background:#fff;color:#12386b;text-decoration:none}
-.hero .hero-skip:focus{transform:none}
-.hero .hero-showcase-title{position:absolute;top:calc(50% - var(--hero-card-height)/2 - 48px);left:0;right:0;text-align:center;font-size:13px;font-weight:700;letter-spacing:-.01em;color:#425b78;margin:0}
-.hero .showcase{--hero-side-offset:57%;--hero-side-scale:.66;--hero-card-width:235px;--hero-card-height:345px;perspective:none}
-.hero .showcase .glow{width:min(96%,440px);height:84%;background:radial-gradient(ellipse at 50% 54%,rgba(105,178,245,.20),rgba(217,236,255,.12) 43%,transparent 72%);opacity:1}
-.hero .showcase .product:is(.center,.left,.right,.parked){border-radius:24px;overflow:hidden;border:1px solid transparent;transition:transform .62s var(--hero-ease),opacity .34s ease,background-color .25s ease,border-color .25s ease;box-shadow:none;background:rgba(255,255,255,.35);filter:none;will-change:auto}
-.hero .showcase .product.center{background:rgba(255,255,255,.83);border-color:rgba(255,255,255,.94);box-shadow:0 16px 40px -18px rgba(25,65,115,.27),inset 0 1px 0 #fff;cursor:default;opacity:1}
-.hero .showcase .product.left,.hero .showcase .product.right{background:rgba(255,255,255,.30);border-color:rgba(255,255,255,.55);opacity:.82}
-.hero .showcase .product.parked{opacity:0;pointer-events:none}
-.hero .showcase .product img,.hero .showcase .product.center img{height:79%;width:100%;padding:8px 0 0;object-fit:contain;object-position:center;mix-blend-mode:multiply;border-radius:0}
-.hero .showcase .product-card{left:18px;right:18px;bottom:15px;padding:9px 0 0;border-top:1px solid rgba(97,132,173,.15);opacity:0;transition:opacity .18s ease}
-.hero .showcase .center .product-card{opacity:1}
-.hero .showcase .product-card .topline{color:#3566a3;letter-spacing:.09em;font-size:9px}
-.hero .showcase .flavor{font-size:18px;color:#172b45;font-weight:800;letter-spacing:-.035em;margin:5px 0}
-.hero .showcase .benefits{gap:5px;line-height:1.3}
-.hero .showcase .benefits span{color:#486585;font-size:10px;font-weight:600}
-.hero .showcase .benefits span+span:before{margin-right:5px;color:#91a9c4}
-.hero .showcase .pager,.hero .showcase:focus-within .pager{top:calc(50% + var(--hero-card-height)/2 + 8px);gap:0}
-.hero .showcase .pager button,.hero .showcase .pager button.active{width:30px}
-.hero .showcase .pager button::after{width:6px;height:6px;background:#889fbb}
-.hero .showcase .pager button.active::after{background:#1166e6;transform:translate(-50%,-50%) scaleX(2.8)}
-.hero .hero-pause{top:calc(50% + var(--hero-card-height)/2 + 8px);left:calc(50% + 86px);color:#456581;opacity:.72}
-.hero .hero-copy .eyebrow,.hero .hero-showcase-title{animation:heroReveal .62s var(--hero-ease) both}
-@media(hover:hover) and (pointer:fine){
-  .hero .hero-copy .button:hover{transform:translateY(-2px)}
-  .hero .hero-copy .button-primary:hover{background:#0b58cc;box-shadow:0 12px 24px rgba(17,102,230,.22)}
-  .hero .hero-copy .button-secondary:hover{background:#fff}
-  .hero .showcase .product:is(.left,.right):hover{border-color:rgba(77,150,232,.55)}
-}
-@media(min-width:901px){
-  .hero .topbar nav[data-indicator-ready="true"]::before{content:"";position:absolute;left:0;top:50%;width:100px;height:var(--nav-h,40px);border-radius:999px;background:#1166e6;transform-origin:left center;transform:translate3d(var(--nav-x,0px),-50%,0) scaleX(var(--nav-scale,1));transition:transform .32s var(--hero-ease);pointer-events:none}
-  .hero .topbar nav{position:relative}
-  .hero .topbar nav[data-indicator-ready="true"] a[aria-current="page"]{background:transparent;color:#fff;box-shadow:none}
-  .hero .topbar nav[data-indicator-ready="true"] a[aria-current="page"]:hover{background:transparent}
-}
-@media(min-width:1200px){
-  .journey-ready main>.hero{padding:94px 0 0;min-height:100dvh}
-  .journey-ready .hero .hero-grid{width:min(1520px,calc(100% - clamp(76px,8vw,128px)));grid-template-columns:minmax(0,1fr) min(29vw,calc((100dvh - 92px)*.5625)) minmax(0,1fr);column-gap:clamp(14px,1.5vw,28px);min-height:calc(100dvh - 94px);padding:0 0 12px;align-items:center}
-  .journey-ready .hero .hero-copy h1{font-size:clamp(45px,4.12vw,72px);line-height:1.04;text-wrap:balance;max-width:490px}
-  .journey-ready .hero .hero-copy .intro{font-size:clamp(16px,1.3vw,19px)}
-  .journey-ready .hero .showcase{--hero-card-width:min(258px,62%);--hero-card-height:clamp(280px,calc(100dvh - 250px),375px);--hero-side-offset:53%;--hero-side-scale:.65;height:calc(var(--hero-card-height) + 112px);overflow:visible;transform:none}
-  .journey-ready .hero .showcase .product:is(.center,.left,.right,.parked){width:var(--hero-card-width);height:var(--hero-card-height)}
-}
-@media(min-width:1200px) and (max-height:680px){
-  .journey-ready .hero .hero-copy h1{font-size:clamp(40px,3.85vw,60px)}
-  .journey-ready .hero .hero-copy .eyebrow{margin-bottom:14px}
-  .journey-ready .hero .hero-copy .intro{margin:17px 0 21px}
-  .journey-ready .hero .showcase{--hero-card-height:clamp(255px,calc(100dvh - 240px),335px)}
-}
-@media(min-width:901px) and (max-width:1199px){
-  .journey-ready .hero .hero-grid{width:calc(100% - 64px);gap:26px;min-height:0;padding:22px 0 40px}
-  .journey-ready .hero .hero-copy h1{font-size:clamp(40px,4.4vw,54px)}
-  .hero .showcase{--hero-card-width:230px;--hero-card-height:335px;height:447px}
-}
-@media(max-width:900px){
-  .hero .hero-copy .eyebrow{margin-bottom:15px;font-size:10px}
-  .journey-ready .hero .hero-copy h1{font-size:clamp(34px,8vw,53px);line-height:1.08;margin-inline:auto}
-  .journey-ready .hero .hero-copy .intro{font-size:16px;margin:16px auto 23px}
-  .hero .hero-copy .button{min-height:50px;padding-inline:19px}
-  .hero .hero-showcase-title{top:calc(50% - var(--hero-card-height)/2 - 40px)}
-  .hero .showcase{--hero-card-width:clamp(170px,49vw,235px);--hero-card-height:clamp(255px,76vw,340px);--hero-side-offset:51%;--hero-side-scale:.64;height:calc(var(--hero-card-height) + 110px);margin-top:8px}
-  .hero .showcase .product-card{left:11px;right:11px;bottom:10px}
-  .hero .showcase .flavor{font-size:15px}
-  .hero .showcase .benefits span{font-size:9px}
-  .hero .showcase .pager,.hero .showcase:focus-within .pager,.hero .hero-pause{top:calc(50% + var(--hero-card-height)/2 + 5px)}
-}
-@media(prefers-reduced-motion:reduce){
-  .hero .topbar nav[data-indicator-ready="true"]::before,.hero .showcase .product:is(.center,.left,.right,.parked),.hero .hero-copy .button{transition:none}
-  .hero .hero-copy .eyebrow,.hero .hero-showcase-title{animation:none}
+  .hero .hero-light,.hero .hero-contours,.hero .hero-copy>:is(.eyebrow,h1,.intro,.buttons,.hero-region),.hero .showcase{animation:none}
+  .hero .showcase .product:is(.center,.parked),.hero .topbar nav::before,.hero .button,.hero .pager button::after{transition:none}
 }
 </style>
 </head>
 <body>
-  <main><section class="hero">
+  <main><section class="hero" aria-labelledby="hero-title">
     <header class="topbar">
       <a class="brand" href="#inicio" aria-label="Santa Luzia Distribuidora"><img src="assets/santa-luzia-symbol.png" alt="" decoding="async"><span>Santa Luzia<small>Distribuidora</small></span></a>
       <button type="button" class="hero-menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="hero-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button><nav id="hero-nav" aria-label="Navegação principal"><a href="#inicio" aria-current="page">Início</a><a href="#empresa">A empresa</a><a href="#prova-social">Instituições</a><a href="#problema">Desafios e soluções</a><a href="#produtos">Produtos</a><a href="#faq">FAQ</a><a href="#contato">Contato</a></nav>
       
     </header>
-    <div class="hero-atmosphere" aria-hidden="true">
-      <svg class="hero-silk" viewBox="0 0 1600 300" preserveAspectRatio="none" focusable="false">
-        <defs>
-          <linearGradient id="heroSilkFront" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
-            <stop offset="0" stop-color="#eaf4ff" stop-opacity=".45"/>
-            <stop offset=".26" stop-color="#a3ccfb" stop-opacity=".72"/>
-            <stop offset=".48" stop-color="#f6faff" stop-opacity=".78"/>
-            <stop offset=".68" stop-color="#b8d8fc" stop-opacity=".62"/>
-            <stop offset="1" stop-color="#75acf0" stop-opacity=".74"/>
-          </linearGradient>
-          <linearGradient id="heroSilkBack" x1="0" y1=".15" x2="1" y2=".8">
-            <stop offset="0" stop-color="#afd4ff" stop-opacity=".74"/>
-            <stop offset=".45" stop-color="#eef6ff" stop-opacity=".24"/>
-            <stop offset="1" stop-color="#90bff5" stop-opacity=".65"/>
-          </linearGradient>
-          <linearGradient id="heroSilkEdge" x1="0" y1="0" x2="1" y2=".2">
-            <stop offset="0" stop-color="#fff" stop-opacity=".5"/>
-            <stop offset=".3" stop-color="#fff" stop-opacity=".94"/>
-            <stop offset=".65" stop-color="#fff" stop-opacity=".27"/>
-            <stop offset="1" stop-color="#fff" stop-opacity=".94"/>
-          </linearGradient>
-          <filter id="heroSilkSoft" x="-.2" y="-.3" width="1.4" height="1.6"><feGaussianBlur stdDeviation="9"/></filter>
-        </defs>
-        <path d="M-60 128 C 184 62 330 187 535 249 S 867 300 1082 254 S 1402 55 1660 91 L1660 320 H-60Z" fill="url(#heroSilkBack)" filter="url(#heroSilkSoft)"/>
-        <path d="M-40 157 C 181 101 333 223 561 280 S 950 300 1124 239 S 1421 100 1640 109 L1640 310 H-40Z" fill="url(#heroSilkFront)"/>
-        <path d="M-40 157 C 181 101 333 223 561 280 S 950 300 1124 239 S 1421 100 1640 109" fill="none" stroke="url(#heroSilkEdge)" stroke-width="3.2"/>
-        <path d="M-30 203 C 176 144 361 265 598 298 S 1012 291 1195 219 S 1480 162 1630 131" fill="none" stroke="white" stroke-opacity=".56" stroke-width="12" filter="url(#heroSilkSoft)"/>
-        <path d="M-30 205 C 176 144 361 265 598 298 S 1012 291 1195 219 S 1480 162 1630 131" fill="none" stroke="url(#heroSilkEdge)" stroke-width="1.6"/>
-      </svg>
-    </div>
+    <div class="hero-atmosphere" aria-hidden="true"><div class="hero-light"></div><svg class="hero-contours" viewBox="0 0 1440 900" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="contourFade"><stop stop-color="#79b5ed" stop-opacity=".05"/><stop offset=".5" stop-color="#79b5ed" stop-opacity=".42"/><stop offset="1" stop-color="#79b5ed" stop-opacity=".05"/></linearGradient></defs><g fill="none" stroke="url(#contourFade)" stroke-width="1.1"><path d="M-110 805 C160 715 335 775 480 990"/><path d="M-120 825 C155 731 315 790 457 1000"/><path d="M-130 845 C144 751 299 807 437 1010"/><path d="M1040 -130 C1110 88 1315 145 1540 86"/><path d="M1060 -140 C1135 64 1320 125 1550 64"/><path d="M1080 -150 C1160 43 1340 105 1560 44"/></g></svg></div>
     <a class="hero-skip" href="#inicio">Ir para o conteúdo</a>
     <section class="hero-grid" id="inicio" tabindex="-1">
       <div class="hero-copy">
-        <p class="eyebrow">Especialistas em nutrição clínica</p>
-        <h1>Nutrição que <em>cuida de cada momento.</em></h1>
-        <p class="intro">Dietas enterais, nutrição oral e suplementos para hospitais, clínicas e quem precisa de cuidado todos os dias.</p>
-        <div class="buttons"><a class="button button-primary" href="https://wa.me/5591992944871" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.05 4.95A9.9 9.9 0 0 0 12.02 2C6.55 2 2.1 6.45 2.1 11.92c0 1.75.46 3.46 1.34 4.96L2 22l5.28-1.39a9.9 9.9 0 0 0 4.74 1.2h.01c5.47 0 9.92-4.45 9.92-9.92a9.86 9.86 0 0 0-2.9-6.94ZM12.02 20.14a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.13.82.84-3.05-.2-.32a8.22 8.22 0 1 1 6.99 3.88Zm4.5-6.15c-.25-.13-1.48-.73-1.7-.81-.23-.08-.4-.13-.57.13-.17.25-.66.81-.81.97-.15.17-.3.19-.55.06a6.65 6.65 0 0 1-1.97-1.21 7.4 7.4 0 0 1-1.37-1.7c-.14-.25-.01-.39.11-.51.11-.11.25-.3.37-.45.12-.14.17-.25.25-.42.08-.16.04-.31-.02-.44-.06-.12-.57-1.37-.78-1.88-.2-.49-.41-.42-.57-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.6c.12.17 1.77 2.7 4.28 3.79.6.26 1.07.42 1.44.54.61.2 1.17.17 1.61.1.49-.07 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.06-.1-.23-.17-.48-.29Z"/></svg>Fale no WhatsApp</a><a class="button button-secondary" href="https://www.santaluziadist.com.br/" target="_blank" rel="noopener">Ver produtos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4 2 0 2.2 11.2h10.9l2-7.3H6.3"/><circle cx="9" cy="19" r="1"/><circle cx="18" cy="19" r="1"/></svg></a></div>
-        
+        <p class="eyebrow"><span aria-hidden="true"></span>Distribuição especializada em nutrição</p>
+        <h1 id="hero-title">Nutrição clínica.<br><span>Cuidado de<br>ponta a ponta.</span></h1>
+        <p class="intro">Dietas enterais, nutrição oral e suplementos para hospitais, clínicas e home care. Da distribuição ao suporte técnico, perto de quem cuida.</p>
+        <div class="buttons"><a class="button button-primary" href="https://wa.me/5591992944871" target="_blank" rel="noopener">Fale com nossa equipe<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="button button-secondary" href="https://www.santaluziadist.com.br/" target="_blank" rel="noopener">Ver catálogo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+        <div class="hero-region"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Pará, Maranhão, Piauí e Amapá</span></div>
       </div>
-      <div class="showcase" id="hero-produtos" aria-label="Carrossel de produtos EnergyZip">
-        <p class="hero-showcase-title">Conheça a linha EnergyZip</p>
-        <div class="glow" aria-hidden="true"></div>
-        <div class="product left"><img src="" alt="" decoding="async"></div><div class="product center"><img src="" alt="" decoding="async"><div class="product-card"><div class="topline"><span>EnergyZip</span><span id="volume">200 ml</span></div><div class="flavor" id="flavor">Baunilha</div><div class="benefits" id="benefits"></div></div></div><div class="product right"><img src="" alt="" decoding="async"></div>
-        <button class="carousel-arrow prev" type="button" aria-label="Produto anterior">‹</button><button class="carousel-arrow next" type="button" aria-label="Próximo produto">›</button>
-        <div class="pager" aria-label="Escolha um produto"></div><button type="button" class="hero-pause" aria-label="Pausar animações automáticas do Hero" aria-pressed="false"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 4h3v12H6zM11 4h3v12h-3z"/></svg></button>
+      <div class="showcase" id="hero-produtos" role="region" aria-label="Vitrine de produtos EnergyZip">
+        <div class="hero-showcase-title"><span>Em destaque</span><span>Prodiet</span></div>
+        <div class="hero-product-halo" aria-hidden="true"></div>
+        <article class="product center" aria-hidden="false" data-product-index="0"><div class="hero-product-image"><img src="assets/energyzip-baunilha.png" width="1024" height="1024" alt="EnergyZip sabor baunilha" decoding="async" fetchpriority="high"></div><div class="product-card"><div class="topline"><span>EnergyZip</span><span>200 ml</span></div><div class="flavor">Baunilha</div><div class="benefits"><span>Vitamina C</span><span>Selênio + Zinco</span></div></div></article>
+<article class="product parked" aria-hidden="true" data-product-index="1"><div class="hero-product-image"><img src="assets/energyzip-proteina.png" width="1024" height="1024" alt="EnergyZip proteína sabor chocolate" decoding="async" loading="eager"></div><div class="product-card"><div class="topline"><span>EnergyZip</span><span>200 ml</span></div><div class="flavor">Chocolate Proteína</div><div class="benefits"><span>18 g de proteína</span><span>Zero lactose</span></div></div></article>
+<article class="product parked" aria-hidden="true" data-product-index="2"><div class="hero-product-image"><img src="assets/energyzip-chocolate.png" width="1024" height="1024" alt="EnergyZip sabor chocolate" decoding="async" loading="eager"></div><div class="product-card"><div class="topline"><span>EnergyZip</span><span>200 ml</span></div><div class="flavor">Chocolate</div><div class="benefits"><span>Vitamina C</span><span>Selênio + Zinco</span></div></div></article>
+<article class="product parked" aria-hidden="true" data-product-index="3"><div class="hero-product-image"><img src="assets/energyzip-morango.png" width="1024" height="1024" alt="EnergyZip sabor morango" decoding="async" loading="eager"></div><div class="product-card"><div class="topline"><span>EnergyZip</span><span>200 ml</span></div><div class="flavor">Morango</div><div class="benefits"><span>Vitamina C</span><span>Selênio + Zinco</span></div></div></article>
+        <div class="hero-showcase-controls"><div class="pager" aria-label="Escolha um produto"><button type="button" aria-label="Mostrar EnergyZip Baunilha" aria-pressed="true" class="active"></button><button type="button" aria-label="Mostrar EnergyZip Chocolate Proteína" aria-pressed="false" class=""></button><button type="button" aria-label="Mostrar EnergyZip Chocolate" aria-pressed="false" class=""></button><button type="button" aria-label="Mostrar EnergyZip Morango" aria-pressed="false" class=""></button></div><button type="button" class="hero-pause" aria-label="Pausar animações automáticas do Hero" aria-pressed="false"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 4h3v12H6zM11 4h3v12h-3z"/></svg></button></div>
       </div>
+      <a href="#empresa" class="hero-discover"><span>Conheça nossa história</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-5-5 5 5 5-5"/></svg></a>
     </section>
   </section>
-  
   <section class="about-section" id="empresa" aria-labelledby="about-title">
     <span class="section-seam" aria-hidden="true"></span>
     <div class="about-wrap">
@@ -1736,12 +1613,6 @@ html.journey-ready{
 
 
   <script>
-    const products=[
-      {src:"assets/energyzip-baunilha.png",alt:"EnergyZip sabor baunilha",flavor:"Baunilha",benefits:["Vitamina C","Selênio + Zinco"]},
-      {src:"assets/energyzip-proteina.png",alt:"EnergyZip proteína sabor chocolate",flavor:"Chocolate Proteína",benefits:["18g de proteína","Zero lactose"]},
-      {src:"assets/energyzip-chocolate.png",alt:"EnergyZip sabor chocolate",flavor:"Chocolate",benefits:["Vitamina C","Selênio + Zinco"]},
-      {src:"assets/energyzip-morango.png",alt:"EnergyZip sabor morango",flavor:"Morango",benefits:["Vitamina C","Selênio + Zinco"]}
-    ];
     const header=document.querySelector(".topbar");let lastScrollY=window.scrollY;window.addEventListener("scroll",()=>{const y=window.scrollY;if(y<=18){header.classList.remove("is-hidden")}else if(y>lastScrollY+5){header.classList.add("is-hidden")}else if(y<lastScrollY-5){header.classList.remove("is-hidden")}lastScrollY=y},{passive:true});
     const menuToggle=header.querySelector(".hero-menu-toggle"),heroNav=header.querySelector("#hero-nav");
     function setHeroMenu(open){heroNav.dataset.open=String(open);menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");}
@@ -1783,86 +1654,28 @@ html.journey-ready{
     if(typeof ResizeObserver==="function")new ResizeObserver(()=>{queueNav();positionNavIndicator();}).observe(document.querySelector("main"));
     updateActiveNavigation();
     const heroShowcase=document.querySelector(".hero .showcase");
-    const pager=heroShowcase.querySelector(".pager"),flavor=heroShowcase.querySelector("#flavor"),benefits=heroShowcase.querySelector("#benefits");
-    const previous=heroShowcase.querySelector(".carousel-arrow.prev"),next=heroShowcase.querySelector(".carousel-arrow.next");
-    const productCard=heroShowcase.querySelector(".product-card"),pauseButton=heroShowcase.querySelector(".hero-pause");
-    const heroRoot=heroShowcase.closest(".hero");
-    const motionPreference=window.matchMedia("(prefers-reduced-motion: reduce)");
-    const heroCards=[...heroShowcase.querySelectorAll(":scope > .product")];
-    // Each product owns a permanent card. No asynchronous reassignment of images or metadata.
-    while(heroCards.length<products.length){
-      const card=heroCards[0].cloneNode(true);
-      card.className="product parked";
-      heroShowcase.insertBefore(card,previous);heroCards.push(card);
-    }
-    let current=0,heroTimer=0,heroVisible=false,heroPaused=false,manualPause=false,hoverPause=false;
-    const heroMod=n=>(n+products.length)%products.length;
-    heroCards.forEach((card,i)=>{
-      const img=card.querySelector("img");
-      img.src=products[i].src;img.alt=products[i].alt;
-      img.loading="eager";img.decoding="async";
-      card.dataset.productIndex=String(i);
-      
-      const copy=card.querySelector(".product-card");
-      if(!copy){const label=productCard.cloneNode(true);label.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));card.append(label);}
-    
-    });
-    products.forEach((_,i)=>{
-      const button=document.createElement("button");button.type="button";
-      button.setAttribute("aria-label","Mostrar produto "+(i+1));
-      button.onclick=()=>goTo(i,true);pager.append(button);
-    });
-    function renderHero(direction=1){
-      const left=heroMod(current-1),right=heroMod(current+1);
-      // Put the previously hidden card at the incoming edge before revealing it.
-      const parked=heroCards.find(card=>card.classList.contains("parked"));
-      if(parked){
-        parked.style.transition="none";
-        parked.style.setProperty("--park-x",direction>0?"145%":"-145%");
-        void parked.offsetWidth;
-        parked.style.transition="";
-      }
-      // Commit all four positions and the corresponding copy in a single JS turn.
+    const heroRoot=heroShowcase.closest(".hero"),pager=heroShowcase.querySelector(".pager"),pauseButton=heroShowcase.querySelector(".hero-pause");
+    const heroCards=[...heroShowcase.querySelectorAll(":scope > .product")],heroDots=[...pager.querySelectorAll("button")];
+    const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
+    let current=0,heroTimer=0,heroVisible=false,manualPause=false,hoverPause=false,focusPause=false;
+    const heroMod=n=>(n+heroCards.length)%heroCards.length;
+    function renderHero(){
       heroCards.forEach((card,i)=>{
-        const role=i===current?"center":i===left?"left":i===right?"right":"parked";
-        if(role==="parked")card.style.setProperty("--park-x",direction>0?"-145%":"145%");
-        card.className="product "+role;
-        card.setAttribute("aria-hidden",role==="parked"?"true":"false");
+        const active=i===current;
+        card.className="product "+(active?"center":"parked");
+        card.setAttribute("aria-hidden",String(!active));
+        heroDots[i].classList.toggle("active",active);
+        heroDots[i].setAttribute("aria-pressed",String(active));
       });
-      heroCards.forEach((card,i)=>{
-        const copy=card.querySelector(".product-card");
-        const active=products[i];
-        copy.querySelector(".flavor").textContent=active.flavor;
-        copy.querySelector(".benefits").replaceChildren(...active.benefits.map(item=>{const span=document.createElement("span");span.textContent=item;return span;}));
-        copy.setAttribute("aria-hidden",String(i!==current));
-        const side=i!==current&&!card.classList.contains("parked");
-        card.tabIndex=side?0:-1;
-        if(side){card.setAttribute("role","button");card.setAttribute("aria-label","Mostrar "+active.alt);}
-        else{card.removeAttribute("role");card.removeAttribute("aria-label");}
-      });
-      [...pager.children].forEach((button,i)=>{button.classList.toggle("active",i===current);button.setAttribute("aria-pressed",String(i===current));});
     }
     function scheduleHero(){
       clearTimeout(heroTimer);heroTimer=0;
       heroRoot.dataset.ambientPaused=String(document.hidden||!heroVisible||manualPause||motionPreference.matches);
-      if(document.hidden||!heroVisible||heroPaused||manualPause||hoverPause||motionPreference.matches)return;
-      heroTimer=setTimeout(()=>{heroTimer=0;if(!document.hidden&&heroVisible&&!heroPaused&&!manualPause&&!hoverPause&&!motionPreference.matches)rotateCarousel(1);},5400);
+      if(document.hidden||!heroVisible||manualPause||hoverPause||focusPause||motionPreference.matches)return;
+      heroTimer=setTimeout(()=>{heroTimer=0;goTo(current+1);},5400);
     }
-    function goTo(index,manual=false){
-      const target=heroMod(index);
-      if(target!==current){
-        const forward=heroMod(target-current),backward=heroMod(current-target);
-        current=target;renderHero(forward<=backward?1:-1);
-      }
-      scheduleHero();
-    }
-    function rotateCarousel(direction,manual=false){goTo(current+direction,manual);}
-    previous.onclick=()=>rotateCarousel(-1,true);next.onclick=()=>rotateCarousel(1,true);
-    heroShowcase.addEventListener("click",event=>{
-      const card=event.target.closest(".product");if(!card)return;
-      if(card.classList.contains("left"))rotateCarousel(-1,true);
-      else if(card.classList.contains("right"))rotateCarousel(1,true);
-    });
+    function goTo(index){current=heroMod(index);renderHero();scheduleHero();}
+    heroDots.forEach((dot,i)=>dot.addEventListener("click",()=>goTo(i)));
     pauseButton.addEventListener("click",()=>{
       manualPause=!manualPause;
       pauseButton.setAttribute("aria-pressed",String(manualPause));
@@ -1870,22 +1683,18 @@ html.journey-ready{
       pauseButton.querySelector("path").setAttribute("d",manualPause?"M7 4l9 6-9 6z":"M6 4h3v12H6zM11 4h3v12h-3z");
       scheduleHero();
     });
-    heroShowcase.addEventListener("pointerenter",event=>{if(event.pointerType==="mouse"){hoverPause=true;scheduleHero();}});
+    heroShowcase.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){hoverPause=true;scheduleHero();}});
     heroShowcase.addEventListener("pointerleave",()=>{hoverPause=false;scheduleHero();});
-    heroShowcase.addEventListener("keydown",event=>{
-      const card=event.target.closest(".product");
-      if(card&&(event.key==="Enter"||event.key===" ")){event.preventDefault();card.click();}
-      if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();rotateCarousel(event.key==="ArrowLeft"?-1:1,true);}
+    heroShowcase.addEventListener("focusin",()=>{focusPause=true;scheduleHero();});
+    heroShowcase.addEventListener("focusout",e=>{if(!heroShowcase.contains(e.relatedTarget)){focusPause=false;scheduleHero();}});
+    pager.addEventListener("keydown",e=>{
+      if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+      e.preventDefault();goTo(current+(e.key==="ArrowRight"?1:-1));heroDots[current].focus();
     });
-    heroShowcase.addEventListener("focusin",()=>{heroPaused=true;scheduleHero();});
-    heroShowcase.addEventListener("focusout",event=>{if(!heroShowcase.contains(event.relatedTarget)){heroPaused=false;scheduleHero();}});
-    document.addEventListener("visibilitychange",()=>{scheduleHero();});
+    document.addEventListener("visibilitychange",scheduleHero);
     window.addEventListener("pageshow",()=>{renderHero();scheduleHero();});
     if(motionPreference.addEventListener)motionPreference.addEventListener("change",scheduleHero);
-    if("IntersectionObserver" in window){
-      const heroCarouselObserver=new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;scheduleHero();},{threshold:0.15});
-      heroCarouselObserver.observe(heroShowcase);
-    }else heroVisible=true;
+    if("IntersectionObserver" in window){new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;scheduleHero();},{threshold:.15}).observe(heroShowcase);}else heroVisible=true;
     renderHero();scheduleHero();
     const aboutSection=document.querySelector(".about-section");
     if(aboutSection){

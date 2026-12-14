@@ -17,8 +17,8 @@ const server=http.createServer((req,res)=>{
   const browser=await chromium.launch({headless:true});
   const url='http://127.0.0.1:'+server.address().port;
   try{
-    for(const width of [1440,1024,768,390]){
-      const page=await browser.newPage({viewport:{width,height:width<900?844:900}});
+    for(const width of [1440,1366,1024,768,390]){
+      const page=await browser.newPage({viewport:{width,height:width===1366?607:width<900?844:900}});
       const errors=[];page.on('pageerror',e=>errors.push(e.message));
       await page.goto(url,{waitUntil:'domcontentloaded'});
       await page.waitForFunction(()=>document.documentElement.classList.contains('journey-ready'));
@@ -26,7 +26,7 @@ const server=http.createServer((req,res)=>{
       const initial=await snapshot();assert.equal(initial.length,4);
       assert.equal(await page.locator('.hero .topbar a[aria-current="page"]').getAttribute('href'),'#inicio');
       assert.equal(await page.locator('.hero-showcase-title').isVisible(),true);
-      assert.equal(await page.locator('.hero .showcase .carousel-arrow.next').isVisible(),false);
+      assert.equal(await page.locator('.hero .showcase .carousel-arrow').count(),0);
       assert.equal(await page.locator('.hero .showcase .pager').isVisible(),true);
       assert.equal(await page.locator('.hero .showcase .pager button').count(),4);
       const expected=initial.map(({src,flavor})=>({src,flavor}));
@@ -34,7 +34,8 @@ const server=http.createServer((req,res)=>{
         await page.locator('.hero .showcase .pager button').nth((i+1)%4).evaluate(x=>x.click());
         if(i%3===0)await page.locator('.hero .showcase .pager button').nth(i%4).evaluate(x=>x.click());
         const state=await snapshot();
-        for(const role of ['center','left','right','parked'])assert.equal(state.filter(x=>x.role==='product '+role).length,1);
+        assert.equal(state.filter(x=>x.role==='product center').length,1);
+        assert.equal(state.filter(x=>x.role==='product parked').length,3);
         assert.deepEqual(state.map(({src,flavor})=>({src,flavor})),expected);
       }
       if(width<=900){
@@ -55,8 +56,10 @@ const server=http.createServer((req,res)=>{
       assert.deepEqual(await snapshot(),before);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Horizontal overflow at '+width);
       assert.deepEqual(errors,[]);
+      assert.equal(await page.locator('.hero .showcase .product.center img').evaluate(img=>img.complete&&img.naturalWidth>0),true);
+      if(width>=1200){const bounds=await page.locator('.hero').boundingBox();assert.ok(bounds.height<=await page.evaluate(()=>innerHeight+2),'Hero exceeds first screen');}
       await page.screenshot({path:'hero-'+width+'.png'});
-      if(width===1440||width===390){const shot=await page.screenshot({type:'jpeg',quality:48});const b64=shot.toString('base64');for(let p=0;p<b64.length;p+=6000)console.log('HERO_CAPTURE '+width+' '+(p/6000)+' '+b64.slice(p,p+6000));}
+      if(width===1440||width===1366||width===390){const shot=await page.screenshot({type:'jpeg',quality:48});const b64=shot.toString('base64');for(let p=0;p<b64.length;p+=6000)console.log('HERO_CAPTURE '+width+' '+(p/6000)+' '+b64.slice(p,p+6000));}
       console.log('PASS '+width+'px: carousel roles, metadata, pause, scroll, mobile navigation and no page errors');
       await page.close();
     }
