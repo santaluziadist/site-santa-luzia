@@ -934,7 +934,7 @@ html.journey-ready{
 .journey-ready body{background:#fff}
 .journey-ready main{position:relative;isolation:isolate;background:transparent}
 .journey-ready .journey-layer{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#fff}
-.journey-ready .journey-layer canvas{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center center;mask-image:none}
+.journey-ready .journey-layer canvas{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:fill;mask-image:none}
 .journey-ready main>section{background:transparent;border-top-color:transparent;overflow:clip}
 .journey-ready main>section:before,.journey-ready main>section:after{display:none}
 .journey-ready .topbar.is-hidden{opacity:1;transform:none;pointer-events:auto}
@@ -2046,6 +2046,57 @@ html.journey-ready{
   const W=432,H=768,TOTAL=240,PER=12,SHEETS=20;
   canvas.width=W;canvas.height=H;layer.append(canvas);main.prepend(layer);
   const ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});if(!ctx)return;
+  const frameCanvas=document.createElement('canvas');frameCanvas.width=W;frameCanvas.height=H;
+  const frameCtx=frameCanvas.getContext('2d');
+  const sample=document.createElement('canvas');sample.width=8;sample.height=24;
+  const sampleCtx=sample.getContext('2d',{willReadFrequently:true});
+  const bg=document.createElement('canvas');bg.width=48;bg.height=48;
+  const bgCtx=bg.getContext('2d');
+  let viewportW=1,viewportH=1,headerHeight=76;
+  function resizeCanvas(){
+    const box=layer.getBoundingClientRect();
+    const width=Math.max(1,Math.round(box.width||innerWidth)),height=Math.max(1,Math.round(box.height||innerHeight));
+    const ratio=Math.min(devicePixelRatio||1,1.4,1920/width,1440/height);
+    const pw=Math.round(width*ratio),ph=Math.round(height*ratio);
+    if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;drawn=-1;}
+    viewportW=width;viewportH=height;
+    headerHeight=parseFloat(getComputedStyle(root).getPropertyValue('--journey-header'))||76;
+  }
+  function extendBackground(dx,dy,dw,dh){
+    // Extend the actual neutral tones of the frame across the viewport;
+    // no stretched objects and no visible portrait-video rectangle.
+    sampleCtx.clearRect(0,0,8,24);
+    sampleCtx.drawImage(frameCanvas,0,0,Math.round(W*.045),H,0,0,4,24);
+    sampleCtx.drawImage(frameCanvas,Math.round(W*.955),0,W-Math.round(W*.955),H,4,0,4,24);
+    const pixels=sampleCtx.getImageData(0,0,8,24).data;
+    const colors=[];
+    for(let row=0;row<24;row++){
+      const pair=[];
+      for(let side=0;side<2;side++){
+        const rgb=[0,0,0];for(let j=0;j<4;j++)for(let k=0;k<3;k++)rgb[k]+=pixels[(row*8+side*4+j)*4+k]/4;
+        const neutral=clamp((rgb[0]+rgb[1]+rgb[2])/3,212,249);
+        pair.push(rgb.map(v=>clamp(neutral+(v-neutral)*.25,210,252)));
+      }colors.push(pair);
+    }
+    const data=bgCtx.createImageData(48,48);
+    for(let y=0;y<48;y++){
+      const sy=clamp(((y+.5)/48*viewportH-dy)/dh*23,0,23);
+      const a=Math.floor(sy),b=Math.min(23,a+1),p=sy-a;
+      const edge=colors[a].map((rgb,s)=>rgb.map((v,k)=>v+(colors[b][s][k]-v)*p));
+      for(let x=0;x<48;x++){
+        const px=(x+.5)/48*viewportW;
+        const u=clamp((px-dx)/dw,0,1);
+        const dist=px<dx?dx-px:px>dx+dw?px-dx-dw:0;
+        const fade=clamp(dist/Math.max(1,viewportW*.27),0,1);
+        const w=fade*fade*(3-2*fade);
+        const idx=(y*48+x)*4;
+        for(let k=0;k<3;k++){const base=edge[0][k]*(1-u)+edge[1][k]*u;data.data[idx+k]=Math.round(base+(255-base)*w);}
+        data.data[idx+3]=255;
+      }
+    }
+    bgCtx.putImageData(data,0,0);
+    ctx.drawImage(bg,0,0,viewportW,viewportH);
+  }
   const blobs=new Map(),decoded=new Map(),pending=new Map();
   let active=false,started=false,raf=0,current=0,target=0,drawn=-1,lastTime=0,end=1;
   const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
@@ -2081,15 +2132,40 @@ html.journey-ready{
     })();
     pending.set(i,task);task.finally(()=>pending.delete(i)).catch(()=>{});return task;
   }
-  function paint(n){
-    n=clamp(Math.round(n),0,TOTAL-1);
-    const img=decoded.get(sheetFor(n));
-    if(!img||n===drawn)return false;
-    const local=n%PER;
-    ctx.drawImage(img,(local%4)*W,Math.floor(local/4)*H,W,H,0,0,W,H);
-    drawn=n;return true;
+  function paint(frame){
+    frame=clamp(Math.round(frame),0,TOTAL-1);
+    const index=sheetFor(frame),img=decoded.get(index);
+    if(!img||frame===drawn)return false;
+    const local=frame%PER;
+    frameCtx.globalCompositeOperation='source-over';
+    frameCtx.clearRect(0,0,W,H);
+    frameCtx.drawImage(img,(local%4)*W,Math.floor(local/4)*H,W,H,0,0,W,H);
+    const fx=.5,fy=.5;
+    const usable=viewportH-headerHeight;
+    const mobile=!desktop.matches;
+    const region=mobile?Math.min(370,Math.max(180,viewportH*.36)):usable;
+    const scale=mobile?Math.min(viewportW*.94/W,region/H):Math.min(viewportW*.48/W,usable/H);
+    const dw=W*scale,dh=H*scale;
+    const dx=viewportW/2-fx*dw;
+    const dy=headerHeight+region/2-fy*dh;
+    ctx.setTransform(canvas.width/viewportW,0,0,canvas.height/viewportH,0,0);
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+    extendBackground(dx,dy,dw,dh);
+    // Soft integration at all edges of the source without a player border.
+    frameCtx.globalCompositeOperation='destination-in';
+    let mask=frameCtx.createLinearGradient(0,0,W,0);
+    mask.addColorStop(0,'transparent');mask.addColorStop(.075,'#000');mask.addColorStop(.925,'#000');mask.addColorStop(1,'transparent');
+    frameCtx.fillStyle=mask;frameCtx.fillRect(0,0,W,H);
+    mask=frameCtx.createLinearGradient(0,0,0,H);
+    mask.addColorStop(0,'transparent');mask.addColorStop(.055,'#000');mask.addColorStop(.945,'#000');mask.addColorStop(1,'transparent');
+    frameCtx.fillStyle=mask;frameCtx.fillRect(0,0,W,H);
+    frameCtx.globalCompositeOperation='source-over';
+    ctx.drawImage(frameCanvas,dx,dy,dw,dh);
+    drawn=frame;return true;
   }
   function measure(){
+    if(!active)return;
+    resizeCanvas();
     end=Math.max(1,main.getBoundingClientRect().bottom+scrollY-innerHeight);
     schedule();
   }
