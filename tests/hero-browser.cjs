@@ -24,6 +24,8 @@ const server=http.createServer((req,res)=>{
       await page.waitForFunction(()=>document.documentElement.classList.contains('journey-ready'));
       const snapshot=()=>page.evaluate(()=>[...document.querySelectorAll('.hero .showcase > .product')].map(x=>({role:x.className,src:x.querySelector('img').getAttribute('src'),flavor:x.querySelector('.flavor').textContent})));
       const initial=await snapshot();assert.equal(initial.length,4);
+      assert.equal(await page.locator('.hero .topbar a[aria-current="page"]').getAttribute('href'),'#inicio');
+      assert.equal(await page.locator('.hero-showcase-title').isVisible(),true);
       assert.equal(await page.locator('.hero .showcase .carousel-arrow.next').isVisible(),false);
       assert.equal(await page.locator('.hero .showcase .pager').isVisible(),true);
       assert.equal(await page.locator('.hero .showcase .pager button').count(),4);
@@ -49,10 +51,12 @@ const server=http.createServer((req,res)=>{
       await page.waitForTimeout(850);
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       await page.waitForTimeout(700);
+      assert.equal(await page.locator('.hero .topbar a[aria-current="page"]').getAttribute('href'),'#inicio');
       assert.deepEqual(await snapshot(),before);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Horizontal overflow at '+width);
       assert.deepEqual(errors,[]);
       await page.screenshot({path:'hero-'+width+'.png'});
+      if(width===1440||width===390){const shot=await page.screenshot({type:'jpeg',quality:48});const b64=shot.toString('base64');for(let p=0;p<b64.length;p+=6000)console.log('HERO_CAPTURE '+width+' '+(p/6000)+' '+b64.slice(p,p+6000));}
       console.log('PASS '+width+'px: carousel roles, metadata, pause, scroll, mobile navigation and no page errors');
       await page.close();
     }

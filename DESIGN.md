@@ -25,3 +25,9 @@ Escopo: site institucional. A versão em produção não deve ser alterada sem a
 - Indicadores discretos abaixo do produto; setas laterais ocultas mesmo em foco; manter teclado e pausa acessível.
 - Quadros na resolução nativa 720×1280, atlas de seis quadros e cache limitado.
 - Movimento ambiente suave nas camadas decorativas, com pausa e movimento reduzido. Vídeo central exclusivamente controlado pela rolagem.
+
+## Hero editorial — revisão autônoma
+- Direção de arte: nutrição clínica, superfície azul-perolada, comunicação direta e produtos reais em vitrine leve. A linguagem Swiss é uma referência de organização, não uma substituição dos tokens de marca.
+- Diferenciador: uma jornada nutricional contínua, com vídeo central sincronizado, preservada integralmente. Texto comercial à esquerda, vitrine em vidro discreto à direita.
+- Indicador de navegação baseado na posição atual das seções, com transição por transform; sem setas visíveis no carrossel.
+- Novas referências consultadas: RobMitt/grill-me-skill (resolver decisões pelo contexto), obra/superpowers (evidência antes de declarar conclusão), Ilm-Alan/frontend-design (direção visual e conteúdo real), ComposioHQ/awesome-claude-skills (webapp-testing), vercel-labs/agent-skills (Web Interface Guidelines), vercel-labs/agent-browser (inspeção de navegador), mattpocock/skills (implementação e revisão), vercel-labs/skills (descoberta e gestão de skills). Não instalar dependências sem necessidade; distinguir referências de ferramentas executadas.
