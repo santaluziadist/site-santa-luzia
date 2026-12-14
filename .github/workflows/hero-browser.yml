@@ -1,0 +1,23 @@
+name: Hero browser quality
+on:
+  push:
+    branches: [plan-scroll-video]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hero:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare site and browser
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Verify Hero in Chromium
+        run: node tests/hero-browser.cjs
