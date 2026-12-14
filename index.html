@@ -934,7 +934,7 @@ html.journey-ready{
 .journey-ready body{background:#fff}
 .journey-ready main{position:relative;isolation:isolate;background:transparent}
 .journey-ready .journey-layer{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#fff}
-.journey-ready .journey-layer canvas{display:block;position:absolute;left:50%;top:calc(var(--journey-header) + (100dvh - var(--journey-header))/2);transform:translate(-50%,-50%);width:auto;height:calc(100dvh - var(--journey-header));max-width:100vw;max-height:calc(100dvh - var(--journey-header));object-fit:contain;mask-image:linear-gradient(to right,transparent 0%,#000 12%,#000 88%,transparent 100%)}
+.journey-ready .journey-layer canvas{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center center;mask-image:none}
 .journey-ready main>section{background:transparent;border-top-color:transparent;overflow:clip}
 .journey-ready main>section:before,.journey-ready main>section:after{display:none}
 .journey-ready .topbar.is-hidden{opacity:1;transform:none;pointer-events:auto}
@@ -994,13 +994,12 @@ html.journey-ready{
 }
 @media(max-width:1199px){
   html.journey-ready{--journey-mobile-height:clamp(180px,36dvh,370px)}
-  .journey-ready .journey-layer canvas{top:calc(var(--journey-header) + var(--journey-mobile-height)/2);height:var(--journey-mobile-height);max-width:100vw}
-  
+
   .journey-ready main{padding-top:var(--journey-header)}
   .journey-ready main>section{padding-top:calc(var(--journey-mobile-height) + 22px);min-height:calc(100dvh - var(--journey-header))}
   .journey-ready main>.hero{padding-top:calc(var(--journey-mobile-height) + 14px)}
   .journey-ready .hero-grid{min-height:0;padding-top:18px}
-  .journey-ready :is(.hero-grid,.about-wrap,.social-wrap,.challenge-wrap,.portfolio-wrap,.faq-wrap,.cta-wrap){background:rgba(255,255,255,.92);border-radius:0}
+  .journey-ready :is(.hero-grid,.about-wrap,.social-wrap,.challenge-wrap,.portfolio-wrap,.faq-wrap,.cta-wrap){background:transparent;border-radius:0}
   .journey-ready section[id]{scroll-margin-top:var(--journey-header)}
 }
 @media(max-width:900px){html.journey-ready{--journey-header:68px}}
