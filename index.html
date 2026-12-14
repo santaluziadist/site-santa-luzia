@@ -1027,11 +1027,11 @@ html.journey-ready{
   .journey-ready main>.hero{min-height:100dvh;padding-top:94px;padding-bottom:0}
   .journey-ready .hero .hero-grid{width:min(1580px,calc(100% - clamp(64px,7.4vw,120px)));min-height:calc(100dvh - 94px);padding:16px 0 24px;column-gap:clamp(10px,1.1vw,24px);align-items:center}
   .journey-ready .hero .hero-grid>div:first-child{align-self:center}
-  .journey-ready .hero .hero-grid h1{font-size:clamp(39px,3.45vw,64px);letter-spacing:-.055em;line-height:1.06;text-wrap:balance}
-  .journey-ready .hero .intro{margin-top:22px;margin-bottom:27px;font-size:clamp(15px,1.2vw,18px)}
-  .journey-ready .hero .showcase{height:clamp(350px,calc(100dvh - 140px),550px);overflow:visible}
-  .journey-ready .hero .showcase .product.center{width:min(330px,72%);height:clamp(315px,calc(100dvh - 185px),470px);transform:translate3d(0,0,0)}
-  .journey-ready .hero .showcase .product.left,.journey-ready .hero .showcase .product.right{height:clamp(225px,calc((100dvh - 185px)*.70),335px)}
+  .journey-ready .hero .hero-grid h1{font-size:clamp(43px,3.83vw,68px);letter-spacing:-.055em;line-height:1.06;text-wrap:balance}
+  .journey-ready .hero .intro{margin-top:22px;margin-bottom:27px;font-size:clamp(16px,1.29vw,19px)}
+  .journey-ready .hero .showcase{height:clamp(330px,calc(100dvh - 155px),500px);overflow:visible}
+  .journey-ready .hero .showcase .product.center{width:min(290px,65%);height:clamp(285px,calc(100dvh - 210px),415px);transform:translate3d(0,0,0)}
+  .journey-ready .hero .showcase .product.left,.journey-ready .hero .showcase .product.right{width:49%;height:clamp(205px,calc((100dvh - 210px)*.70),295px)}
   .journey-ready .hero .showcase .product.left{transform:translate3d(-70%,20px,-70px) scale(.92) rotateY(10deg)}
   .journey-ready .hero .showcase .product.right{transform:translate3d(70%,20px,-70px) scale(.92) rotateY(-10deg)}
 }
@@ -1047,6 +1047,12 @@ html.journey-ready{
   .hero-silk{height:170px}
 }
 @media(prefers-reduced-motion:reduce){.hero .showcase .carousel-arrow,.hero .showcase .pager{transition:none}}
+
+/* Stable carousel roles, including a fourth preloaded card outside the visible stack. */
+.hero .showcase .product.parked{width:48%;height:65%;opacity:0;z-index:1;pointer-events:none;transform:translate3d(var(--park-x,145%),24px,-190px) scale(.72);filter:blur(1.5px) saturate(.9)}
+.hero .showcase .product-card{animation:none;opacity:1;transform:none}
+.hero .showcase .product{transition:transform .68s cubic-bezier(.22,.61,.36,1),opacity .42s ease,filter .68s ease,width .68s ease,height .68s ease}
+@media(prefers-reduced-motion:reduce){.hero .showcase .product,.hero .showcase .product img{transition:none}}
 </style>
 </head>
 <body>
@@ -1572,72 +1578,83 @@ html.journey-ready{
       },{rootMargin:"-28% 0px -58% 0px",threshold:[0,.01,.1,.25,.5]});
       navTargets.forEach(section=>navObserver.observe(section));
     }
-    let cards=[...document.querySelectorAll(".product")],pager=document.querySelector(".pager"),flavor=document.querySelector("#flavor"),benefits=document.querySelector("#benefits"),previous=document.querySelector(".carousel-arrow.prev"),next=document.querySelector(".carousel-arrow.next");let current=0,timer,carouselBusy=false;
-    const productCard=document.querySelector(".product-card");
-    products.forEach((_,i)=>{const button=document.createElement("button");button.setAttribute("aria-label","Mostrar produto "+(i+1));button.onclick=()=>goTo(i,true);pager.append(button)});
-    const updateMeta=()=>{const active=products[current];flavor.textContent=active.flavor;benefits.innerHTML=active.benefits.map(item=>"<span>"+item+"</span>").join("");[...pager.children].forEach((button,i)=>button.classList.toggle("active",i===current));};
-    const setCardProduct=(card,index)=>{const item=products[(index+products.length)%products.length];const img=card.querySelector("img");img.src=item.src;img.alt=item.alt;};
-    const initCarousel=()=>{setCardProduct(cards[0],current-1);setCardProduct(cards[1],current);setCardProduct(cards[2],current+1);cards[0].className="product left";cards[1].className="product center";cards[2].className="product right";cards[1].append(productCard);updateMeta();};
-    const prepareEnteringCard=(card,side,index)=>{
-      card.style.transition="none";
-      setCardProduct(card,index);
-      card.className="product "+(side==="right"?"enter-right":"enter-left");
-      void card.offsetWidth;
-      card.style.transition="";
-      requestAnimationFrame(()=>requestAnimationFrame(()=>{card.className="product "+side}));
-    };
-    const rotateCarousel=(direction,manual=false)=>new Promise(resolve=>{
-      if(carouselBusy){resolve();return}
-      carouselBusy=true;
-      productCard.animate([{opacity:1},{opacity:0}],{duration:180,easing:"ease-out",fill:"forwards"});
-      const [left,center,right]=cards;
-
-      if(direction>0){
-        left.className="product exit-left";
-        center.className="product left";
-        right.className="product center";
-
-        setTimeout(()=>{
-          current=(current+1)%products.length;
-          right.append(productCard);
-          productCard.animate([{opacity:0,transform:"translateX(14px)"},{opacity:1,transform:"translateX(0)"}],{duration:420,easing:"cubic-bezier(.22,.61,.36,1)",fill:"both"});
-          prepareEnteringCard(left,"right",current+1);
-          cards=[center,right,left];
-          updateMeta();
-        },430);
-
-        setTimeout(()=>{carouselBusy=false;resolve()},920);
-      }else{
-        right.className="product exit-right";
-        center.className="product right";
-        left.className="product center";
-
-        setTimeout(()=>{
-          current=(current-1+products.length)%products.length;
-          left.append(productCard);
-          productCard.animate([{opacity:0,transform:"translateX(-14px)"},{opacity:1,transform:"translateX(0)"}],{duration:420,easing:"cubic-bezier(.22,.61,.36,1)",fill:"both"});
-          prepareEnteringCard(right,"left",current-1);
-          cards=[right,left,center];
-          updateMeta();
-        },430);
-
-        setTimeout(()=>{carouselBusy=false;resolve()},920);
-      }
-
-      if(manual){clearInterval(timer);timer=setInterval(()=>rotateCarousel(1),5400)}
+    const heroShowcase=document.querySelector(".hero .showcase");
+    const pager=heroShowcase.querySelector(".pager"),flavor=heroShowcase.querySelector("#flavor"),benefits=heroShowcase.querySelector("#benefits");
+    const previous=heroShowcase.querySelector(".carousel-arrow.prev"),next=heroShowcase.querySelector(".carousel-arrow.next");
+    const productCard=heroShowcase.querySelector(".product-card");
+    const motionPreference=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const heroCards=[...heroShowcase.querySelectorAll(":scope > .product")];
+    // Each product owns a permanent card. No asynchronous reassignment of images or metadata.
+    while(heroCards.length<products.length){
+      const card=heroCards[0].cloneNode(true);
+      card.className="product parked";
+      heroShowcase.insertBefore(card,previous);heroCards.push(card);
+    }
+    let current=0,heroTimer=0,heroVisible=false,heroPaused=false;
+    const heroMod=n=>(n+products.length)%products.length;
+    heroCards.forEach((card,i)=>{
+      const img=card.querySelector("img");
+      img.src=products[i].src;img.alt=products[i].alt;
+      img.loading="eager";img.decoding="async";
+      card.dataset.productIndex=String(i);
     });
-    const goTo=async(index,manual=false)=>{
-      const target=(index+products.length)%products.length;
-      if(target===current)return;
-      let forward=(target-current+products.length)%products.length;
-      let backward=(current-target+products.length)%products.length;
-      const direction=forward<=backward?1:-1;
-      const steps=Math.min(forward,backward);
-      for(let i=0;i<steps;i++)await rotateCarousel(direction,manual&&i===steps-1);
-    };
+    products.forEach((_,i)=>{
+      const button=document.createElement("button");button.type="button";
+      button.setAttribute("aria-label","Mostrar produto "+(i+1));
+      button.onclick=()=>goTo(i,true);pager.append(button);
+    });
+    function renderHero(direction=1){
+      const left=heroMod(current-1),right=heroMod(current+1);
+      // Put the previously hidden card at the incoming edge before revealing it.
+      const parked=heroCards.find(card=>card.classList.contains("parked"));
+      if(parked){
+        parked.style.transition="none";
+        parked.style.setProperty("--park-x",direction>0?"145%":"-145%");
+        void parked.offsetWidth;
+        parked.style.transition="";
+      }
+      // Commit all four positions and the corresponding copy in a single JS turn.
+      heroCards.forEach((card,i)=>{
+        const role=i===current?"center":i===left?"left":i===right?"right":"parked";
+        if(role==="parked")card.style.setProperty("--park-x",direction>0?"-145%":"145%");
+        card.className="product "+role;
+        card.setAttribute("aria-hidden",role==="parked"?"true":"false");
+      });
+      const active=products[current];heroCards[current].append(productCard);
+      flavor.textContent=active.flavor;
+      benefits.replaceChildren(...active.benefits.map(item=>{const span=document.createElement("span");span.textContent=item;return span;}));
+      [...pager.children].forEach((button,i)=>{button.classList.toggle("active",i===current);button.setAttribute("aria-pressed",String(i===current));});
+    }
+    function scheduleHero(){
+      clearTimeout(heroTimer);heroTimer=0;
+      if(document.hidden||!heroVisible||heroPaused||motionPreference.matches)return;
+      heroTimer=setTimeout(()=>{heroTimer=0;if(!document.hidden&&heroVisible&&!heroPaused)rotateCarousel(1);},5400);
+    }
+    function goTo(index,manual=false){
+      const target=heroMod(index);
+      if(target!==current){
+        const forward=heroMod(target-current),backward=heroMod(current-target);
+        current=target;renderHero(forward<=backward?1:-1);
+      }
+      scheduleHero();
+    }
+    function rotateCarousel(direction,manual=false){goTo(current+direction,manual);}
     previous.onclick=()=>rotateCarousel(-1,true);next.onclick=()=>rotateCarousel(1,true);
-    document.querySelector(".hero .showcase").addEventListener("click",event=>{const card=event.target.closest(".product");if(!card)return;if(card.classList.contains("left"))rotateCarousel(-1,true);else if(card.classList.contains("right"))rotateCarousel(1,true);});
-    initCarousel();timer=setInterval(()=>rotateCarousel(1),5400);
+    heroShowcase.addEventListener("click",event=>{
+      const card=event.target.closest(".product");if(!card)return;
+      if(card.classList.contains("left"))rotateCarousel(-1,true);
+      else if(card.classList.contains("right"))rotateCarousel(1,true);
+    });
+    heroShowcase.addEventListener("focusin",()=>{heroPaused=true;scheduleHero();});
+    heroShowcase.addEventListener("focusout",event=>{if(!heroShowcase.contains(event.relatedTarget)){heroPaused=false;scheduleHero();}});
+    document.addEventListener("visibilitychange",()=>{scheduleHero();});
+    window.addEventListener("pageshow",()=>{renderHero();scheduleHero();});
+    if(motionPreference.addEventListener)motionPreference.addEventListener("change",scheduleHero);
+    if("IntersectionObserver" in window){
+      const heroCarouselObserver=new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;scheduleHero();},{threshold:0.15});
+      heroCarouselObserver.observe(heroShowcase);
+    }else heroVisible=true;
+    renderHero();scheduleHero();
     const aboutSection=document.querySelector(".about-section");
     if(aboutSection){
       const revealAbout=()=>{
@@ -2219,7 +2236,7 @@ html.journey-ready{
     const usable=viewportH-headerHeight;
     const mobile=!desktop.matches;
     const region=mobile?Math.min(370,Math.max(180,viewportH*.36)):usable;
-    const scale=mobile?Math.min(viewportW*.94/W,region/H):Math.min(viewportW*.54/W,usable*1.20/H);
+    const scale=mobile?Math.min(viewportW*.94/W,region/H):Math.min(viewportW*.58/W,usable*1.28/H);
     const dw=W*scale,dh=H*scale;
     const dx=viewportW/2-fx*dw;
     const dy=headerHeight+region/2-fy*dh;
