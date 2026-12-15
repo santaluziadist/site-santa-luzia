@@ -34,3 +34,13 @@ Baseline f9ea802f95e6a733aaea5256ac3b7b2493a15971; execução Chromium 495399941
 | D04 | Média | Seleção de nav sem continuidade | Sublinhado móvel por transform e feedback de hover | CI pendente |
 | D05 | Alta | Mobile com espaço morto e assunto pequeno | Título agrupado, cena ampliada, distribuição vertical centralizada | CI pendente |
 Preservados mídia, 240 frames, 720×1280, sequência, mapeamento linear, markup/JS das demais seções. Adicionados asserts de centro óptico, escala e movimento ambiente efetivo com pausa; inspeção visual após renderização ainda necessária. Lighthouse/axe não executados.
+
+## F09 — rodada 2, critérios perceptíveis
+Baseline 83f5354932deb2c8b1d0edbf72b148f62ea67a1a: CI 49551796537 concluiu com sucesso, mas usuário identificou movimento quase imperceptível, entrada sem impacto, tipografia deficiente e mídia pouco nítida. Testes anteriores de estilo computado não comprovavam percepção visual. Causa concreta: Hero declarava Inter sem carregar a fonte (fallback Arial), animação de entrada iniciava antes da primeira cena/fontes; luzes com baixa amplitude; fonte de vídeo 720p e recompressão.
+| ID | Correção | Evidência exigida |
+|---|---|---|
+| D06 | Entrada em sequência após primeira pintura/fontes ou fallback de 950 ms | animationstart real, fim da animação, conteúdo visível, reduced motion |
+| D07 | Três planos de luz com deslocamento e variação de opacidade perceptíveis | comparar pixels de duas capturas a 2,2 s, fora do centro; pausa em todas as camadas |
+| D08 | Inter variável local, pesos/escala legíveis e consistentes | fonte efetivamente carregada, tamanho e renderização em 7 viewports |
+| D09 | Extração nativa com compressão de maior qualidade, realce leve e canvas com maior teto de DPR | 240 quadros, payload registrado, scroll reversível; qualidade da fonte continua limitante |
+A nova métrica de pixels é um sinal objetivo de movimento, não certificação de estética ou fluidez. A fonte original precisa de nova renderização 1080p ou superior para ganhar detalhes reais. Sem introduzir efeitos autônomos no vídeo nem alterar seu conteúdo ou cronologia. Retestes pendentes.

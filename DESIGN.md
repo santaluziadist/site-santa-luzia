@@ -39,3 +39,6 @@ Escopo: site institucional. A versão em produção não deve ser alterada sem a
 
 ## Conceito D — piloto autorizado
 Composição do wireframe Cinematic Editorial: título único assimétrico, animação central, copy e ações inferiores à esquerda, navegação sem cápsula, sem carrossel na primeira dobra, faixa regional e marcas. Movimento ambiente com pausa; vídeo original e mapeamento linear preservados, geometria ajustada ao Hero. Ainda não é aceite funcional.
+
+## Regra do Hero D (rodada 2)
+Tipografia Inter variável local (OFL, versão 5.2.8), sem aceitar fallback silencioso em QA. UI desktop 14px, corpo 16,5px, CTA 14px; tamanhos compactos responsivos. Entrada coordenada após primeira pintura da jornada e fonte, fallback temporal para não esconder conteúdo. Iluminação com amplitude perceptível em dois pontos de tempo, com pausa, sem alterar frame do vídeo quando não há scroll. Não aceitar existência de CSS como evidência de movimento.

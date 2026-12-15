@@ -34,3 +34,6 @@ Classifique antes de começar: redesign de seção (fluxo completo proporcional)
 - Crítica direta e argumentada: o agente deve apontar decisões ruins, inclusive as próprias, e explicar alternativa. Não usar adjetivos de qualidade sem evidência.
 ## Cadência e governança
 Trabalhar seção por seção. GitHub centraliza decisões; documentar no repo do produto, não no fork mestre. Registrar fase, gate, commit, ferramentas efetivamente usadas, falhas e próxima ação. Corrigir causas em ciclos curtos; se houver falha estrutural recorrente, reabrir conceito em vez de empilhar CSS. Não seguir para A empresa até G3 do Hero e verificação do piloto. Não publicar main sem G4 explícito da versão. Propostas novas não revogam decisões aprovadas silenciosamente.
+
+## Gate de evidência de movimento e tipografia (aprendizado do Hero D)
+Antes de declarar uma seção refinada, validar a fonte carregada e o resultado renderizado (não só font-family); registrar entrada e estado final; comparar capturas em dois tempos sem rolagem para efeitos ambientais; verificar reduced motion e pausa; comparar com a referência aprovada e captura real do usuário. Não trocar conceito para mascarar falhas de execução. Não declarar fidelidade ou fluidez sem observar evidência pertinente. Métricas de pixels não substituem julgamento visual; regressão funcional e crítica visual são verificações distintas.

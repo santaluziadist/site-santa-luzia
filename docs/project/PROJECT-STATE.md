@@ -25,3 +25,6 @@ Destino alterado por pedido explícito do usuário. Base plan 01a65cc455d6005462
 
 ## F09 — rodada 1 de refinamento do Hero D
 Piloto f9ea802f95e6a733aaea5256ac3b7b2493a15971 publicado e CI 49539994192 aprovado. Usuário identificou escala/posição e fundo estático; crítica registrada em QA.md. Correções no Hero, teste de geometria/movimento e regressão. Próxima ação: validar build, comparar capturas, corrigir falhas, entregar preview. G4 continua pendente.
+
+## F09 — rodada 2
+Usuário confirmou composição e escala, mas rejeitou estática, tipografia e nitidez. Corrigidos carregamento tipográfico, coreografia de entrada e iluminação; testes agora exigem mudanças reais de pixels, carregamento de fonte e eventos de animação. Ajuste de qualidade é limitado pela fonte de 720p. QA desta revisão pendente, sem avanço de seção/produção.
