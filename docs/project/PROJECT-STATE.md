@@ -22,3 +22,6 @@ F07: implementar apenas o Hero D em plan, comparar com o wireframe desktop/mobil
 
 ## F07 — implementação piloto na plan
 Destino alterado por pedido explícito do usuário. Base plan 01a65cc455d60054627b3fd5989f3ef11a198789; mídia e motor de jornada provenientes de c28f850fb2ab03b7d8392f26aeaf37af89c5f453. Conteúdo e JS das outras seções da plan preservados; estilos globais de jornada provisórios. Novo Hero D; QA em execução, G4 pendente. Main intacta.
+
+## F09 — rodada 1 de refinamento do Hero D
+Piloto f9ea802f95e6a733aaea5256ac3b7b2493a15971 publicado e CI 49539994192 aprovado. Usuário identificou escala/posição e fundo estático; crítica registrada em QA.md. Correções no Hero, teste de geometria/movimento e regressão. Próxima ação: validar build, comparar capturas, corrigir falhas, entregar preview. G4 continua pendente.

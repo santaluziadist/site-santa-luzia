@@ -32,9 +32,23 @@ const server=http.createServer((req,res)=>{
       if(width<=900){await page.locator('.hero-menu-toggle').click();assert.equal(await page.locator('#hero-nav').isVisible(),true);await page.keyboard.press('Escape');assert.equal(await page.locator('#hero-nav').isVisible(),false);}
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Horizontal overflow at '+width);
       const bounds=await page.locator('.d-hero').boundingBox();if(width>=1200)assert.ok(bounds.height<=await page.evaluate(()=>innerHeight+2),'Hero exceeds first screen: '+bounds.height);
+      const geometry=await page.evaluate(()=>{const r=JSON.parse(document.querySelector('.journey-layer').dataset.drawRect),b=document.querySelector('.d-scene').getBoundingClientRect();return {r,sceneHeight:b.height,sceneCenter:b.top+b.height/2};});
+      assert.ok(Math.abs(geometry.r.y+geometry.r.height*.32-geometry.sceneCenter)<3,'Initial subject optical center');
+      assert.ok(geometry.r.height>=geometry.sceneHeight*1.25,'Initial subject too small: '+JSON.stringify(geometry));
+      const light=page.locator('.d-ambient i').first();
+      const before=await light.evaluate(el=>getComputedStyle(el).transform);
+      await page.waitForTimeout(1000);
+      assert.notEqual(await light.evaluate(el=>getComputedStyle(el).transform),before,'Ambient is static');
+      await page.locator('.d-pause').evaluate(x=>x.click());
+      assert.equal(await light.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+      const paused=await light.evaluate(el=>getComputedStyle(el).transform);
+      await page.waitForTimeout(150);
+      assert.equal(await light.evaluate(el=>getComputedStyle(el).transform),paused,'Pause must stop motion');
+      await page.evaluate(()=>document.activeElement?.blur());
+      console.log('GEOMETRY '+width+' '+JSON.stringify(geometry));
       await page.screenshot({path:'hero-'+width+'.png'});
       if([1440,1366,390,320].includes(width)){const shot=await page.screenshot({type:'jpeg',quality:56});const b64=shot.toString('base64');for(let p=0;p<b64.length;p+=6000)console.log('HERO_CAPTURE '+width+' '+(p/6000)+' '+b64.slice(p,p+6000));}
-      await page.locator('.d-pause').evaluate(x=>x.click());assert.equal(await page.locator('.d-hero').getAttribute('data-ambient-paused'),'true');
+      assert.equal(await page.locator('.d-hero').getAttribute('data-ambient-paused'),'true');
       await page.evaluate(()=>window.scrollTo({top:(document.querySelector('main').getBoundingClientRect().bottom+scrollY-innerHeight)*.55,behavior:'instant'}));
       await page.waitForFunction(()=>Number(document.querySelector('.journey-layer').dataset.frame)>100,{},{timeout:15000});
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
@@ -49,6 +63,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('.journey-layer').isVisible(),false);
     await page.waitForFunction(()=>{const img=document.querySelector('.d-scene img');return img.complete&&img.naturalWidth>0;});
     assert.equal(await page.locator('.d-scene img').isVisible(),true);
+    assert.equal(await page.locator('.d-ambient i').first().evaluate(el=>getComputedStyle(el).animationName),'none');
     await page.close();
     console.log('PASS reduced motion');
   }finally{await browser.close();}

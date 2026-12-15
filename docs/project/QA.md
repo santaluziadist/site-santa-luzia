@@ -23,3 +23,14 @@ Pontos fortes: oferta compreensível; identidade reconhecível; motor de jornada
 | H05 | a verificar | código: CTA catálogo aponta para https://www.santaluziadist.com.br/ | confirmar se o destino é efetivamente catálogo, sem presumir falha |
 | H06 | a verificar | testes atuais não demonstram foco completo, 320px, contraste, desempenho real nem ausência de falhas de rede | completar matriz de evidência antes do aceite |
 Sem nota ponderada final: evidências críticas ainda incompletas. Nenhuma correção visual executada neste checkpoint; não afirmar que problemas foram resolvidos.
+
+## F09 — Refinamento do piloto D
+Baseline f9ea802f95e6a733aaea5256ac3b7b2493a15971; execução Chromium 49539994192: seis larguras 1440,1366,1024,768,390,320 e reduced motion passaram. Capturas 1366×607 e 390×844 revisadas, além da captura do usuário 1366×768.
+| ID | Gravidade | Evidência/impacto | Correção implementada | Reteste |
+|---|---|---|---|---|
+| D01 | Alta | Assunto inicial pequeno e alto em desktop e mobile | Escala óptica 1,65/1,72 da região, centro no assunto a 32% da fonte, limite de corredor e suavização até quadro 30 | CI pendente |
+| D02 | Alta | Luz quase imperceptível | Duas luzes azuladas com maior amplitude e contraste, indicador de scroll animado, pausa e reduced motion | CI pendente |
+| D03 | Média | Tipografia apertada, grandes vazios | Tracking menos negativo, ajuste diagonal, copy mais larga, CTAs e faixa inferior refinados | CI pendente |
+| D04 | Média | Seleção de nav sem continuidade | Sublinhado móvel por transform e feedback de hover | CI pendente |
+| D05 | Alta | Mobile com espaço morto e assunto pequeno | Título agrupado, cena ampliada, distribuição vertical centralizada | CI pendente |
+Preservados mídia, 240 frames, 720×1280, sequência, mapeamento linear, markup/JS das demais seções. Adicionados asserts de centro óptico, escala e movimento ambiente efetivo com pausa; inspeção visual após renderização ainda necessária. Lighthouse/axe não executados.
