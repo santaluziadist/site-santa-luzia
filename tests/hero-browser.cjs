@@ -17,8 +17,9 @@ const server=http.createServer((req,res)=>{
   const browser=await chromium.launch({headless:true});
   const url='http://127.0.0.1:'+server.address().port;
   try{
-    for(const width of [1440,1366,1024,768,390,320]){
-      const page=await browser.newPage({viewport:{width,height:width===1366?607:width<900?844:900}});
+    for(const [width,height] of [[1440,900],[1366,768],[1366,607],[1024,900],[768,844],[390,844],[320,844]]){
+      const id=width===1366&&height===607?"1366-607":String(width);
+      const page=await browser.newPage({viewport:{width,height}});
       const errors=[];page.on('pageerror',e=>errors.push(e.message));
       await page.goto(url,{waitUntil:'domcontentloaded'});
       await page.waitForFunction(()=>document.documentElement.classList.contains('journey-ready'));
@@ -41,13 +42,14 @@ const server=http.createServer((req,res)=>{
       assert.notEqual(await light.evaluate(el=>getComputedStyle(el).transform),before,'Ambient is static');
       await page.locator('.d-pause').evaluate(x=>x.click());
       assert.equal(await light.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+      await page.waitForTimeout(70);
       const paused=await light.evaluate(el=>getComputedStyle(el).transform);
       await page.waitForTimeout(150);
       assert.equal(await light.evaluate(el=>getComputedStyle(el).transform),paused,'Pause must stop motion');
       await page.evaluate(()=>document.activeElement?.blur());
-      console.log('GEOMETRY '+width+' '+JSON.stringify(geometry));
-      await page.screenshot({path:'hero-'+width+'.png'});
-      if([1440,1366,390,320].includes(width)){const shot=await page.screenshot({type:'jpeg',quality:56});const b64=shot.toString('base64');for(let p=0;p<b64.length;p+=6000)console.log('HERO_CAPTURE '+width+' '+(p/6000)+' '+b64.slice(p,p+6000));}
+      console.log('GEOMETRY '+id+' '+JSON.stringify(geometry));
+      await page.screenshot({path:'hero-'+id+'.png'});
+      if([1440,1366,390,320].includes(width)){const shot=await page.screenshot({type:'jpeg',quality:56});const b64=shot.toString('base64');for(let p=0;p<b64.length;p+=6000)console.log('HERO_CAPTURE '+id+' '+(p/6000)+' '+b64.slice(p,p+6000));}
       assert.equal(await page.locator('.d-hero').getAttribute('data-ambient-paused'),'true');
       await page.evaluate(()=>window.scrollTo({top:(document.querySelector('main').getBoundingClientRect().bottom+scrollY-innerHeight)*.55,behavior:'instant'}));
       await page.waitForFunction(()=>Number(document.querySelector('.journey-layer').dataset.frame)>100,{},{timeout:15000});
@@ -55,7 +57,7 @@ const server=http.createServer((req,res)=>{
       await page.waitForFunction(()=>document.querySelector('.journey-layer').dataset.frame==='0',{},{timeout:15000});
       assert.equal(await page.locator('#hero-nav a[aria-current="page"]').getAttribute('href'),'#inicio');
       assert.deepEqual(errors,[]);
-      console.log('PASS '+width+'px: headline, CTA targets, menu, ambient pause, forward/reverse scroll and no overflow/errors');
+      console.log('PASS '+width+'×'+height+': headline, CTA targets, menu, ambient pause, forward/reverse scroll and no overflow/errors');
       await page.close();
     }
     const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});

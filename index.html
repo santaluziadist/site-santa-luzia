@@ -1149,7 +1149,15 @@ html.journey-ready{--journey-header:var(--d-header)}
 @media(max-width:1100px){.d-hero .d-header nav{gap:12px;font-size:11px}.d-header-contact{font-size:11px}.d-hero .d-headline{font-size:clamp(44px,6.2vw,66px)}.d-copy{max-width:280px}.d-scene{width:50vw}.d-actions{gap:11px}}
 @media(max-width:1199px){.journey-ready main>.d-hero{padding-top:0;min-height:calc(100svh - var(--d-header))}.journey-ready main:has(>.d-hero){padding-top:var(--d-header)}}
 @media(max-width:900px){:root{--d-edge:22px;--d-header:66px}.d-header-inner{grid-template-columns:1fr auto;gap:12px}.d-hero .brand{font-size:18px}.d-hero .brand img{width:29px;height:29px}.d-hero .d-header-contact{display:none}.d-hero .hero-menu-toggle{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:#173e65;cursor:pointer}.d-hero .hero-menu-toggle svg{width:22px;height:22px}.d-hero .d-header nav{display:none;position:absolute;top:calc(var(--d-header) - 1px);right:var(--d-edge);left:var(--d-edge);padding:12px 18px;flex-direction:column;align-items:stretch;gap:0;background:#f8fbfc;border:1px solid #d6e2ed;border-radius:0 0 12px 12px;box-shadow:0 12px 24px #10294212;font-size:14px}.d-hero .d-header nav[data-open="true"]{display:flex}.d-hero .d-header nav .d-mobile-contact{display:flex}.d-hero .d-header nav a{min-height:44px}.d-hero .d-header nav a::after{right:auto;width:30px}}
-@media(max-width:760px){.d-stage{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;min-height:0;padding:22px 0 24px}.d-hero .d-headline{display:block;order:-1;font-size:clamp(39px,10.6vw,58px);line-height:1.03;letter-spacing:-.06em}.d-first{display:block;padding:0;align-self:auto}.d-eyebrow{font-size:9px;margin-bottom:12px;letter-spacing:.12em}.d-second{display:block;text-align:left;margin:5px 0 8px;align-self:auto;font-size:clamp(35px,9vw,51px)}.d-scene{position:relative;width:100%;height:clamp(234px,67vw,320px);transform:none;inset:auto;order:1;z-index:0;margin:0 0 8px;overflow:clip}.d-scene img{height:172%}.d-copy{order:2;max-width:100%;padding:0}.d-copy p{font-size:14px;line-height:1.55;margin-bottom:16px}.d-actions{gap:16px}.d-cta{padding:0 15px;min-height:46px}.d-bottom{min-height:58px;display:flex;flex-wrap:wrap;gap:6px 12px;padding:7px 0;justify-content:space-between}.d-scroll{display:none}.d-journey-controls{order:3}.d-brands{gap:8px}.d-brands span{display:none}.d-brands strong{font-size:11px}.d-region{font-size:10px}}
+@media(max-width:900px){.d-stage{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;min-height:0;padding:22px 0 24px}.d-hero .d-headline{display:block;order:-1;font-size:clamp(39px,10.6vw,58px);line-height:1.03;letter-spacing:-.06em}.d-first{display:block;padding:0;align-self:auto}.d-eyebrow{font-size:9px;margin-bottom:12px;letter-spacing:.12em}.d-second{display:block;text-align:left;margin:5px 0 8px;align-self:auto;font-size:clamp(35px,9vw,51px)}.d-scene{position:relative;width:100%;height:clamp(234px,67vw,320px);transform:none;inset:auto;order:1;z-index:0;margin:0 0 8px;overflow:clip}.d-scene img{height:172%}.d-copy{order:2;max-width:100%;padding:0}.d-copy p{font-size:14px;line-height:1.55;margin-bottom:16px}.d-actions{gap:16px}.d-cta{padding:0 15px;min-height:46px}.d-bottom{min-height:58px;display:flex;flex-wrap:wrap;gap:6px 12px;padding:7px 0;justify-content:space-between}.d-scroll{display:none}.d-journey-controls{order:3}.d-brands{gap:8px}.d-brands span{display:none}.d-brands strong{font-size:11px}.d-region{font-size:10px}}
+@media(min-width:901px) and (max-width:1199px){
+.d-hero .d-headline{font-size:clamp(42px,5.45vw,65px)}
+.d-scene{height:min(51vh,460px);width:min(47vw,500px)}
+}
+@media(min-width:761px) and (max-width:900px){
+.d-stage{width:min(100%,540px);margin-inline:auto}
+.d-copy{max-width:440px}
+}
 @media(prefers-reduced-motion:reduce){.d-ambient i,.d-first,.d-second,.d-copy,.d-scroll>span::after{animation:none}.d-hero :is(a,button),.d-hero .d-header nav a::after,.d-hero .d-header nav::after{transition:none}}
 </style>
 </head>
@@ -2216,7 +2224,7 @@ html.journey-ready{--journey-header:var(--d-header)}
       const b=scene.getBoundingClientRect(),hb=hero.getBoundingClientRect();
       const t=clamp(hb.bottom/Math.max(1,viewportH*.75),0,1),w=t*t*(3-2*t);
       const intro=clamp(frame/30,0,1),ease=intro*intro*(3-2*intro);
-      const mobile=viewportW<=760;
+      const mobile=viewportW<=900;
       let heroHeight=Math.min(b.height*(mobile?1.72:1.65),viewportW*(mobile?.98:.53)*H/W);
       // Preserve a clear corridor between the two editorial title blocks.
       if(!mobile){
