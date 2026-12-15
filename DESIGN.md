@@ -51,3 +51,6 @@ Botões sem setas ornamentais, mesma altura, raio 15px, Inter local; ação prim
 
 ## Cenário ambiente do Hero D
 Formas translúcidas inspiradas na fluidez da nutrição, duas fitas ópticas periféricas e três gotas discretas. Corredor central protegido por máscara, movimento lento independente do scroll, via transform/opacity; sem partículas em excesso, sem sobrepor conteúdo, pausa/reduced motion obrigatórios. Mobile reduz densidade decorativa.
+
+## Refinamento dos efeitos de fundo
+As fitas do cenário são apenas sugestões ópticas periféricas; opacidade até .38, deriva de baixa amplitude, ciclos fechados 19–23s, bordas difusas e máscara que desaparece antes do corredor central. Gotas menores, sem protagonismo. Iluminação dinâmica mantida, pausa e reduced motion obrigatórios.

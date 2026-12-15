@@ -72,6 +72,9 @@ const server=http.createServer((req,res)=>{
       const before=await light.evaluate(el=>getComputedStyle(el).transform);
       const fluid=page.locator('.d-fluid-right');
       const fluidBefore=await fluid.evaluate(el=>getComputedStyle(el).transform);
+      const optical=await page.locator('.d-fluid-wing').evaluateAll(els=>els.map(e=>({opacity:Number(getComputedStyle(e).opacity),duration:parseFloat(getComputedStyle(e).animationDuration),keyframes:e.getAnimations()[0]?.effect.getKeyframes().map(k=>({transform:k.transform,opacity:k.opacity}))})));
+      for(const v of optical){assert.ok(v.opacity<=.4&&v.duration>=18,'Peripheral shape too dominant or fast');assert.ok(v.keyframes.every(k=>Number(k.opacity)<=.4),'Excess opacity during loop');assert.deepEqual(v.keyframes[0],v.keyframes.at(-1),'Loop endpoints differ');}
+
       assert.equal(await page.locator('.d-fluid-field').evaluate(el=>getComputedStyle(el).pointerEvents),'none');
       const checkPixels=width===1366&&height===768;
       const beforeShot=checkPixels?(await page.screenshot()).toString('base64'):null;

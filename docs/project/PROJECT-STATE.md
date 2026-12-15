@@ -40,3 +40,6 @@ Usuário aprovou a aparência após CTAs e faixa inferior, solicitando fundo mai
 
 ## F10 — refinamento final autorizado
 Hero D aprovado visualmente pelo usuário na revisão b0642ae327f5c732e44114cac95aa2e72ccdc77e; liberdade para corrigir defeitos sem solicitar aprovação a cada detalhe. Foco em 320px, acessibilidade e carregamento; axe e reteste do Hero acrescentados. Não avançar para outras seções nem promover main sem autorização. Mídia superior e auditoria de campo pendentes.
+
+## F09 — ajuste final de movimento periférico
+Usuário solicitou fundo mais discreto e fluido. Alteração exclusiva das regras CSS das fitas e gotas, preservando toda a composição. CI anterior 49559449795 aprovado, axe sem violações automáticas (contraste manual pendente); nova validação pendente. Main não autorizada.
