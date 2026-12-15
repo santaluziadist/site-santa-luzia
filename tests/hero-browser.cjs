@@ -41,6 +41,11 @@ const server=http.createServer((req,res)=>{
       assert.equal(await page.locator('.d-actions :is(a,button) svg,.d-actions :is(a,button) [aria-hidden="true"]').count(),0);
       for(const sel of ['.d-cta','.d-catalog','.d-scroll','.d-pause']){const box=await page.locator(sel).boundingBox();assert.ok(box&&box.height>=44,sel+' touch target');}
       assert.equal(await page.locator('.d-scroll').getAttribute('href'),'#empresa');
+      assert.equal(await page.locator('.d-pause').textContent(),'Pausar fundo');
+      assert.equal(await page.locator('.d-pause svg').count(),0);
+      const cueBox=await page.locator('.d-scroll').boundingBox(),pauseBox=await page.locator('.d-pause').boundingBox(),brandBox=await page.locator('.d-brands').boundingBox();
+      assert.ok(cueBox.x+cueBox.width<=pauseBox.x,'Pause overlaps scroll cue');
+      if(width>=901)assert.ok(pauseBox.x+pauseBox.width<=brandBox.x,'Pause overlaps brands');
       assert.equal(await page.locator('.d-region-names').textContent(),'Pará · Maranhão · Piauí · Amapá');
       assert.equal(await page.locator('.d-brand-names strong').count(),2);
       assert.equal(await page.locator('.d-header').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
@@ -94,6 +99,7 @@ const server=http.createServer((req,res)=>{
       assert.notEqual(await fluid.evaluate(el=>getComputedStyle(el).transform),fluidBefore,'Fluid layer is static');
       assert.equal(await page.locator('.journey-layer').getAttribute('data-frame'),'0','Idle background must not advance the video');
       await page.locator('.d-pause').evaluate(x=>x.click());
+      assert.equal(await page.locator('.d-pause').textContent(),'Retomar fundo');
       assert.equal(await light.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
       await page.waitForTimeout(70);
       const paused=await light.evaluate(el=>getComputedStyle(el).transform);

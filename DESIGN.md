@@ -54,3 +54,5 @@ Formas translúcidas inspiradas na fluidez da nutrição, duas fitas ópticas pe
 
 ## Refinamento dos efeitos de fundo
 As fitas do cenário são apenas sugestões ópticas periféricas; opacidade até .38, deriva de baixa amplitude, ciclos fechados 19–23s, bordas difusas e máscara que desaparece antes do corredor central. Gotas menores, sem protagonismo. Iluminação dinâmica mantida, pausa e reduced motion obrigatórios.
+
+Controle de movimento ambiente: ação textual discreta Pausar fundo/Retomar fundo, sem ícone play/pausa, alvo mínimo 44px e sem interferir na centralização do convite de scroll.
