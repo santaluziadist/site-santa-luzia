@@ -28,3 +28,6 @@ Piloto f9ea802f95e6a733aaea5256ac3b7b2493a15971 publicado e CI 49539994192 aprov
 
 ## F09 — rodada 2
 Usuário confirmou composição e escala, mas rejeitou estática, tipografia e nitidez. Corrigidos carregamento tipográfico, coreografia de entrada e iluminação; testes agora exigem mudanças reais de pixels, carregamento de fonte e eventos de animação. Ajuste de qualidade é limitado pela fonte de 720p. QA desta revisão pendente, sem avanço de seção/produção.
+
+## Header Glass
+Protótipo frosted/liquid glass aprovado para implementação pelo usuário. Escopo exclusivo do header, exceto correção de acessibilidade reduced motion identificada no CI anterior. G4 pendente. Preview somente plan.

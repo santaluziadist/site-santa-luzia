@@ -42,3 +42,6 @@ Composição do wireframe Cinematic Editorial: título único assimétrico, anim
 
 ## Regra do Hero D (rodada 2)
 Tipografia Inter variável local (OFL, versão 5.2.8), sem aceitar fallback silencioso em QA. UI desktop 14px, corpo 16,5px, CTA 14px; tamanhos compactos responsivos. Entrada coordenada após primeira pintura da jornada e fonte, fallback temporal para não esconder conteúdo. Iluminação com amplitude perceptível em dois pontos de tempo, com pausa, sem alterar frame do vídeo quando não há scroll. Não aceitar existência de CSS como evidência de movimento.
+
+## Header aprovado — Frosted Glass
+Logo e contato independentes, superfície central translúcida azul-perolada com bordas ópticas, marcador de vidro deslizante, contato azul-marinho sem seta. Ao rolar mais de 48px, compactar em superfície única. Mobile: menu de toque acessível. Reflexo CSS simulado (não refração física), respeitar pausa e reduced motion.

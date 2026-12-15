@@ -44,3 +44,6 @@ Baseline 83f5354932deb2c8b1d0edbf72b148f62ea67a1a: CI 49551796537 concluiu com s
 | D08 | Inter variável local, pesos/escala legíveis e consistentes | fonte efetivamente carregada, tamanho e renderização em 7 viewports |
 | D09 | Extração nativa com compressão de maior qualidade, realce leve e canvas com maior teto de DPR | 240 quadros, payload registrado, scroll reversível; qualidade da fonte continua limitante |
 A nova métrica de pixels é um sinal objetivo de movimento, não certificação de estética ou fluidez. A fonte original precisa de nova renderização 1080p ou superior para ganhar detalhes reais. Sem introduzir efeitos autônomos no vídeo nem alterar seu conteúdo ou cronologia. Retestes pendentes.
+
+## Header Glass — F09
+Wireframe header-glass-prototipo.html aprovado. Implementação do menu flutuante central com logo/contato independentes, vidro CSS, marcador translúcido deslizante, compactação após 48px, menu mobile até 1000px e pausa/reflexo reduzido. Mantidos conteúdo e motor da jornada byte a byte. CI anterior 49553259260 passou nos sete viewports e diferença de pixels (33,5% acima do limiar, média 4,32), mas falhou em reduced motion por especificidade do seletor das luzes; corrigido nesta rodada. Testes novos verificam sobreposição do header, menu, foco, compactação/retorno e preferência de movimento. Validação final pendente.

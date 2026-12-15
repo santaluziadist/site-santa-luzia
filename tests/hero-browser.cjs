@@ -37,7 +37,13 @@ const server=http.createServer((req,res)=>{
       assert.equal(await page.locator('.d-hero .showcase').count(),0);
       assert.equal(await page.locator('.d-catalog').getAttribute('href'),'#produtos');
       assert.ok((await page.locator('.d-cta').getAttribute('href')).startsWith('https://wa.me/'));
-      if(width<=900){await page.locator('.hero-menu-toggle').click();assert.equal(await page.locator('#hero-nav').isVisible(),true);await page.keyboard.press('Escape');assert.equal(await page.locator('#hero-nav').isVisible(),false);}
+      assert.equal(await page.locator('.d-header').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
+      assert.equal(await page.locator('.d-header-contact span').count(),0);
+      if(width<=1000){await page.locator('.hero-menu-toggle').click();assert.equal(await page.locator('#hero-nav').isVisible(),true);assert.equal(await page.locator('#hero-nav .d-mobile-contact').getAttribute('href'),'#contato');await page.screenshot({path:'menu-'+id+'.png'});await page.keyboard.press('Escape');assert.equal(await page.locator('#hero-nav').isVisible(),false);assert.equal(await page.locator('.hero-menu-toggle').evaluate(e=>document.activeElement===e),true);}else{
+        assert.equal(await page.locator('.d-glass-marker').isVisible(),true);
+        const rail=await page.locator('.d-glass-rail').boundingBox(),brand=await page.locator('.d-header .brand').boundingBox(),contact=await page.locator('.d-header-contact').boundingBox();
+        assert.ok(brand.x+brand.width<=rail.x&&rail.x+rail.width<=contact.x,'Header overlaps');
+      }
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Horizontal overflow at '+width);
       const bounds=await page.locator('.d-hero').boundingBox();if(width>=1200)assert.ok(bounds.height<=await page.evaluate(()=>innerHeight+2),'Hero exceeds first screen: '+bounds.height);
       const geometry=await page.evaluate(()=>{const r=JSON.parse(document.querySelector('.journey-layer').dataset.drawRect),b=document.querySelector('.d-scene').getBoundingClientRect();return {r,sceneHeight:b.height,sceneCenter:b.top+b.height/2};});
@@ -74,8 +80,11 @@ const server=http.createServer((req,res)=>{
       assert.equal(await page.locator('.d-ambient i').evaluateAll(els=>els.every(e=>getComputedStyle(e).animationPlayState==='paused')),true);
       await page.evaluate(()=>window.scrollTo({top:(document.querySelector('main').getBoundingClientRect().bottom+scrollY-innerHeight)*.55,behavior:'instant'}));
       await page.waitForFunction(()=>Number(document.querySelector('.journey-layer').dataset.frame)>100,{},{timeout:15000});
+      await page.waitForFunction(()=>document.querySelector('.d-header').classList.contains('compact'));
+      if(width===1366&&height===768){await page.waitForTimeout(450);const shot=await page.screenshot({type:'jpeg',quality:56});const b64=shot.toString('base64');for(let p=0;p<b64.length;p+=6000)console.log('HEADER_COMPACT '+(p/6000)+' '+b64.slice(p,p+6000));}
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       await page.waitForFunction(()=>document.querySelector('.journey-layer').dataset.frame==='0',{},{timeout:15000});
+      await page.waitForFunction(()=>!document.querySelector('.d-header').classList.contains('compact'));
       assert.equal(await page.locator('#hero-nav a[aria-current="page"]').getAttribute('href'),'#inicio');
       assert.deepEqual(errors,[]);
       console.log('PASS '+width+'×'+height+': headline, CTA targets, menu, ambient pause, forward/reverse scroll and no overflow/errors');
@@ -88,6 +97,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('.d-scene img').isVisible(),true);
     assert.equal(await page.locator('.d-ambient i').first().evaluate(el=>getComputedStyle(el).animationName),'none');
     assert.equal(await page.locator('.d-first').evaluate(el=>getComputedStyle(el).opacity),'1');
+    assert.equal(await page.locator('.d-glass-rail').evaluate(el=>getComputedStyle(el,'::before').animationName),'none');
     await page.close();
     console.log('PASS reduced motion');
   }finally{await browser.close();}
