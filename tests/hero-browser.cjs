@@ -37,6 +37,12 @@ const server=http.createServer((req,res)=>{
       assert.equal(await page.locator('.d-hero .showcase').count(),0);
       assert.equal(await page.locator('.d-catalog').getAttribute('href'),'#produtos');
       assert.ok((await page.locator('.d-cta').getAttribute('href')).startsWith('https://wa.me/'));
+      assert.equal((await page.locator('.d-cta').textContent()).trim(),'Fale com nossa equipe');
+      assert.equal(await page.locator('.d-actions :is(a,button) svg,.d-actions :is(a,button) [aria-hidden="true"]').count(),0);
+      for(const sel of ['.d-cta','.d-catalog','.d-scroll','.d-pause']){const box=await page.locator(sel).boundingBox();assert.ok(box&&box.height>=44,sel+' touch target');}
+      assert.equal(await page.locator('.d-scroll').getAttribute('href'),'#empresa');
+      assert.equal(await page.locator('.d-region-names').textContent(),'Pará · Maranhão · Piauí · Amapá');
+      assert.equal(await page.locator('.d-brand-names strong').count(),2);
       assert.equal(await page.locator('.d-header').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
       assert.equal(await page.locator('.d-header-contact span').count(),0);
       if(width<=1000){await page.locator('.hero-menu-toggle').click();assert.equal(await page.locator('#hero-nav').isVisible(),true);assert.equal(await page.locator('#hero-nav .d-mobile-contact').getAttribute('href'),'#contato');await page.screenshot({path:'menu-'+id+'.png'});await page.keyboard.press('Escape');assert.equal(await page.locator('#hero-nav').isVisible(),false);assert.equal(await page.locator('.hero-menu-toggle').evaluate(e=>document.activeElement===e),true);}else{

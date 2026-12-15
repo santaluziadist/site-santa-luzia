@@ -45,3 +45,6 @@ Tipografia Inter variável local (OFL, versão 5.2.8), sem aceitar fallback sile
 
 ## Header aprovado — Frosted Glass
 Logo e contato independentes, superfície central translúcida azul-perolada com bordas ópticas, marcador de vidro deslizante, contato azul-marinho sem seta. Ao rolar mais de 48px, compactar em superfície única. Mobile: menu de toque acessível. Reflexo CSS simulado (não refração física), respeitar pausa e reduced motion.
+
+## Ações e transição do Hero D
+Botões sem setas ornamentais, mesma altura, raio 15px, Inter local; ação primária azul, secundária vidro claro. Faixa inferior editorial em três grupos (Nossa atuação, Explore a jornada nutricional, Nossas linhas), sem caixas concorrentes. Indicador de rolagem animado em formato de mouse, controle de pausa mantido, agrupamento mobile em duas linhas.

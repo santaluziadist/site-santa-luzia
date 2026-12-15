@@ -47,3 +47,6 @@ A nova métrica de pixels é um sinal objetivo de movimento, não certificação
 
 ## Header Glass — F09
 Wireframe header-glass-prototipo.html aprovado. Implementação do menu flutuante central com logo/contato independentes, vidro CSS, marcador translúcido deslizante, compactação após 48px, menu mobile até 1000px e pausa/reflexo reduzido. Mantidos conteúdo e motor da jornada byte a byte. CI anterior 49553259260 passou nos sete viewports e diferença de pixels (33,5% acima do limiar, média 4,32), mas falhou em reduced motion por especificidade do seletor das luzes; corrigido nesta rodada. Testes novos verificam sobreposição do header, menu, foco, compactação/retorno e preferência de movimento. Validação final pendente.
+
+## F09 — ações e faixa de transição
+Header Glass c525ce089e1b570c5f9fb41a6cfcca009a278ff4: CI 49556291115 concluído com sucesso. Usuário solicitou refinar CTAs, retirar setas decorativas e organizar a faixa inferior. Aplicados botões azul e vidro secundário com mesma tipografia/altura, sem ícones, hierarquia de atuação/linhas e indicador de rolagem animado sem seta. Preservados destinos, pausa acessível, header, motor de jornada e demais seções. Faixa mobile em duas linhas, com jornada visível. Adicionados testes de alvos 44px, textos e destinos. Reteste e inspeção da nova versão pendentes.

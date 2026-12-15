@@ -31,3 +31,6 @@ Usuário confirmou composição e escala, mas rejeitou estática, tipografia e n
 
 ## Header Glass
 Protótipo frosted/liquid glass aprovado para implementação pelo usuário. Escopo exclusivo do header, exceto correção de acessibilidade reduced motion identificada no CI anterior. G4 pendente. Preview somente plan.
+
+## F09 — acabamento CTAs e transição
+Usuário aprovou direção do header e pediu ajustes pontuais de botões e faixa inferior. Implementação localizada na plan; header e jornada preservados. CI anterior passou, novo reteste pendente; G4 permanece pendente.
