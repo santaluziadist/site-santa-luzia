@@ -1027,32 +1027,145 @@
       .section-bridge,.section-bridge:after{transition:none!important;animation:none!important}
     }
   </style>
+<style id="journey-scroll-styles">
+/* The original site is the foreground. One full-viewport background runs
+   behind every section; its canvas is never a card or a content column. */
+.journey-layer{display:none}
+html.journey-ready{
+  --journey-header:76px;
+  --journey-slot:min(30vw,calc((100dvh - var(--journey-header) - 18px)*.5625));
+  --journey-gap:clamp(15px,1.7vw,26px);
+}
+.journey-ready body{background:#fff}
+.journey-ready main{position:relative;isolation:isolate;background:transparent}
+.journey-ready .journey-layer{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#fff}
+.journey-ready .journey-layer canvas{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:fill;mask-image:none}
+.journey-ready main>section{background:transparent;border-top-color:transparent;overflow:clip}
+.journey-ready main>section:before,.journey-ready main>section:after{display:none}
+.journey-ready .topbar.is-hidden{opacity:1;transform:none;pointer-events:auto}
+.journey-ready .hero{padding-top:var(--journey-header)}
+.journey-ready .site-footer{position:relative;background-color:#10203c}
+@media(min-width:1200px){
+  .journey-ready :is(.hero-grid,.about-wrap,.social-wrap,.challenge-wrap,.portfolio-wrap,.faq-wrap,.cta-grid){
+    display:grid;grid-template-columns:minmax(0,1fr) var(--journey-slot) minmax(0,1fr);
+    column-gap:var(--journey-gap);row-gap:24px;width:min(1580px,calc(100% - 64px));align-items:center;margin-inline:auto
+  }
+  .journey-ready main>section{min-height:calc(100dvh - var(--journey-header));padding-block:clamp(36px,6vh,70px)}
+  .journey-ready main>.hero{padding-top:var(--journey-header);padding-bottom:0}
+  .journey-ready .hero-grid{min-height:calc(100dvh - var(--journey-header));padding-block:24px;align-items:center}
+  .journey-ready .hero-grid>div:first-child,.journey-ready .about-content,.journey-ready .cta-copy{grid-column:1;min-width:0}
+  .journey-ready .showcase,.journey-ready .about-visual,.journey-ready .cta-visual{grid-column:3;min-width:0}
+  .journey-ready .hero-grid h1{font-size:clamp(43px,3.55vw,64px)}
+  .journey-ready :is(.about-title,.social-title,.challenge-title,.portfolio-title,.faq-title,.cta-title){font-size:clamp(34px,2.8vw,50px)}
+  .journey-ready .showcase{width:100%;height:520px;transform:none;overflow:clip;margin:0}
+  .journey-ready .showcase .product.center{width:min(310px,70%);height:440px}
+  .journey-ready .showcase .product.left,.journey-ready .showcase .product.right{width:54%;height:335px}
+  .journey-ready .showcase .product.left{transform:translate3d(-68%,24px,-70px) scale(.92) rotateY(10deg)}
+  .journey-ready .showcase .product.right{transform:translate3d(68%,24px,-70px) scale(.92) rotateY(-10deg)}
+  .journey-ready .showcase .carousel-arrow.prev{left:2px}
+  .journey-ready .showcase .carousel-arrow.next{right:2px}
+  .journey-ready .about-visual{min-height:0}
+  .journey-ready .about-photo-shell{position:relative;left:auto;top:auto;width:100%;height:clamp(260px,40vh,420px)}
+  .journey-ready .about-cards{position:relative;right:auto;top:auto;width:100%;margin:12px 0 0}
+  .journey-ready .about-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .journey-ready .about-fact{min-width:0}
+  .journey-ready .social-top,.journey-ready .challenge-grid,.journey-ready .faq-grid{display:contents}
+  .journey-ready .social-top>div:first-child{grid-column:1;grid-row:1}
+  .journey-ready .social-feature{grid-column:3;grid-row:1;min-width:0;min-height:0}
+  .journey-ready .unimed-photo{position:relative;width:100%;height:250px}
+  .journey-ready .social-support{position:relative;right:auto;top:auto;width:calc(100% - 24px);margin:-24px auto 0}
+  .journey-ready .hospital-grid{grid-column:3;grid-row:2;grid-template-columns:1fr;margin:0;min-width:0}
+  .journey-ready .challenge-head{grid-column:1;grid-row:1;margin-bottom:0}
+  .journey-ready .challenge-list-panel{grid-column:1;grid-row:2;min-width:0}
+  .journey-ready .challenge-answer,.journey-ready .challenge-showcase{grid-column:3;grid-row:2;min-width:0}
+  .journey-ready .challenge-answer{margin:8px 0}
+  .journey-ready .challenge-benefit-row{grid-column:1;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .journey-ready .portfolio-topline{grid-column:1;grid-row:1;display:flex;flex-wrap:wrap;gap:12px}
+  .journey-ready .portfolio-featured{grid-column:1;grid-row:2 / span 2;grid-template-columns:1fr;align-self:start;min-width:0}
+  .journey-ready .portfolio-feature-card{min-height:290px}
+  .journey-ready .portfolio-list-head{grid-column:3;grid-row:2;align-self:start;min-width:0;flex-wrap:wrap}
+  .journey-ready .portfolio-carousel-shell{grid-column:3;grid-row:3;align-self:start;min-width:0;width:100%}
+  .journey-ready .portfolio-item{flex-basis:calc((100% - 14px)/2)}
+  .journey-ready .faq-head{grid-column:1;grid-row:1;text-align:left;align-self:start;margin:0}
+  .journey-ready .faq-visual{grid-column:1;grid-row:2;min-width:0}
+  .journey-ready .faq-list{grid-column:3;grid-row:1 / span 2;align-self:start;min-width:0}
+  .journey-ready .cta-wrap{width:100%}
+  .journey-ready .cta-grid{min-height:calc(100dvh - var(--journey-header) - 100px)}
+  .journey-ready .cta-visual{height:auto;min-height:0;display:grid;gap:11px;padding-top:270px}
+  .journey-ready .cta-visual .cta-float{position:relative;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;width:100%}
+  .journey-ready .cta-core{left:50%;top:135px}
+  /* No empty grids or artificial panel around the background. */
+  .journey-ready .social-top>div:first-child,.journey-ready .portfolio-topline,.journey-ready .portfolio-list-head{align-self:start}
+}
+@media(max-width:1199px){
+  html.journey-ready{--journey-mobile-height:clamp(180px,36dvh,370px)}
+
+  .journey-ready main{padding-top:var(--journey-header)}
+  .journey-ready main>section{padding-top:calc(var(--journey-mobile-height) + 22px);min-height:calc(100dvh - var(--journey-header))}
+  .journey-ready main>.hero{padding-top:calc(var(--journey-mobile-height) + 14px)}
+  .journey-ready .hero-grid{min-height:0;padding-top:18px}
+  .journey-ready :is(.hero-grid,.about-wrap,.social-wrap,.challenge-wrap,.portfolio-wrap,.faq-wrap,.cta-wrap){background:transparent;border-radius:0}
+  .journey-ready section[id]{scroll-margin-top:var(--journey-header)}
+}
+@media(max-width:900px){html.journey-ready{--journey-header:68px}}
+@media(prefers-reduced-motion:reduce){.journey-layer{display:none!important}}
+</style>
+<style id="cinematic-editorial-d">
+:root{--d-edge:clamp(28px,4.5vw,80px);--d-header:90px;--d-ink:#102942;--d-blue:#075fcf;--d-muted:#43596b;--d-rule:rgba(16,41,66,.14)}
+html.journey-ready{--journey-header:var(--d-header)}
+.d-hero,.journey-ready main>.d-hero{min-height:100svh;position:relative;isolation:auto;overflow:clip;display:flex;flex-direction:column;padding:var(--d-header) var(--d-edge) 0;background:radial-gradient(ellipse at 50% 49%,#e7e8e4 0%,#f0f1ef 33%,#f8fbfc 75%);color:var(--d-ink);font-family:Inter,Arial,sans-serif}
+.d-hero::before,.d-hero::after{display:none}.journey-ready main>.d-hero{background:transparent}
+.d-hero .d-header{position:fixed;top:0;left:0;width:100%;height:var(--d-header);padding:0 var(--d-edge);display:block;background:rgba(247,250,251,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:none;border:0;z-index:1000;transform:none;opacity:1;pointer-events:auto}
+.d-header-inner{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;border-bottom:1px solid var(--d-rule)}
+.d-hero .brand{gap:8px;white-space:nowrap;color:var(--d-ink);font:800 21px/1.05 Inter,Arial,sans-serif;letter-spacing:-.9px}.d-hero .brand img{width:34px;height:34px}.d-hero .brand small{font:600 8px/1.1 Inter,Arial,sans-serif;letter-spacing:.18em;color:#617386;margin-top:5px}
+.d-hero .d-header nav{display:flex;gap:24px;align-items:center;justify-content:center;margin:0;font:550 12.5px/1.3 Inter,Arial,sans-serif}
+.d-hero .d-header nav a{position:relative;display:flex;align-items:center;min-height:44px;padding:0;border-radius:0;background:transparent;color:#3f5266;font:inherit;box-shadow:none;white-space:nowrap}
+.d-hero .d-header nav a::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;background:var(--d-blue);transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.22,.61,.36,1)}
+.d-hero .d-header nav a[aria-current="page"]{color:#075dc9;background:transparent;box-shadow:none}.d-hero .d-header nav a[aria-current="page"]::after{transform:scaleX(1)}
+.d-hero .d-header nav .d-mobile-contact,.d-hero .hero-menu-toggle{display:none}
+.d-header-contact{justify-self:end;display:flex;align-items:center;gap:12px;color:var(--d-ink);font-size:13px;font-weight:650;text-decoration:none;min-height:44px}.d-header-contact span{width:33px;height:33px;border:1px solid #b8c9d6;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:400;transition:background .2s,color .2s}
+.d-skip{position:fixed;top:8px;left:12px;transform:translateY(-160%);padding:12px;background:#fff;color:var(--d-ink);z-index:1200}.d-skip:focus{transform:none}
+.d-ambient{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:linear-gradient(90deg,rgba(248,251,252,.55),transparent 33%,transparent 69%,rgba(248,251,252,.52))}
+.d-ambient i{position:absolute;inset:-15%;background:radial-gradient(ellipse at 10% 15%,rgba(167,207,238,.16),transparent 35%);animation:d-light 12s ease-in-out infinite alternate}.d-ambient i+i{background:radial-gradient(ellipse at 90% 85%,rgba(167,207,238,.19),transparent 35%);animation-direction:alternate-reverse;animation-duration:15s}
+.d-hero[data-ambient-paused="true"] .d-ambient i{animation-play-state:paused}
+.d-stage{position:relative;z-index:1;flex:1;min-height:510px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-items:center;padding:30px 0 20px}
+.d-scene{position:absolute;left:50%;top:48%;width:min(46vw,570px);height:min(74vh,660px);transform:translate(-50%,-50%);pointer-events:none;z-index:-1}
+.d-scene img{display:block;width:100%;height:100%;object-fit:contain;mask-image:radial-gradient(ellipse 49% 49% at 50% 49%,#000 58%,transparent 100%);mix-blend-mode:multiply}.journey-ready .d-scene img{visibility:hidden}
+.d-hero .d-headline{display:contents;color:var(--d-ink);font:650 clamp(52px,6.05vw,100px)/.99 Inter,Arial,sans-serif;letter-spacing:-.075em;margin:0;max-width:none}
+.d-first{grid-column:1;grid-row:1;align-self:end;justify-self:start;padding-bottom:10px;position:relative;z-index:2}.d-eyebrow{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:700;letter-spacing:.20em;text-transform:uppercase;color:#0b63be;margin-bottom:26px;line-height:1.3}.d-eyebrow::before{content:"";width:27px;height:2px;background:#1774df}
+.d-second{grid-column:2;grid-row:2;justify-self:end;text-align:right;align-self:start;margin-top:12px;max-width:100%;font-size:.88em;position:relative;z-index:2}.d-second em{font-style:normal;color:#0d5abd}
+.d-copy{grid-column:1;grid-row:2;align-self:end;max-width:315px;z-index:2;padding-bottom:16px}.d-copy p{font-size:15px;line-height:1.6;color:var(--d-muted);margin:0 0 22px}
+.d-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.d-cta{display:inline-flex;align-items:center;gap:18px;background:var(--d-blue);color:#fff;padding:0 19px;min-height:50px;font-size:13px;font-weight:650;border-radius:5px;white-space:nowrap;text-decoration:none;transition:background .2s,transform .2s}.d-cta span{font-size:17px;font-weight:400}.d-catalog{display:inline-flex;align-items:center;color:#18496f;font-size:12px;font-weight:650;min-height:44px;text-decoration:underline;text-decoration-color:#a9bdce;text-underline-offset:7px;white-space:nowrap}
+.d-bottom{position:relative;z-index:3;border-top:1px solid var(--d-rule);min-height:74px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;color:#4e6374;font-size:11px}.d-region{font-weight:550;letter-spacing:.02em}
+.d-journey-controls{display:flex;align-items:center;gap:5px}.d-scroll{display:flex;align-items:center;gap:11px;color:#163b61;font-weight:600;min-height:44px;text-decoration:none}.d-scroll>span{width:1px;height:26px;background:linear-gradient(#9ab5ca,#0a64cf)}.d-pause{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;border-radius:5px;color:#5b748b;cursor:pointer}.d-pause svg{width:12px;height:12px}
+.d-brands{justify-self:end;display:flex;align-items:center;gap:16px}.d-brands span{font-size:10px;color:#5e7284}.d-brands strong{font-size:13px;letter-spacing:.01em;color:#173e65}.d-brands i{height:15px;width:1px;background:#aebfce}
+.d-hero :is(a,button):focus-visible{outline:2px solid #075fcf;outline-offset:3px}
+.d-first,.d-second,.d-copy{animation:d-reveal .7s cubic-bezier(.22,.61,.36,1) both}.d-second{animation-delay:.08s}.d-copy{animation-delay:.13s}
+@keyframes d-reveal{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}@keyframes d-light{from{transform:translate3d(-2%,1%,0);opacity:.55}to{transform:translate3d(2%,-1%,0);opacity:1}}
+@media(hover:hover) and (pointer:fine){.d-cta:hover{background:#064ead;transform:translateY(-2px)}.d-cta:active{transform:translateY(0)}.d-header-contact:hover span{background:var(--d-ink);color:#fff}.d-catalog:hover,.d-scroll:hover{color:var(--d-blue)}}
+@media(min-width:1001px) and (max-height:700px){:root{--d-header:76px}.d-stage{min-height:0;padding:12px 0 10px}.d-hero .d-headline{font-size:clamp(51px,5.7vw,83px)}.d-eyebrow{margin-bottom:17px}.d-copy{padding-bottom:7px}.d-copy p{font-size:14px;line-height:1.5;margin-bottom:15px}.d-bottom{min-height:64px}.d-scene{height:72vh;width:40vw}}
+@media(max-width:1100px){.d-hero .d-header nav{gap:12px;font-size:11px}.d-header-contact{font-size:11px}.d-hero .d-headline{font-size:clamp(44px,6.2vw,66px)}.d-copy{max-width:280px}.d-scene{width:50vw}.d-actions{gap:11px}}
+@media(max-width:1199px){.journey-ready main>.d-hero{padding-top:0;min-height:calc(100svh - var(--d-header))}.journey-ready main:has(>.d-hero){padding-top:var(--d-header)}}
+@media(max-width:900px){:root{--d-edge:22px;--d-header:66px}.d-header-inner{grid-template-columns:1fr auto;gap:12px}.d-hero .brand{font-size:18px}.d-hero .brand img{width:29px;height:29px}.d-hero .d-header-contact{display:none}.d-hero .hero-menu-toggle{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:#173e65;cursor:pointer}.d-hero .hero-menu-toggle svg{width:22px;height:22px}.d-hero .d-header nav{display:none;position:absolute;top:calc(var(--d-header) - 1px);right:var(--d-edge);left:var(--d-edge);padding:12px 18px;flex-direction:column;align-items:stretch;gap:0;background:#f8fbfc;border:1px solid #d6e2ed;border-radius:0 0 12px 12px;box-shadow:0 12px 24px #10294212;font-size:14px}.d-hero .d-header nav[data-open="true"]{display:flex}.d-hero .d-header nav .d-mobile-contact{display:flex}.d-hero .d-header nav a{min-height:44px}.d-hero .d-header nav a::after{right:auto;width:30px}}
+@media(max-width:760px){.d-stage{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:24px 0 26px}.d-hero .d-headline{font-size:clamp(39px,10.6vw,58px);line-height:1.03;letter-spacing:-.06em}.d-first{order:-1;padding:0;align-self:auto}.d-eyebrow{font-size:9px;margin-bottom:12px;letter-spacing:.12em}.d-second{text-align:left;margin:0 0 14px;align-self:auto;font-size:clamp(35px,9vw,51px)}.d-scene{position:relative;width:100%;height:clamp(220px,65vw,310px);transform:none;inset:auto;order:1;z-index:0;margin:3px 0 7px}.d-copy{order:2;max-width:100%;padding:0}.d-copy p{font-size:14px;line-height:1.55;margin-bottom:16px}.d-actions{gap:16px}.d-cta{padding:0 15px;min-height:46px}.d-bottom{min-height:58px;display:flex;flex-wrap:wrap;gap:6px 12px;padding:7px 0;justify-content:space-between}.d-scroll{display:none}.d-journey-controls{order:3}.d-brands{gap:8px}.d-brands span{display:none}.d-brands strong{font-size:11px}.d-region{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.d-ambient i,.d-first,.d-second,.d-copy{animation:none}.d-hero :is(a,button),.d-hero .d-header nav a::after{transition:none}}
+</style>
 </head>
 <body>
-  <main><section class="hero">
-    <header class="topbar">
-      <a class="brand" href="#inicio" aria-label="Santa Luzia Distribuidora"><img src="assets/santa-luzia-symbol.png" alt="" decoding="async"><span>Santa Luzia<small>Distribuidora</small></span></a>
-      <nav aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#empresa">A empresa</a><a href="#prova-social">Instituições</a><a href="#problema">Desafios e soluções</a><a href="#produtos">Produtos</a><a href="#faq">FAQ</a><a href="#contato">Contato</a></nav>
-      
-    </header>
-    <section class="hero-grid" id="inicio">
-      <div>
-        <p class="eyebrow">Nutrição que transforma</p>
-        <h1>Soluções que cuidam de <em>cada momento.</em></h1>
-        <p class="intro">Levamos mais qualidade, confiança e nutrição para hospitais, clínicas e para quem precisa de cuidado todos os dias.</p>
-        <div class="buttons"><a class="button button-primary" href="https://wa.me/5591992944871" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.05 4.95A9.9 9.9 0 0 0 12.02 2C6.55 2 2.1 6.45 2.1 11.92c0 1.75.46 3.46 1.34 4.96L2 22l5.28-1.39a9.9 9.9 0 0 0 4.74 1.2h.01c5.47 0 9.92-4.45 9.92-9.92a9.86 9.86 0 0 0-2.9-6.94ZM12.02 20.14a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.13.82.84-3.05-.2-.32a8.22 8.22 0 1 1 6.99 3.88Zm4.5-6.15c-.25-.13-1.48-.73-1.7-.81-.23-.08-.4-.13-.57.13-.17.25-.66.81-.81.97-.15.17-.3.19-.55.06a6.65 6.65 0 0 1-1.97-1.21 7.4 7.4 0 0 1-1.37-1.7c-.14-.25-.01-.39.11-.51.11-.11.25-.3.37-.45.12-.14.17-.25.25-.42.08-.16.04-.31-.02-.44-.06-.12-.57-1.37-.78-1.88-.2-.49-.41-.42-.57-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.6c.12.17 1.77 2.7 4.28 3.79.6.26 1.07.42 1.44.54.61.2 1.17.17 1.61.1.49-.07 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.06-.1-.23-.17-.48-.29Z"/></svg>Fale no WhatsApp</a><a class="button button-secondary" href="https://www.santaluziadist.com.br/" target="_blank" rel="noopener">Ver produtos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4 2 0 2.2 11.2h10.9l2-7.3H6.3"/><circle cx="9" cy="19" r="1"/><circle cx="18" cy="19" r="1"/></svg></a></div>
-        
-      </div>
-      <div class="showcase" id="hero-produtos" aria-label="Carrossel de produtos EnergyZip">
-        <div class="glow"></div>
-        <div class="product left"><img src="" alt="" decoding="async"></div><div class="product center"><img src="" alt="" decoding="async"><div class="product-card"><div class="topline"><span>EnergyZip</span><span id="volume">200 ml</span></div><div class="flavor" id="flavor">Baunilha</div><div class="benefits" id="benefits"></div></div></div><div class="product right"><img src="" alt="" decoding="async"></div>
-        <button class="carousel-arrow prev" type="button" aria-label="Produto anterior">‹</button><button class="carousel-arrow next" type="button" aria-label="Próximo produto">›</button>
-        <div class="pager" aria-label="Escolha um produto"></div>
-      </div>
-    </section>
-  </section>
-  
-  <section class="about-section" id="empresa" aria-labelledby="about-title">
+  <main><section class="hero d-hero" id="inicio" aria-labelledby="hero-title">
+<header class="topbar d-header"><div class="d-header-inner">
+<a class="brand" href="#inicio" aria-label="Santa Luzia Distribuidora"><img src="assets/santa-luzia-symbol.png" width="34" height="34" alt=""><span>Santa Luzia<small>Distribuidora</small></span></a>
+<button type="button" class="hero-menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="hero-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>
+<nav id="hero-nav" aria-label="Navegação principal"><a href="#inicio" aria-current="page">Início</a><a href="#empresa">A empresa</a><a href="#prova-social">Instituições</a><a href="#problema">Desafios e soluções</a><a href="#produtos">Produtos</a><a href="#faq">FAQ</a><a class="d-mobile-contact" href="#contato">Contato</a></nav>
+<a class="d-header-contact" href="#contato">Fale conosco <span aria-hidden="true">↗</span></a></div></header>
+<div class="d-ambient" aria-hidden="true"><i></i><i></i></div>
+<a class="d-skip" href="#hero-title">Ir para o conteúdo</a>
+<div class="d-stage"><div class="d-scene" aria-hidden="true"><img src="assets/journey-poster.jpg" width="720" height="1280" alt="" fetchpriority="high"></div>
+<h1 class="d-headline" id="hero-title" aria-label="Nutrição clínica para quem cuida de vidas." tabindex="-1"><span class="d-first"><span class="d-eyebrow" aria-hidden="true">Distribuição especializada</span>Nutrição<br>clínica</span><span class="d-second">para quem<br>cuida de <em>vidas.</em></span></h1>
+<div class="d-copy"><p>Dietas enterais, nutrição oral e suplementos. Da rotina hospitalar ao cuidado em casa, com atendimento regional e apoio técnico.</p><div class="d-actions"><a class="d-cta" href="https://wa.me/5591992944871" target="_blank" rel="noopener">Fale com nossa equipe <span aria-hidden="true">↗</span></a><a class="d-catalog" href="#produtos">Ver produtos</a></div></div></div>
+<div class="d-bottom"><span class="d-region">Pará · Maranhão · Piauí · Amapá</span><div class="d-journey-controls"><a class="d-scroll" href="#empresa"><span aria-hidden="true"></span>Explore a jornada nutricional</a><button class="d-pause" type="button" aria-label="Pausar movimento ambiente" aria-pressed="false" title="Pausar movimento ambiente"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 4h3v12H6zM11 4h3v12h-3z"/></svg></button></div><div class="d-brands"><span>Nossas linhas</span><strong>NVTRO</strong><i aria-hidden="true"></i><strong>PRODIET</strong></div></div>
+</section>
+<section class="about-section" id="empresa" aria-labelledby="about-title">
     <span class="section-seam" aria-hidden="true"></span>
     <span class="section-bridge" aria-hidden="true"></span>
     <div class="about-wrap">
@@ -1507,140 +1620,15 @@
 
 
   <script>
-    const products=[
-      {src:"assets/energyzip-baunilha.png",alt:"EnergyZip sabor baunilha",flavor:"Baunilha",benefits:["Vitamina C","Selênio + Zinco"]},
-      {src:"assets/energyzip-proteina.png",alt:"EnergyZip proteína sabor chocolate",flavor:"Chocolate Proteína",benefits:["18g de proteína","Zero lactose"]},
-      {src:"assets/energyzip-chocolate.png",alt:"EnergyZip sabor chocolate",flavor:"Chocolate",benefits:["Vitamina C","Selênio + Zinco"]},
-      {src:"assets/energyzip-morango.png",alt:"EnergyZip sabor morango",flavor:"Morango",benefits:["Vitamina C","Selênio + Zinco"]}
-    ];
-    const header=document.querySelector(".topbar");let lastScrollY=window.scrollY;window.addEventListener("scroll",()=>{const y=window.scrollY;if(y<=18){header.classList.remove("is-hidden")}else if(y>lastScrollY+5){header.classList.add("is-hidden")}else if(y<lastScrollY-5){header.classList.remove("is-hidden")}lastScrollY=y},{passive:true});
-    const navLinks=[...document.querySelectorAll(".topbar nav a[href^='#']")];
-    const navTargets=navLinks.map(link=>document.querySelector(link.getAttribute("href"))).filter(Boolean);
-    if(navTargets.length){
-      const navObserver=new IntersectionObserver(entries=>{
-        const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-        if(!visible)return;
-        navLinks.forEach(link=>{
-          const active=link.getAttribute("href")==="#"+visible.target.id;
-          if(active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
-        });
-      },{rootMargin:"-28% 0px -58% 0px",threshold:[0,.01,.1,.25,.5]});
-      navTargets.forEach(section=>navObserver.observe(section));
-    }
-    /* Hero: relógio contínuo com atualização segura fora da viewport. */
-    const carouselRoot=document.querySelector("#hero-produtos");
-    let cards=[...carouselRoot.querySelectorAll(".product")];
-    const pager=carouselRoot.querySelector(".pager"),flavor=document.querySelector("#flavor"),benefits=document.querySelector("#benefits");
-    const previous=carouselRoot.querySelector(".carousel-arrow.prev"),next=carouselRoot.querySelector(".carousel-arrow.next");
-    const productCard=carouselRoot.querySelector(".product-card");
-    const CAROUSEL_PERIOD=5400,TRANSITION_END=1420;
-    const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
-    let current=0,carouselBusy=false,carouselVisible=true,transitionTarget=null,transitionToken=0;
-    let transitionTimeouts=[],transitionResolve=null,autoTimer=null,nextAdvanceAt=Date.now()+CAROUSEL_PERIOD,commandToken=0;
-    const norm=i=>(i%products.length+products.length)%products.length;
-    products.forEach((_,i)=>{
-      const button=document.createElement("button");button.type="button";
-      button.setAttribute("aria-label","Mostrar produto "+(i+1));button.addEventListener("click",()=>goTo(i));pager.append(button);
-    });
-    const updateMeta=()=>{
-      const active=products[current];flavor.textContent=active.flavor;
-      benefits.innerHTML=active.benefits.map(item=>"<span>"+item+"</span>").join("");
-      [...pager.children].forEach((button,i)=>{button.classList.toggle("active",i===current);button.setAttribute("aria-current",i===current?"true":"false");});
-    };
-    const setCardProduct=(card,index)=>{
-      const item=products[norm(index)],img=card.querySelector("img");
-      if(img.getAttribute("src")!==item.src)img.src=item.src;
-      img.alt=item.alt;
-    };
-    const renderCarousel=index=>{
-      current=norm(index);
-      productCard.getAnimations().forEach(animation=>animation.cancel());
-      cards.forEach(card=>{card.style.transition="none";card.querySelector("img").style.transition="none";});
-      setCardProduct(cards[0],current-1);setCardProduct(cards[1],current);setCardProduct(cards[2],current+1);
-      cards[0].className="product left";cards[1].className="product center";cards[2].className="product right";
-      cards[1].append(productCard);updateMeta();
-      void carouselRoot.offsetWidth;
-      cards.forEach(card=>{card.style.transition="";card.querySelector("img").style.transition="";});
-    };
-    const finishTransition=()=>{
-      if(!carouselBusy)return;
-      ++transitionToken;transitionTimeouts.forEach(clearTimeout);transitionTimeouts=[];
-      carouselBusy=false;const target=transitionTarget;transitionTarget=null;
-      renderCarousel(target);
-      if(transitionResolve){const done=transitionResolve;transitionResolve=null;done();}
-    };
-    const prepareEnteringCard=(card,side,index,token)=>{
-      card.style.transition="none";setCardProduct(card,index);
-      card.className="product "+(side==="right"?"enter-right":"enter-left");
-      void card.offsetWidth;card.style.transition="";
-      requestAnimationFrame(()=>requestAnimationFrame(()=>{
-        if(token===transitionToken&&carouselVisible&&!document.hidden)card.className="product "+side;
-      }));
-    };
-    const rotateCarousel=direction=>new Promise(resolve=>{
-      if(carouselBusy)finishTransition();
-      const target=norm(current+(direction>0?1:-1));
-      if(!carouselVisible||document.hidden||reducedMotion.matches){renderCarousel(target);resolve();return;}
-      carouselBusy=true;transitionTarget=target;transitionResolve=resolve;
-      const token=++transitionToken,[left,center,right]=cards;
-      productCard.getAnimations().forEach(animation=>animation.cancel());
-      productCard.animate([{opacity:1},{opacity:0}],{duration:180,easing:"ease-out",fill:"forwards"});
-      if(direction>0){left.className="product exit-left";center.className="product left";right.className="product center";}
-      else{right.className="product exit-right";center.className="product right";left.className="product center";}
-      transitionTimeouts.push(setTimeout(()=>{
-        if(token!==transitionToken)return;
-        current=target;
-        if(direction>0){
-          right.append(productCard);
-          productCard.animate([{opacity:0,transform:"translateX(14px)"},{opacity:1,transform:"translateX(0)"}],{duration:420,easing:"cubic-bezier(.22,.61,.36,1)",fill:"both"});
-          prepareEnteringCard(left,"right",current+1,token);
-          cards=[center,right,left];
-        }else{
-          left.append(productCard);
-          productCard.animate([{opacity:0,transform:"translateX(-14px)"},{opacity:1,transform:"translateX(0)"}],{duration:420,easing:"cubic-bezier(.22,.61,.36,1)",fill:"both"});
-          prepareEnteringCard(right,"left",current-1,token);
-          cards=[right,left,center];
-        }
-        updateMeta();
-      },430));
-      transitionTimeouts.push(setTimeout(()=>{if(token===transitionToken)finishTransition();},TRANSITION_END));
-    });
-    const scheduleCarouselTick=()=>{
-      clearTimeout(autoTimer);autoTimer=setTimeout(syncCarouselClock,Math.max(50,nextAdvanceAt-Date.now()));
-    };
-    const syncCarouselClock=()=>{
-      const now=Date.now();
-      if(now>=nextAdvanceAt){
-        const steps=1+Math.floor((now-nextAdvanceAt)/CAROUSEL_PERIOD);
-        nextAdvanceAt+=steps*CAROUSEL_PERIOD;
-        if(carouselBusy)finishTransition();
-        if(steps===1&&carouselVisible&&!document.hidden&&!reducedMotion.matches)void rotateCarousel(1);
-        else renderCarousel(current+steps);
-      }
-      scheduleCarouselTick();
-    };
-    const resetCarouselClock=()=>{nextAdvanceAt=Date.now()+CAROUSEL_PERIOD;scheduleCarouselTick();};
-    const goTo=async index=>{
-      ++commandToken;const command=commandToken;
-      if(carouselBusy)finishTransition();resetCarouselClock();
-      const target=norm(index),forward=norm(target-current),backward=norm(current-target);
-      const direction=forward<=backward?1:-1;
-      for(let i=0;i<Math.min(forward,backward);i++){if(command!==commandToken)break;await rotateCarousel(direction);}
-    };
-    previous.addEventListener("click",()=>{++commandToken;if(carouselBusy)finishTransition();resetCarouselClock();void rotateCarousel(-1);});
-    next.addEventListener("click",()=>{++commandToken;if(carouselBusy)finishTransition();resetCarouselClock();void rotateCarousel(1);});
-    renderCarousel(current);
-    const carouselObserver=new IntersectionObserver(entries=>{
-      const entry=entries[0];carouselVisible=!!entry?.isIntersecting&&entry.intersectionRatio>0;
-      if(!carouselVisible)finishTransition();
-      syncCarouselClock();
-    },{threshold:[0,.01,.1]});
-    carouselObserver.observe(carouselRoot);
-    document.addEventListener("visibilitychange",()=>{if(document.hidden)finishTransition();syncCarouselClock();});
-    window.addEventListener("pageshow",syncCarouselClock);
-    reducedMotion.addEventListener?.("change",()=>{if(reducedMotion.matches)finishTransition();syncCarouselClock();});
-    scheduleCarouselTick();
-
+    const header=document.querySelector(".d-header"),heroNav=document.querySelector("#hero-nav"),menuToggle=header.querySelector(".hero-menu-toggle");
+    function setHeroMenu(open){heroNav.dataset.open=String(open);menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");}
+    menuToggle.addEventListener("click",()=>setHeroMenu(menuToggle.getAttribute("aria-expanded")!=="true"));
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menuToggle.getAttribute("aria-expanded")==="true"){setHeroMenu(false);menuToggle.focus();}});
+    document.addEventListener("click",e=>{if(!header.contains(e.target))setHeroMenu(false);});heroNav.addEventListener("click",e=>{if(e.target.closest("a"))setHeroMenu(false);});matchMedia("(min-width:901px)").addEventListener("change",()=>setHeroMenu(false));
+    const navLinks=[...heroNav.querySelectorAll("a[href^='#']")],navTargets=navLinks.map(link=>document.querySelector(link.getAttribute("href")));let navRaf=0;
+    function updateActiveNavigation(){navRaf=0;let index=0;const line=Math.max(100,innerHeight*.35);if(scrollY>16)for(let i=1;i<navTargets.length;i++)if(navTargets[i]&&navTargets[i].getBoundingClientRect().top<=line)index=i;navLinks.forEach((a,i)=>{if(i===index)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});}
+    function queueNav(){if(!navRaf)navRaf=requestAnimationFrame(updateActiveNavigation);}addEventListener("scroll",queueNav,{passive:true});addEventListener("resize",queueNav,{passive:true});addEventListener("pageshow",queueNav);updateActiveNavigation();
+    (()=>{const hero=document.querySelector(".d-hero"),button=hero.querySelector(".d-pause"),reduce=matchMedia("(prefers-reduced-motion: reduce)");let paused=false,visible=true;function update(){hero.dataset.ambientPaused=String(paused||document.hidden||!visible||reduce.matches);button.setAttribute("aria-pressed",String(paused));button.setAttribute("aria-label",paused?"Retomar movimento ambiente":"Pausar movimento ambiente");button.title=button.getAttribute("aria-label");button.querySelector("path").setAttribute("d",paused?"M7 4l9 6-9 6z":"M6 4h3v12H6zM11 4h3v12h-3z");}button.addEventListener("click",()=>{paused=!paused;update();});document.addEventListener("visibilitychange",update);reduce.addEventListener("change",update);if("IntersectionObserver" in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;update();}).observe(hero);update();})();
     const aboutSection=document.querySelector(".about-section");
     if(aboutSection){
       const revealAbout=()=>{
@@ -2108,5 +2096,181 @@
       }
     }
   </script>
+<script id="journey-scroll-script">
+(() => {
+  'use strict';
+  const root=document.documentElement,main=document.querySelector('main');
+  if(!main||!window.fetch||!window.requestAnimationFrame)return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop=matchMedia('(min-width:1200px)');
+  const layer=document.createElement('div');layer.className='journey-layer';layer.setAttribute('aria-hidden','true');
+  const canvas=document.createElement('canvas');
+  const W=720,H=1280,TOTAL=240,PER=6,SHEETS=40;
+  canvas.width=W;canvas.height=H;layer.append(canvas);main.prepend(layer);
+  const ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});if(!ctx)return;
+  const frameCanvas=document.createElement('canvas');frameCanvas.width=W;frameCanvas.height=H;
+  const frameCtx=frameCanvas.getContext('2d');
+  const sample=document.createElement('canvas');sample.width=8;sample.height=24;
+  const sampleCtx=sample.getContext('2d',{willReadFrequently:true});
+  const bg=document.createElement('canvas');bg.width=48;bg.height=48;
+  const bgCtx=bg.getContext('2d');
+  let viewportW=1,viewportH=1,headerHeight=76;
+  function resizeCanvas(){
+    const box=layer.getBoundingClientRect();
+    const width=Math.max(1,Math.round(box.width||innerWidth)),height=Math.max(1,Math.round(box.height||innerHeight));
+    const ratio=Math.min(devicePixelRatio||1,1.4,1920/width,1440/height);
+    const pw=Math.round(width*ratio),ph=Math.round(height*ratio);
+    if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;drawn=-1;}
+    viewportW=width;viewportH=height;
+    headerHeight=parseFloat(getComputedStyle(root).getPropertyValue('--journey-header'))||76;
+  }
+  function extendBackground(dx,dy,dw,dh){
+    // Extend the actual neutral tones of the frame across the viewport;
+    // no stretched objects and no visible portrait-video rectangle.
+    sampleCtx.clearRect(0,0,8,24);
+    sampleCtx.drawImage(frameCanvas,0,0,Math.round(W*.045),H,0,0,4,24);
+    sampleCtx.drawImage(frameCanvas,Math.round(W*.955),0,W-Math.round(W*.955),H,4,0,4,24);
+    const pixels=sampleCtx.getImageData(0,0,8,24).data;
+    const colors=[];
+    for(let row=0;row<24;row++){
+      const pair=[];
+      for(let side=0;side<2;side++){
+        const rgb=[0,0,0];for(let j=0;j<4;j++)for(let k=0;k<3;k++)rgb[k]+=pixels[(row*8+side*4+j)*4+k]/4;
+        const neutral=clamp((rgb[0]+rgb[1]+rgb[2])/3,212,249);
+        pair.push(rgb.map(v=>clamp(neutral+(v-neutral)*.25,210,252)));
+      }colors.push(pair);
+    }
+    const data=bgCtx.createImageData(48,48);
+    for(let y=0;y<48;y++){
+      const sy=clamp(((y+.5)/48*viewportH-dy)/dh*23,0,23);
+      const a=Math.floor(sy),b=Math.min(23,a+1),p=sy-a;
+      const edge=colors[a].map((rgb,s)=>rgb.map((v,k)=>v+(colors[b][s][k]-v)*p));
+      for(let x=0;x<48;x++){
+        const px=(x+.5)/48*viewportW;
+        const u=clamp((px-dx)/dw,0,1);
+        const dist=px<dx?dx-px:px>dx+dw?px-dx-dw:0;
+        const fade=clamp(dist/Math.max(1,viewportW*.27),0,1);
+        const w=fade*fade*(3-2*fade);
+        const idx=(y*48+x)*4;
+        for(let k=0;k<3;k++){const base=edge[0][k]*(1-u)+edge[1][k]*u;data.data[idx+k]=Math.round(base+(255-base)*w);}
+        data.data[idx+3]=255;
+      }
+    }
+    bgCtx.putImageData(data,0,0);
+    ctx.drawImage(bg,0,0,viewportW,viewportH);
+  }
+  const blobs=new Map(),decoded=new Map(),pending=new Map();
+  let active=false,started=false,raf=0,current=0,target=0,drawn=-1,lastTime=0,end=1;
+  const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+  const sheetFor=n=>clamp(Math.floor(n/PER),0,SHEETS-1);
+  function getBlob(i){
+    if(!blobs.has(i)){
+      const p=fetch('assets/journey-frames-hd/sheet-'+String(i+1).padStart(2,'0')+'.jpg',{cache:'force-cache'})
+        .then(r=>{if(!r.ok)throw Error('Frame atlas '+r.status);return r.blob();});
+      blobs.set(i,p);p.catch(()=>blobs.delete(i));
+    }
+    return blobs.get(i);
+  }
+  function trim(){
+    const keep=desktop.matches?5:4;
+    const center=sheetFor(current),goal=sheetFor(target);
+    const distance=i=>Math.min(Math.abs(i-center),Math.abs(i-goal));
+    const candidates=[...decoded.keys()].sort((a,b)=>distance(b)-distance(a));
+    while(decoded.size>keep&&candidates.length){
+      const i=candidates.shift(),img=decoded.get(i);
+      if(img&&typeof img.close==='function')img.close();
+      decoded.delete(i);
+    }
+  }
+  async function decode(i){
+    if(i<0||i>=SHEETS)return;
+    if(decoded.has(i))return decoded.get(i);
+    if(pending.has(i))return pending.get(i);
+    const task=(async()=>{
+      const blob=await getBlob(i);let img;
+      if(typeof createImageBitmap==='function'){try{img=await createImageBitmap(blob);}catch(e){}}
+      if(!img){const url=URL.createObjectURL(blob);try{img=new Image();img.src=url;await img.decode();}finally{URL.revokeObjectURL(url);}}
+      decoded.set(i,img);trim();schedule();return img;
+    })();
+    pending.set(i,task);task.finally(()=>pending.delete(i)).catch(()=>{});return task;
+  }
+  function paint(frame){
+    frame=clamp(Math.round(frame),0,TOTAL-1);
+    const index=sheetFor(frame),img=decoded.get(index);
+    if(!img||frame===drawn)return false;
+    const local=frame%PER;
+    frameCtx.globalCompositeOperation='source-over';
+    frameCtx.clearRect(0,0,W,H);
+    frameCtx.filter='saturate(1.17) contrast(1.025)';
+    frameCtx.drawImage(img,(local%2)*W,Math.floor(local/2)*H,W,H,0,0,W,H);
+    frameCtx.filter='none';
+    const usable=viewportH-headerHeight,region=desktop.matches?usable:Math.min(370,Math.max(180,viewportH*.36));
+    let dh=desktop.matches?Math.min(viewportW*.58*H/W,usable*1.28):Math.min(viewportW*.94*H/W,region),cy=headerHeight+region/2;
+    const scene=document.querySelector('.d-scene'),hero=document.querySelector('.d-hero');
+    if(scene&&hero){const b=scene.getBoundingClientRect(),hb=hero.getBoundingClientRect(),w=clamp(hb.bottom/Math.max(1,viewportH*.75),0,1),heroHeight=Math.min(b.height,b.width*H/W);dh+=(heroHeight-dh)*w;const heroY=b.top+b.height/2+(innerWidth>760?scrollY:0);cy+=(heroY-cy)*w;}
+    const dw=dh*W/H,dx=viewportW/2-dw/2,dy=cy-dh/2;
+    ctx.setTransform(canvas.width/viewportW,0,0,canvas.height/viewportH,0,0);
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+    extendBackground(dx,dy,dw,dh);
+    // Soft integration at all edges of the source without a player border.
+    frameCtx.globalCompositeOperation='destination-in';
+    let mask=frameCtx.createLinearGradient(0,0,W,0);
+    mask.addColorStop(0,'transparent');mask.addColorStop(.075,'#000');mask.addColorStop(.925,'#000');mask.addColorStop(1,'transparent');
+    frameCtx.fillStyle=mask;frameCtx.fillRect(0,0,W,H);
+    mask=frameCtx.createLinearGradient(0,0,0,H);
+    mask.addColorStop(0,'transparent');mask.addColorStop(.055,'#000');mask.addColorStop(.945,'#000');mask.addColorStop(1,'transparent');
+    frameCtx.fillStyle=mask;frameCtx.fillRect(0,0,W,H);
+    frameCtx.globalCompositeOperation='source-over';
+    ctx.drawImage(frameCanvas,dx,dy,dw,dh);
+    drawn=frame;layer.dataset.frame=String(frame);return true;
+  }
+  function measure(){
+    if(!active)return;
+    resizeCanvas();
+    end=Math.max(1,main.getBoundingClientRect().bottom+scrollY-innerHeight);
+    schedule();
+  }
+  function frameAt(y){return clamp(y/end,0,1)*(TOTAL-1);}
+  function schedule(){if(active&&!raf)raf=requestAnimationFrame(refresh);}
+  function refresh(now){
+    raf=0;if(!active)return;
+    target=frameAt(scrollY);
+    const dt=lastTime?clamp(now-lastTime,1,50):16;lastTime=now;
+    const distance=target-current;
+    current=Math.abs(distance)<.35?target:current+distance*(1-Math.exp(-dt/65));
+    const desired=Math.round(current),i=sheetFor(desired),j=sheetFor(target);
+    for(const k of new Set([i,j,j+1,j-1]))decode(k).catch(()=>{});
+    paint(desired);
+    // The footer naturally covers the fixed background; no artificial fades.
+    if(Math.abs(target-current)>.35) schedule(); else lastTime=0;
+  }
+  async function warm(){
+    let next=0;
+    const worker=async()=>{while(next<SHEETS&&active){const i=next++;try{await getBlob(i);}catch(e){}}};
+    if(navigator.connection?.saveData)return;
+    await Promise.all([worker(),worker()]);
+  }
+  async function start(){
+    if(started||reduced.matches)return;started=true;
+    try{
+      await decode(0);
+      if(reduced.matches){started=false;return;}
+      active=true;root.classList.add('journey-ready');measure();
+      current=target=frameAt(scrollY);
+      await decode(sheetFor(current));paint(current);schedule();warm();
+      window.dispatchEvent(new Event('resize'));
+    }catch(e){active=false;started=false;root.classList.remove('journey-ready');console.warn('Journey background unavailable',e);}
+  }
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',measure,{passive:true});
+  window.addEventListener('pageshow',measure);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+  if(typeof ResizeObserver==='function')new ResizeObserver(measure).observe(main);
+  if(reduced.addEventListener)reduced.addEventListener('change',()=>{
+    if(reduced.matches){active=false;started=false;root.classList.remove('journey-ready');}else start();
+  });
+  start();
+})();
+</script>
 </body>
 </html>

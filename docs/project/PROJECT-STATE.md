@@ -1,0 +1,24 @@
+# Estado do projeto — 15/12/2026
+- Repo: santaluziadist/site-santa-luzia; branch plan.
+- Baseline visual/técnico do candidato: 087f146f2ed9eb6b8118c128e1682b3c503fdb26. Este checkpoint é documental; consultar HEAD antes de retomar.
+- Main observada: 01aef38474c8e6a8317ff1c9602d30774bb9180c; não alterar.
+- Kit: 7PS 0.12.0, 1eb1ad0ecffe5878cb290745c0580740835953b9.
+- Tipo: redesign integral do Hero preservando jornada nutricional. F04 conceito D escolhido; F05 protótipo estático aceito para desenvolvimento; F06 plano técnico registrado em PLAN.md. Próxima F07 piloto funcional na branch; não confundir aceite do wireframe com aceite do site.
+- Release: em desenvolvimento; preview do baseline https://site-santa-luzia-9h5ydwjij-sl-574b.vercel.app .
+## Gates
+| Gate | Estado | Decisão |
+|---|---|---|
+| G1 | confirmado para escopo Hero | usuário autorizou mudar todo o Hero exceto animação, sem avançar outras seções |
+| G2 | aprovado | usuário escolheu Conceito D — Cinematic Editorial |
+| G3 | aprovado para piloto | wireframe D apresentado; usuário respondeu positivamente e confirmou interesse no movimento ambiente. Não é aprovação da implementação funcional |
+| G4 | pendente | sem autorização de produção |
+## Checkpoint
+- docs/project/PROJECT-CONTEXT.md, WORKFLOW.md, QA.md e AGENTS.md registram método próprio, contexto e baseline. Documentos não devem ser expostos na saída pública.
+- GitHub Actions run 49308917907, job 151720848345, sucesso para o candidato 087f146f2ed9eb6b8118c128e1682b3c503fdb26; screenshots 1366 e 390 inspecionadas nesta sessão; achados em QA.md.
+- Revisão do design histórico não equivale a instalação do kit; scripts externos não executados.
+- F06: PLAN.md registra escopo visual, arquitetura, movimento, critérios, riscos, teste e rollback. CI run 49534714076 passou para o checkpoint anterior.
+## Próxima ação executável
+F07: implementar apenas o Hero D em plan, comparar com o wireframe desktop/mobile e validar a animação real. Não publicar produção. Referências visuais externas previamente consultadas documentalmente; inspeção visual externa completa não realizada. Não repetir pesquisa de direção já escolhida sem necessidade.
+
+## F07 — implementação piloto na plan
+Destino alterado por pedido explícito do usuário. Base plan 01a65cc455d60054627b3fd5989f3ef11a198789; mídia e motor de jornada provenientes de c28f850fb2ab03b7d8392f26aeaf37af89c5f453. Conteúdo e JS das outras seções da plan preservados; estilos globais de jornada provisórios. Novo Hero D; QA em execução, G4 pendente. Main intacta.
