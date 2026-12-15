@@ -1185,9 +1185,6 @@ html.journey-ready{--journey-header:var(--d-header)}
 .d-scroll-copy{display:grid;gap:3px}
 .d-scroll-copy strong{font-size:12.5px;font-weight:650;line-height:1.3;letter-spacing:-.012em}
 .d-scroll-copy small{font-size:11px;font-weight:450;line-height:1.3;color:#435f76}
-.d-pause{display:grid;place-items:center;min-width:78px;min-height:44px;padding:0 7px;border:0;border-radius:8px;background:transparent;color:#405b70;font:500 11px/1.25 "SL Inter",Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
-@media(min-width:1200px){.d-journey-controls{position:relative}.d-pause{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%)}}
-@media(max-width:360px){.d-pause{min-width:74px;padding-inline:4px;font-size:10.5px}}
 .d-brands{justify-self:end;align-items:flex-end}
 .d-brand-names{display:flex;align-items:center;gap:13px;line-height:1.4}
 .d-brand-names strong{font-size:14px;font-weight:700;letter-spacing:.015em;color:#173e65}
@@ -1195,8 +1192,6 @@ html.journey-ready{--journey-header:var(--d-header)}
 .d-hero :is(a,button):focus-visible{outline:2px solid #075fcf;outline-offset:3px}
 .d-stage:focus-visible{outline:2px solid #075fcf;outline-offset:3px}
 .d-hero .brand{min-height:44px}
-.d-hero .d-pause[data-paused="true"]{color:#173e65}
-.d-hero .d-pause:disabled{display:none}
 @media(max-width:360px){
   .d-hero .d-actions{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:7px}
   .d-hero .d-actions :is(.d-cta,.d-catalog){padding-inline:8px;white-space:normal;text-align:center;line-height:1.25;min-height:48px}
@@ -1217,7 +1212,7 @@ html.journey-ready{--journey-header:var(--d-header)}
 @keyframes d-light{from{transform:translate3d(-11%,-6%,0) scale(.93);opacity:.64}to{transform:translate3d(12%,9%,0) scale(1.12);opacity:1}}
 @keyframes d-light-right{from{transform:translate3d(10%,9%,0) scale(.94);opacity:.63}to{transform:translate3d(-13%,-8%,0) scale(1.10);opacity:1}}
 @keyframes d-refraction{from{transform:translate3d(-12%,0,0);opacity:.26}to{transform:translate3d(13%,0,0);opacity:.88}}
-@media(hover:hover) and (pointer:fine){.d-actions .d-cta:hover{background:linear-gradient(150deg,#086ad3,#095cc5);transform:translateY(-2px);box-shadow:0 10px 20px -6px rgba(7,95,207,.36)}.d-actions .d-catalog:hover{background:rgba(255,255,255,.78);border-color:#fff;transform:translateY(-2px);box-shadow:0 6px 16px -7px rgba(31,76,118,.25)}.d-pause:hover{background:rgba(255,255,255,.52);color:#173e65}.d-hero .d-header nav a:hover{color:var(--d-blue)}.d-actions :is(.d-cta,.d-catalog):active{transform:scale(.98)}.d-header-contact:hover{background:linear-gradient(145deg,#1869be,#0b509d);border-color:rgba(255,255,255,.65);box-shadow:0 7px 18px -7px #075fcf80}.d-header-contact:active{transform:scale(.97)}.d-hero .d-header nav a:hover{background:rgba(255,255,255,.24)}.d-catalog:hover,.d-scroll:hover{color:var(--d-blue)}}
+@media(hover:hover) and (pointer:fine){.d-actions .d-cta:hover{background:linear-gradient(150deg,#086ad3,#095cc5);transform:translateY(-2px);box-shadow:0 10px 20px -6px rgba(7,95,207,.36)}.d-actions .d-catalog:hover{background:rgba(255,255,255,.78);border-color:#fff;transform:translateY(-2px);box-shadow:0 6px 16px -7px rgba(31,76,118,.25)}.d-hero .d-header nav a:hover{color:var(--d-blue)}.d-actions :is(.d-cta,.d-catalog):active{transform:scale(.98)}.d-header-contact:hover{background:linear-gradient(145deg,#1869be,#0b509d);border-color:rgba(255,255,255,.65);box-shadow:0 7px 18px -7px #075fcf80}.d-header-contact:active{transform:scale(.97)}.d-hero .d-header nav a:hover{background:rgba(255,255,255,.24)}.d-catalog:hover,.d-scroll:hover{color:var(--d-blue)}}
 @media(min-width:1001px) and (max-height:700px){:root{--d-header:76px}.d-stage{min-height:0;padding:12px 0 10px}.d-hero .d-headline{font-size:clamp(51px,5.7vw,83px)}.d-eyebrow{margin-bottom:17px}.d-copy{padding-bottom:7px}.d-copy p{font-size:15px;line-height:1.5;margin-bottom:15px}.d-bottom{min-height:64px}.d-scene{height:72vh;width:40vw}}
 @media(max-width:1100px){.d-hero .d-headline{font-size:clamp(44px,6.2vw,66px)}.d-copy{max-width:280px}.d-scene{width:50vw}.d-actions{gap:11px}}
 @media(max-width:1199px){.journey-ready main>.d-hero{padding-top:0;min-height:calc(100svh - var(--d-header))}.journey-ready main:has(>.d-hero){padding-top:var(--d-header)}}
@@ -1282,7 +1277,7 @@ html.journey-ready{--journey-header:var(--d-header)}
 <div class="d-stage" id="hero-stage" tabindex="-1"><div class="d-scene" aria-hidden="true"><img src="assets/journey-poster.jpg" width="720" height="1280" alt="" fetchpriority="high"></div>
 <h1 class="d-headline" id="hero-title" aria-label="Nutrição clínica para quem cuida de vidas."><span class="d-first"><span class="d-eyebrow" aria-hidden="true">Distribuição especializada</span>Nutrição<br>clínica</span><span class="d-second">para quem<br>cuida de <em>vidas.</em></span></h1>
 <div class="d-copy"><p>Dietas enterais, nutrição oral e suplementos. Da rotina hospitalar ao cuidado em casa, com atendimento regional e apoio técnico.</p><div class="d-actions"><a class="d-cta" href="https://wa.me/5591992944871" target="_blank" rel="noopener">Fale com nossa equipe</a><a class="d-catalog" href="#produtos">Ver produtos</a></div></div></div>
-<div class="d-bottom"><div class="d-region"><span class="d-bottom-label">Nossa atuação</span><span class="d-region-names">Pará · Maranhão · Piauí · Amapá</span></div><div class="d-journey-controls"><a class="d-scroll" href="#empresa"><span class="d-scroll-motion" aria-hidden="true"></span><span class="d-scroll-copy"><strong>Explore a jornada nutricional</strong><small>Role para acompanhar</small></span></a><button class="d-pause" type="button" title="Pausar movimento ambiente">Pausar fundo</button></div><div class="d-brands"><span class="d-bottom-label">Nossas linhas</span><div class="d-brand-names"><strong>NVTRO</strong><i aria-hidden="true"></i><strong>PRODIET</strong></div></div></div>
+<div class="d-bottom"><div class="d-region"><span class="d-bottom-label">Nossa atuação</span><span class="d-region-names">Pará · Maranhão · Piauí · Amapá</span></div><div class="d-journey-controls"><a class="d-scroll" href="#empresa"><span class="d-scroll-motion" aria-hidden="true"></span><span class="d-scroll-copy"><strong>Explore a jornada nutricional</strong><small>Role para acompanhar</small></span></a></div><div class="d-brands"><span class="d-bottom-label">Nossas linhas</span><div class="d-brand-names"><strong>NVTRO</strong><i aria-hidden="true"></i><strong>PRODIET</strong></div></div></div>
 </section>
 <section class="about-section" id="empresa" aria-labelledby="about-title">
     <span class="section-seam" aria-hidden="true"></span>
@@ -1756,7 +1751,7 @@ html.journey-ready{--journey-header:var(--d-header)}
       const active=navLinks[index];if(innerWidth>1000&&active&&heroNav.clientWidth&&active.offsetWidth){heroNav.style.setProperty("--d-nav-x",active.offsetLeft+"px");heroNav.style.setProperty("--d-nav-scale",String(active.offsetWidth/100));heroNav.dataset.indicatorReady="true";}else heroNav.dataset.indicatorReady="false";
     }
     function queueNav(){if(!navRaf)navRaf=requestAnimationFrame(updateActiveNavigation);}addEventListener("scroll",queueNav,{passive:true});addEventListener("resize",queueNav,{passive:true});addEventListener("pageshow",queueNav);if(document.fonts?.ready)document.fonts.ready.then(queueNav);updateActiveNavigation();
-    (()=>{const hero=document.querySelector(".d-hero"),button=hero.querySelector(".d-pause"),reduce=matchMedia("(prefers-reduced-motion: reduce)");let paused=false,visible=true;function update(){hero.dataset.ambientPaused=String(paused||document.hidden||!visible||reduce.matches);button.disabled=reduce.matches;button.dataset.paused=String(paused);button.textContent=paused?"Retomar fundo":"Pausar fundo";button.title=paused?"Retomar movimento ambiente":"Pausar movimento ambiente";}button.addEventListener("click",()=>{paused=!paused;update();});document.addEventListener("visibilitychange",update);reduce.addEventListener("change",update);if("IntersectionObserver" in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;update();}).observe(hero);update();})();
+    (()=>{const hero=document.querySelector(".d-hero"),reduce=matchMedia("(prefers-reduced-motion: reduce)");let visible=true;function update(){hero.dataset.ambientPaused=String(document.hidden||!visible||reduce.matches);}document.addEventListener("visibilitychange",update);reduce.addEventListener("change",update);if("IntersectionObserver" in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;update();}).observe(hero);update();})();
     const aboutSection=document.querySelector(".about-section");
     if(aboutSection){
       const revealAbout=()=>{

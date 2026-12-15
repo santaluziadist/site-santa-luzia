@@ -62,3 +62,6 @@ Baseline 98a06da63bc51e0c9daa3120cd065924e2921e65: CI 49559449795 sucesso nos se
 
 ## F09 — acabamento do controle ambiente
 Baseline 5ce32d83f989c7484794a2940dd5fca131f02bd9: CI 49560638091 passou em sete viewports, reduced motion, loop, pausa e scroll; axe sem violações automáticas e revisão manual de contraste pendente. Usuário solicitou alteração do ícone play/pausa ao lado da jornada. Substituído por ação textual discreta Pausar fundo/Retomar fundo, preservando alvo de toque, teclado, reduced motion e toda a composição. Desktop mantém convite de rolagem centralizado. Asserts adicionais de rótulo, ausência de ícone e não sobreposição. Reteste pendente.
+
+## Remoção do controle ambiente
+Por solicitação explícita do usuário, removido integralmente o controle de pausa/retomada ao lado do convite de rolagem, sem substituto visual ou controle oculto. Preservados movimento, composição, pausa automática fora do viewport/aba e prefers-reduced-motion. Testes adaptados para ausência do botão e pausa automática. A remoção do controle manual de animação contínua é uma limitação de acessibilidade (WCAG 2.2.2); não declarar conformidade plena. Reteste pendente.

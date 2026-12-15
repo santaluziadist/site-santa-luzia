@@ -39,13 +39,11 @@ const server=http.createServer((req,res)=>{
       assert.ok((await page.locator('.d-cta').getAttribute('href')).startsWith('https://wa.me/'));
       assert.equal((await page.locator('.d-cta').textContent()).trim(),'Fale com nossa equipe');
       assert.equal(await page.locator('.d-actions :is(a,button) svg,.d-actions :is(a,button) [aria-hidden="true"]').count(),0);
-      for(const sel of ['.d-cta','.d-catalog','.d-scroll','.d-pause']){const box=await page.locator(sel).boundingBox();assert.ok(box&&box.height>=44,sel+' touch target');}
+      for(const sel of ['.d-cta','.d-catalog','.d-scroll']){const box=await page.locator(sel).boundingBox();assert.ok(box&&box.height>=44,sel+' touch target');}
       assert.equal(await page.locator('.d-scroll').getAttribute('href'),'#empresa');
-      assert.equal(await page.locator('.d-pause').textContent(),'Pausar fundo');
-      assert.equal(await page.locator('.d-pause svg').count(),0);
-      const cueBox=await page.locator('.d-scroll').boundingBox(),pauseBox=await page.locator('.d-pause').boundingBox(),brandBox=await page.locator('.d-brands').boundingBox();
-      assert.ok(cueBox.x+cueBox.width<=pauseBox.x,'Pause overlaps scroll cue');
-      if(width>=901)assert.ok(pauseBox.x+pauseBox.width<=brandBox.x,'Pause overlaps brands');
+      assert.equal(await page.locator('.d-journey-controls button').count(),0);
+      assert.equal(await page.locator('.d-pause').count(),0);
+      assert.equal(await page.locator('.d-journey-controls').textContent(),'Explore a jornada nutricionalRole para acompanhar');
       assert.equal(await page.locator('.d-region-names').textContent(),'Pará · Maranhão · Piauí · Amapá');
       assert.equal(await page.locator('.d-brand-names strong').count(),2);
       assert.equal(await page.locator('.d-header').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
@@ -98,8 +96,14 @@ const server=http.createServer((req,res)=>{
       assert.notEqual(await light.evaluate(el=>getComputedStyle(el).transform),before,'Ambient is static');
       assert.notEqual(await fluid.evaluate(el=>getComputedStyle(el).transform),fluidBefore,'Fluid layer is static');
       assert.equal(await page.locator('.journey-layer').getAttribute('data-frame'),'0','Idle background must not advance the video');
-      await page.locator('.d-pause').evaluate(x=>x.click());
-      assert.equal(await page.locator('.d-pause').textContent(),'Retomar fundo');
+      await page.evaluate(()=>document.activeElement?.blur());
+      console.log('GEOMETRY '+id+' '+JSON.stringify(geometry));
+      await page.screenshot({path:'hero-'+id+'.png'});
+      if([1440,1366,390,320].includes(width)){const shot=await page.screenshot({type:'jpeg',quality:56});const b64=shot.toString('base64');for(let p=0;p<b64.length;p+=6000)console.log('HERO_CAPTURE '+id+' '+(p/6000)+' '+b64.slice(p,p+6000));}
+      await page.evaluate(()=>window.scrollTo({top:(document.querySelector('main').getBoundingClientRect().bottom+scrollY-innerHeight)*.55,behavior:'instant'}));
+      await page.waitForFunction(()=>Number(document.querySelector('.journey-layer').dataset.frame)>100,{},{timeout:15000});
+      await page.waitForFunction(()=>document.querySelector('.d-header').classList.contains('compact'));
+      await page.waitForFunction(()=>document.querySelector('.d-hero').dataset.ambientPaused==='true');
       assert.equal(await light.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
       await page.waitForTimeout(70);
       const paused=await light.evaluate(el=>getComputedStyle(el).transform);
@@ -108,22 +112,15 @@ const server=http.createServer((req,res)=>{
       await page.waitForTimeout(150);
       assert.equal(await light.evaluate(el=>getComputedStyle(el).transform),paused,'Pause must stop motion');
       assert.equal(await fluid.evaluate(el=>getComputedStyle(el).transform),fluidPaused,'Pause must stop fluid motion');
-      await page.evaluate(()=>document.activeElement?.blur());
-      console.log('GEOMETRY '+id+' '+JSON.stringify(geometry));
-      await page.screenshot({path:'hero-'+id+'.png'});
-      if([1440,1366,390,320].includes(width)){const shot=await page.screenshot({type:'jpeg',quality:56});const b64=shot.toString('base64');for(let p=0;p<b64.length;p+=6000)console.log('HERO_CAPTURE '+id+' '+(p/6000)+' '+b64.slice(p,p+6000));}
-      assert.equal(await page.locator('.d-hero').getAttribute('data-ambient-paused'),'true');
       assert.equal(await page.locator('.d-ambient i').evaluateAll(els=>els.every(e=>getComputedStyle(e).animationPlayState==='paused')),true);
-      await page.evaluate(()=>window.scrollTo({top:(document.querySelector('main').getBoundingClientRect().bottom+scrollY-innerHeight)*.55,behavior:'instant'}));
-      await page.waitForFunction(()=>Number(document.querySelector('.journey-layer').dataset.frame)>100,{},{timeout:15000});
-      await page.waitForFunction(()=>document.querySelector('.d-header').classList.contains('compact'));
       if(width===1366&&height===768){await page.waitForTimeout(450);const shot=await page.screenshot({type:'jpeg',quality:56});const b64=shot.toString('base64');for(let p=0;p<b64.length;p+=6000)console.log('HEADER_COMPACT '+(p/6000)+' '+b64.slice(p,p+6000));}
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       await page.waitForFunction(()=>document.querySelector('.journey-layer').dataset.frame==='0',{},{timeout:15000});
       await page.waitForFunction(()=>!document.querySelector('.d-header').classList.contains('compact'));
+      await page.waitForFunction(()=>document.querySelector('.d-hero').dataset.ambientPaused==='false');
       assert.equal(await page.locator('#hero-nav a[aria-current="page"]').getAttribute('href'),'#inicio');
       assert.deepEqual(errors,[]);
-      console.log('PASS '+width+'×'+height+': headline, CTA targets, menu, ambient pause, forward/reverse scroll and no overflow/errors');
+      console.log('PASS '+width+'×'+height+': headline, CTA targets, menu, automatic offscreen pause, forward/reverse scroll and no overflow/errors');
       await page.close();
     }
     const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
@@ -133,7 +130,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('.d-scene img').isVisible(),true);
     assert.equal(await page.locator('.d-ambient i').first().evaluate(el=>getComputedStyle(el).animationName),'none');
     assert.equal(await page.locator('.d-first').evaluate(el=>getComputedStyle(el).opacity),'1');
-    assert.equal(await page.locator('.d-pause').isVisible(),false);
+    assert.equal(await page.locator('.d-journey-controls button').count(),0);
     assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),'auto');
     assert.equal(await page.locator('.d-fluid-field :is(.d-fluid-wing,.d-fluid-droplet)').evaluateAll(els=>els.every(e=>getComputedStyle(e).animationName==='none')),true);
     assert.equal(await page.locator('.d-glass-rail').evaluate(el=>getComputedStyle(el,'::before').animationName),'none');
