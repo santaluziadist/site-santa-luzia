@@ -48,3 +48,6 @@ Logo e contato independentes, superfície central translúcida azul-perolada com
 
 ## Ações e transição do Hero D
 Botões sem setas ornamentais, mesma altura, raio 15px, Inter local; ação primária azul, secundária vidro claro. Faixa inferior editorial em três grupos (Nossa atuação, Explore a jornada nutricional, Nossas linhas), sem caixas concorrentes. Indicador de rolagem animado em formato de mouse, controle de pausa mantido, agrupamento mobile em duas linhas.
+
+## Cenário ambiente do Hero D
+Formas translúcidas inspiradas na fluidez da nutrição, duas fitas ópticas periféricas e três gotas discretas. Corredor central protegido por máscara, movimento lento independente do scroll, via transform/opacity; sem partículas em excesso, sem sobrepor conteúdo, pausa/reduced motion obrigatórios. Mobile reduz densidade decorativa.

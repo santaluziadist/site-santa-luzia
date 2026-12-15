@@ -50,3 +50,6 @@ Wireframe header-glass-prototipo.html aprovado. Implementação do menu flutuant
 
 ## F09 — ações e faixa de transição
 Header Glass c525ce089e1b570c5f9fb41a6cfcca009a278ff4: CI 49556291115 concluído com sucesso. Usuário solicitou refinar CTAs, retirar setas decorativas e organizar a faixa inferior. Aplicados botões azul e vidro secundário com mesma tipografia/altura, sem ícones, hierarquia de atuação/linhas e indicador de rolagem animado sem seta. Preservados destinos, pausa acessível, header, motor de jornada e demais seções. Faixa mobile em duas linhas, com jornada visível. Adicionados testes de alvos 44px, textos e destinos. Reteste e inspeção da nova versão pendentes.
+
+## F09 — cenário fluido ambiente
+Baseline 014a609c5af0ee0dc3bd0ed603fb7e04de9f2128; CI 49557311583 sucesso. Usuário aprovou a composição e pediu movimento contínuo no fundo. Adicionados dois planos SVG de fitas translúcidas e três pequenas formas de gota nas laterais, animados via transform/opacity, com máscara central, redução mobile, pausa existente e reduced motion. Sem novas bibliotecas ou mídias remotas; timeline e conteúdo intactos. Testes incluem mudança de transform, pausa, vídeo imóvel quando não há rolagem, contraste temporal de pixels e regressão existente. Medição real de performance e revisão visual final pendentes.

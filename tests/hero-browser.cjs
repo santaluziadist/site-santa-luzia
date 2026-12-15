@@ -57,6 +57,9 @@ const server=http.createServer((req,res)=>{
       assert.ok(geometry.r.height>=geometry.sceneHeight*1.25,'Initial subject too small: '+JSON.stringify(geometry));
       const light=page.locator('.d-ambient i').first();
       const before=await light.evaluate(el=>getComputedStyle(el).transform);
+      const fluid=page.locator('.d-fluid-right');
+      const fluidBefore=await fluid.evaluate(el=>getComputedStyle(el).transform);
+      assert.equal(await page.locator('.d-fluid-field').evaluate(el=>getComputedStyle(el).pointerEvents),'none');
       const checkPixels=width===1366&&height===768;
       const beforeShot=checkPixels?(await page.screenshot()).toString('base64'):null;
       await page.waitForTimeout(checkPixels?2200:1000);
@@ -72,12 +75,17 @@ const server=http.createServer((req,res)=>{
         assert.ok(diff.changed>.025&&diff.mean>.55,'Background changes are too weak: '+JSON.stringify(diff));
       }
       assert.notEqual(await light.evaluate(el=>getComputedStyle(el).transform),before,'Ambient is static');
+      assert.notEqual(await fluid.evaluate(el=>getComputedStyle(el).transform),fluidBefore,'Fluid layer is static');
+      assert.equal(await page.locator('.journey-layer').getAttribute('data-frame'),'0','Idle background must not advance the video');
       await page.locator('.d-pause').evaluate(x=>x.click());
       assert.equal(await light.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
       await page.waitForTimeout(70);
       const paused=await light.evaluate(el=>getComputedStyle(el).transform);
+      const fluidPaused=await fluid.evaluate(el=>getComputedStyle(el).transform);
+      assert.equal(await page.locator('.d-fluid-field :is(.d-fluid-wing,.d-fluid-droplet)').evaluateAll(els=>els.every(e=>getComputedStyle(e).animationPlayState==='paused')),true);
       await page.waitForTimeout(150);
       assert.equal(await light.evaluate(el=>getComputedStyle(el).transform),paused,'Pause must stop motion');
+      assert.equal(await fluid.evaluate(el=>getComputedStyle(el).transform),fluidPaused,'Pause must stop fluid motion');
       await page.evaluate(()=>document.activeElement?.blur());
       console.log('GEOMETRY '+id+' '+JSON.stringify(geometry));
       await page.screenshot({path:'hero-'+id+'.png'});
@@ -103,6 +111,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('.d-scene img').isVisible(),true);
     assert.equal(await page.locator('.d-ambient i').first().evaluate(el=>getComputedStyle(el).animationName),'none');
     assert.equal(await page.locator('.d-first').evaluate(el=>getComputedStyle(el).opacity),'1');
+    assert.equal(await page.locator('.d-fluid-field :is(.d-fluid-wing,.d-fluid-droplet)').evaluateAll(els=>els.every(e=>getComputedStyle(e).animationName==='none')),true);
     assert.equal(await page.locator('.d-glass-rail').evaluate(el=>getComputedStyle(el,'::before').animationName),'none');
     await page.close();
     console.log('PASS reduced motion');

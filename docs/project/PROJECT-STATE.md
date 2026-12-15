@@ -34,3 +34,6 @@ Protótipo frosted/liquid glass aprovado para implementação pelo usuário. Esc
 
 ## F09 — acabamento CTAs e transição
 Usuário aprovou direção do header e pediu ajustes pontuais de botões e faixa inferior. Implementação localizada na plan; header e jornada preservados. CI anterior passou, novo reteste pendente; G4 permanece pendente.
+
+## F09 — cenário ambiente
+Usuário aprovou a aparência após CTAs e faixa inferior, solicitando fundo mais vivo. Adicionados elementos fluidos laterais na plan; vídeo, header e demais composições intactos. CI anterior aprovado; nova validação pendente. G4 não autorizado.
