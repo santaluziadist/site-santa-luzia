@@ -45,12 +45,25 @@ const server=http.createServer((req,res)=>{
       assert.equal(await page.locator('.d-brand-names strong').count(),2);
       assert.equal(await page.locator('.d-header').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
       assert.equal(await page.locator('.d-header-contact span').count(),0);
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator('.d-skip').evaluate(e=>document.activeElement===e),true,'Skip link must be first');
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(()=>document.activeElement.id==='hero-stage');
+      await page.evaluate(()=>{document.activeElement.blur();window.scrollTo({top:0,behavior:'instant'});});
+      await page.waitForFunction(()=>document.querySelector('.journey-layer').dataset.frame==='0');
       if(width<=1000){await page.locator('.hero-menu-toggle').click();assert.equal(await page.locator('#hero-nav').isVisible(),true);assert.equal(await page.locator('#hero-nav .d-mobile-contact').getAttribute('href'),'#contato');await page.screenshot({path:'menu-'+id+'.png'});await page.keyboard.press('Escape');assert.equal(await page.locator('#hero-nav').isVisible(),false);assert.equal(await page.locator('.hero-menu-toggle').evaluate(e=>document.activeElement===e),true);}else{
         assert.equal(await page.locator('.d-glass-marker').isVisible(),true);
         const rail=await page.locator('.d-glass-rail').boundingBox(),brand=await page.locator('.d-header .brand').boundingBox(),contact=await page.locator('.d-header-contact').boundingBox();
         assert.ok(brand.x+brand.width<=rail.x&&rail.x+rail.width<=contact.x,'Header overlaps');
       }
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Horizontal overflow at '+width);
+      if(width===320){const a=await page.locator('.d-cta').boundingBox(),b=await page.locator('.d-catalog').boundingBox();assert.ok(Math.abs(a.y-b.y)<2,'Mobile CTAs must share a row');assert.ok(a.x+a.width<=b.x,'Mobile CTAs overlap');}
+      if(width===1366&&height===768||width===390){
+        await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+        const audit=await page.evaluate(async()=>{const r=await axe.run('.d-hero',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return {violations:r.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)})),incomplete:r.incomplete.map(v=>({id:v.id,nodes:v.nodes.length})),passes:r.passes.length};});
+        console.log('HERO_AXE '+width+' '+JSON.stringify(audit));
+        assert.equal(audit.violations.length,0,'Hero axe violations: '+JSON.stringify(audit.violations));
+      }
       const bounds=await page.locator('.d-hero').boundingBox();if(width>=1200)assert.ok(bounds.height<=await page.evaluate(()=>innerHeight+2),'Hero exceeds first screen: '+bounds.height);
       const geometry=await page.evaluate(()=>{const r=JSON.parse(document.querySelector('.journey-layer').dataset.drawRect),b=document.querySelector('.d-scene').getBoundingClientRect();return {r,sceneHeight:b.height,sceneCenter:b.top+b.height/2};});
       assert.ok(Math.abs(geometry.r.y+geometry.r.height*.32-geometry.sceneCenter)<3,'Initial subject optical center');
@@ -111,6 +124,8 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('.d-scene img').isVisible(),true);
     assert.equal(await page.locator('.d-ambient i').first().evaluate(el=>getComputedStyle(el).animationName),'none');
     assert.equal(await page.locator('.d-first').evaluate(el=>getComputedStyle(el).opacity),'1');
+    assert.equal(await page.locator('.d-pause').isVisible(),false);
+    assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),'auto');
     assert.equal(await page.locator('.d-fluid-field :is(.d-fluid-wing,.d-fluid-droplet)').evaluateAll(els=>els.every(e=>getComputedStyle(e).animationName==='none')),true);
     assert.equal(await page.locator('.d-glass-rail').evaluate(el=>getComputedStyle(el,'::before').animationName),'none');
     await page.close();

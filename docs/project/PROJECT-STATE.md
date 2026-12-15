@@ -37,3 +37,6 @@ Usuário aprovou direção do header e pediu ajustes pontuais de botões e faixa
 
 ## F09 — cenário ambiente
 Usuário aprovou a aparência após CTAs e faixa inferior, solicitando fundo mais vivo. Adicionados elementos fluidos laterais na plan; vídeo, header e demais composições intactos. CI anterior aprovado; nova validação pendente. G4 não autorizado.
+
+## F10 — refinamento final autorizado
+Hero D aprovado visualmente pelo usuário na revisão b0642ae327f5c732e44114cac95aa2e72ccdc77e; liberdade para corrigir defeitos sem solicitar aprovação a cada detalhe. Foco em 320px, acessibilidade e carregamento; axe e reteste do Hero acrescentados. Não avançar para outras seções nem promover main sem autorização. Mídia superior e auditoria de campo pendentes.
