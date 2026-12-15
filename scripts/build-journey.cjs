@@ -6,7 +6,7 @@ const root = path.resolve(__dirname, '..');
 const dist = path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
-const exclude = new Set(['node_modules', 'dist', 'scripts', 'package.json', 'package-lock.json', 'vercel.json', 'DESIGN.md', 'tests']);
+const exclude = new Set(['node_modules', 'dist', 'scripts', 'package.json', 'package-lock.json', 'vercel.json', 'DESIGN.md', 'tests', 'docs', 'AGENTS.md']);
 for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
   if (entry.name.startsWith('.') || exclude.has(entry.name)) continue;
   fs.cpSync(path.join(root, entry.name), path.join(dist, entry.name), { recursive: true });
