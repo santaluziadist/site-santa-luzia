@@ -20,7 +20,7 @@ const server=http.createServer((req,res)=>{
   const url=origin+(hasCinematic?'/site-anterior.html':'');
   try{
     if(hasCinematic){
-      for(const [width,height] of [[1440,900],[390,844],[320,650]]){
+      for(const [width,height] of [[1648,928],[1440,900],[1366,607],[390,844],[320,650]]){
         const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
         const errors=[];page.on('pageerror',e=>errors.push(e.message));
         await page.goto(origin,{waitUntil:'domcontentloaded'});
@@ -38,6 +38,16 @@ const server=http.createServer((req,res)=>{
         assert.equal(await page.locator('.media canvas').evaluate(el=>getComputedStyle(el).maskImage),'none','No rectangular fading mask');
         const matte=await page.locator('.media canvas').evaluate(el=>{const p=el.getContext('2d').getImageData(0,0,el.width,el.height).data;let bright=0,white=0;for(let i=0;i<p.length;i+=4){let lo=Math.min(p[i],p[i+1],p[i+2]),hi=Math.max(p[i],p[i+1],p[i+2]);if(lo>=225&&hi-lo<=15){bright++;if(lo===255)white++;}}return {bright,white};});
         assert.ok(matte.bright>0&&matte.white/matte.bright>.95,'Bright neutral matte normalized to white');
+        const hero=page.locator('.panel.hero');
+        assert.equal(await hero.locator('.hero-accent').textContent(),'clínica');
+        assert.equal(await page.locator('.hero-next').isVisible(),true);
+        assert.equal(await page.locator('.bottom').getAttribute('aria-hidden'),'false');
+        for(const sel of ['.hero .first','.hero .second','.hero .copy','.hero-next','.hero .primary','.hero .secondary']){
+          const box=await page.locator(sel).boundingBox();assert.ok(box&&box.x>=-1&&box.y>=-1&&box.x+box.width<=width+1&&box.y+box.height<=height+1,'Hero bounds '+sel+' '+width);
+        }
+        const cp=await hero.locator('.copy').boundingBox(),strip=await page.locator('.bottom').boundingBox();
+        assert.ok(cp.y+cp.height<=strip.y+2,'Copy overlaps feature strip '+width);
+        await page.screenshot({path:'hero-wireframe-'+width+'.png'});
         await page.locator('.chat-launch').click();
         assert.equal(await page.locator('#sl-chat').evaluate(el=>el.open),true);
         await page.locator('.chat-topic').first().click();
@@ -50,7 +60,7 @@ const server=http.createServer((req,res)=>{
         await page.locator('.stage').focus();
 
         for(const [i,f] of [24,65,97,136,173,239].entries()){
-          if(i>0)await page.keyboard.press('ArrowDown');
+          if(i===1)await page.locator('.hero-next').click();else if(i>1)await page.keyboard.press('ArrowDown');
           await page.waitForFunction(i=>document.querySelector('.stage').dataset.stop===String(i)&&document.querySelector('.stage').dataset.state==='paused',i);
           assert.equal(await page.locator('.stage').getAttribute('data-frame'),String(f));
           assert.equal(await page.locator('.panel.visible').count(),1);

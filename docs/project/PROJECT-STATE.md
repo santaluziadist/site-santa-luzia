@@ -61,3 +61,6 @@ Captura do usuário mostra retângulo residual e desvanecimento das bordas. Palc
 
 ## F04 — planejamento Hero de excelência (17/12/2026)
 Usuário solicitou planejar primeiro o Hero e corrigir a mídia no próximo incremento, sem ampliar produtos. Fonte metodológica passa a ser o mestre explícito 7psdigitaltech-eng/dev-website-informations- v0.13.0, revisão 8ac89947ec2f3c4a01ddf24ec340ad7dd29bb0a2; não modificar o mestre. Plano compacto em docs/project/HERO-EXCELLENCE-PLAN.md. G2/G3 da nova direção pendentes de mockups/aceite; baseline funcional preservada, main intacta. Nesta rodada somente documentação.
+
+## F07 — implementação do wireframe aprovado (17/12/2026)
+G2: usuário aprovou imagem Cinematic Editorial 1648×928, solicitou Hero idêntico e adiou alteração da mídia. Hero e aparência do header/chat apenas no estado 0, faixa inferior, CTA e avanço funcional adaptados ao wireframe. Motor e mídia inalterados. Demais painéis e diálogo de atendimento preservados. Sem indicador online sem fonte e sem chevron de submenu sem função. Testes e captura comparativa pendentes no commit. G3/aceite funcional e G4 pendentes, main intacta. Kit mestre v0.13 revisão 8ac89947ec2f3c4a01ddf24ec340ad7dd29bb0a2.

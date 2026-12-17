@@ -80,3 +80,6 @@ CI anterior 50067552785 concluído com sucesso. Captura do usuário evidenciou z
 
 ## F09 — emenda branca da animação
 Captura 1366×768 fornecida pelo usuário: fundo do quadro cinza-claro visível frente ao entorno. Normalização da matriz de pixels 640×360, preservação de cores saturadas, retirada da máscara e fundo #fff. Testes ajustados para branco do palco, máscara ausente, proporção original e pixels neutros normalizados. A correção pode clarear áreas neutras do produto; nitidez, custo de renderização e recortes intrínsecos da mídia permanecem limitações a avaliar visualmente. CI e inspeção de preview pendentes neste registro.
+
+## F07 — fidelidade ao wireframe aprovado
+Referência estática 1648×928 aprovada pelo usuário; implementação exclusivamente dos elementos de interface. Mídia atual 640×360 e processamento/escala preservados por solicitação de adiar alteração do vídeo. Critérios acrescidos em Chromium: bounds de componentes, não sobreposição copy/faixa, avanço pelo botão, 1648×928/1440×900/1366×607/390×844/320×650, regressão das seis pausas/chat. Skills web-implementation, studio-css/components/motion/responsive/browser-testing/design-system consultadas no mestre v0.13; build, CI e comparação visual pendentes neste registro. Não afirmar equivalência pixel a pixel.
