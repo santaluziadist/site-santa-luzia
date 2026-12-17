@@ -29,3 +29,15 @@ const poster=spawnSync(ffmpeg,['-hide_banner','-loglevel','error','-i',source,'-
 if(poster.status!==0||poster.error)throw Error('Unable to create journey poster');
 
 console.log('Journey atlas bytes: '+sheets.reduce((n,name)=>n+fs.statSync(path.join(target,name)).size,0));
+
+/* F07 experimental six-stop pilot; the approved vertical journey remains untouched. */
+const pilotSource=path.join(root,'assets','journey-pilot.mp4');
+if(fs.existsSync(pilotSource)){
+ const pilotTarget=path.join(dist,'assets','experimental-journey');
+ fs.mkdirSync(pilotTarget,{recursive:true});
+ const pilot=spawnSync(ffmpeg,['-hide_banner','-loglevel','error','-i',pilotSource,'-an','-vf','fps=24,scale=640:360,tile=3x2','-frames:v','40','-q:v','2','-y',path.join(pilotTarget,'sheet-%02d.jpg')],{stdio:'inherit'});
+ if(pilot.status!==0||pilot.error)throw Error('Unable to build experimental journey');
+ const count=fs.readdirSync(pilotTarget).filter(n=>/^sheet-\d\d\.jpg$/.test(n)).length;
+ if(count!==40)throw Error('Expected 40 experimental sheets, found '+count);
+ console.log('Experimental journey: 240 frames, 640x360, 24 fps.');
+}

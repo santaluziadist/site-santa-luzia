@@ -65,3 +65,6 @@ Baseline 5ce32d83f989c7484794a2940dd5fca131f02bd9: CI 49560638091 passou em sete
 
 ## Remoção do controle ambiente
 Por solicitação explícita do usuário, removido integralmente o controle de pausa/retomada ao lado do convite de rolagem, sem substituto visual ou controle oculto. Preservados movimento, composição, pausa automática fora do viewport/aba e prefers-reduced-motion. Testes adaptados para ausência do botão e pausa automática. A remoção do controle manual de animação contínua é uma limitação de acessibilidade (WCAG 2.2.2); não declarar conformidade plena. Reteste pendente.
+
+## 17/12/2026 — teste local do piloto em etapas
+Consulta documental: studio-orchestrator, studio-motion, studio-responsive, studio-architecture, studio-browser-testing, studio-accessibility e web-implementation na revisão 1eb1ad0ecffe5878cb290745c0580740835953b9. FFmpeg local gerou 40 atlas 3x2 do MP4 real. Chromium/Playwright local com os mesmos atlas incorporados via data URI (rede local bloqueada): seis pausas, retorno ao quadro 173, palco fixo e ausência de exceções JS em 1440x900; movimento reduzido, teclado e ausência de overflow em 1366x607, 390x844 e 320x844 passaram. Carregamento de atlas por HTTP, CI, desempenho de campo, toque físico e preview remoto pendentes de verificação. Sem nota de qualidade ou aprovação de produção.

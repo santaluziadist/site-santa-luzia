@@ -43,3 +43,6 @@ Hero D aprovado visualmente pelo usuário na revisão b0642ae327f5c732e44114cac9
 
 ## F09 — ajuste final de movimento periférico
 Usuário solicitou fundo mais discreto e fluido. Alteração exclusiva das regras CSS das fitas e gotas, preservando toda a composição. CI anterior 49559449795 aprovado, axe sem violações automáticas (contraste manual pendente); nova validação pendente. Main não autorizada.
+
+## F07 — piloto de navegação cinematográfica por etapas (17/12/2026)
+Usuário aprovou o comportamento do protótipo com seis pausas e solicitou maior fluidez e publicação de teste em plan. Rota isolada experiencia.html: intro automática, gesto único avança um intervalo, pausa e revela textos; reverso, toque e teclado. Quadros 24,65,97,136,173,239. Mídia temporária 640x360, 24 fps; conteúdo do piloto provisório. Ajuste de movimento: pré-decodificação de atlas adjacentes, interpolação temporal leve, desenho somente de quadro novo e transições de texto suavizadas. Index e seções atuais permanecem intactos; não publicar main. Próxima ação: homologar piloto e substituir a mídia quando corrigida.
