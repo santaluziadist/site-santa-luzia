@@ -41,3 +41,16 @@ if(fs.existsSync(pilotSource)){
  if(count!==40)throw Error('Expected 40 experimental sheets, found '+count);
  console.log('Experimental journey: 240 frames, 640x360, 24 fps.');
 }
+
+// F07: the approved six-stop experience is the homepage of the existing preview.
+// Keep the previous institutional page available for the next design iteration.
+const pilotPage = path.join(dist, 'experiencia.html');
+if (!fs.existsSync(pilotSource) || !fs.existsSync(pilotPage)) {
+  throw Error('Missing approved cinematic homepage assets');
+}
+fs.copyFileSync(path.join(dist, 'index.html'), path.join(dist, 'site-anterior.html'));
+const homepage = fs.readFileSync(pilotPage, 'utf8')
+  .replaceAll('href="index.html"', 'href="site-anterior.html"');
+fs.writeFileSync(pilotPage, homepage);
+fs.writeFileSync(path.join(dist, 'index.html'), homepage);
+console.log('Cinematic journey published at /; previous page preserved at /site-anterior.html.');
