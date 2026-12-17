@@ -52,3 +52,6 @@ Usuário gostou do incremento do Hero e solicitou eliminar aparência de demonst
 
 ## F09 — background integral e atendimento (17/12/2026)
 Usuário autorizou ampliar animação a todo background e desenvolver chat moderno. Canvas ocupa viewport, cover sem deformação, proteção de legibilidade somente nas pausas, mesmas seis paradas e motor. Atendimento comercial em diálogo nativo com identidade original, assuntos e mensagem editável encaminhada ao WhatsApp oficial mediante ação do visitante; sem bot, backend ou respostas simuladas. Chat oculto durante intro/transições. Escopo plan, main não autorizada.
+
+## F09 — correção de escala do vídeo (17/12/2026)
+Usuário rejeitou ampliação dos produtos no background; solicitou ampliar somente o fundo do vídeo. Restauradas dimensões e proporção central anteriores ao cover; fundo do palco estendido por cores neutras amostradas das bordas de cada quadro e máscara suave original. Removida a camada de proteção que acompanhava o cover. Chat, textos, seis pausas e navegação preservados. Escopo exclusivo plan.

@@ -74,3 +74,6 @@ Consultados documenta-o README e empresa/00,01,03,04,05 na revisão e1a693aaacb8
 
 ## F09 — background integral e atendimento (17/12/2026)
 Skills studio-components, studio-accessibility, studio-motion, studio-responsive e studio-css consultadas na revisão 1eb1ad0ecffe5878cb290745c0580740835953b9; contato e categorias confirmados em documenta-o. Testes acrescentados para dimensão do fundo, cover, abertura do diálogo, assunto, URL WhatsApp sem disparar mensagem, Escape e manutenção do frame. Execução CI e inspeção visual pendentes no momento do commit. Cover recorta mídia 16:9 em telas estreitas; avaliar enquadramento real e nitidez da fonte de 360p, sem alegar qualidade final de mídia.
+
+## F09 — correção de escala (17/12/2026)
+CI anterior 50067552785 concluído com sucesso. Captura do usuário evidenciou zoom excessivo dos produtos em cover. Corrigida composição sem aumentar a mídia; amostragem de 24x14 pixels e seleção de tons neutros claros nas extremidades, fallback branco. Teste atualizado para verificar dimensão do palco, proporção 16:9, limite original de escala e cor de fundo. Nova renderização e CI pendentes no commit; verificar uniformidade da emenda e recorte real em cada pausa.

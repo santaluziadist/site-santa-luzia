@@ -29,8 +29,12 @@ const server=http.createServer((req,res)=>{
         assert.equal(await page.locator('.stage').getAttribute('data-frame'),'24');
         assert.equal(await page.locator('.panel').count(),6);
         assert.equal(await page.locator('.after').count(),0);
-        const bg=await page.locator('.media').boundingBox();assert.ok(bg&&Math.abs(bg.width-width)<2&&Math.abs(bg.height-height)<2,'Full viewport background');
-        assert.equal(await page.locator('.media canvas').evaluate(el=>getComputedStyle(el).objectFit),'cover');
+        const bg=await page.locator('.stage').boundingBox(),media=await page.locator('.media').boundingBox();
+        assert.ok(bg&&Math.abs(bg.width-width)<2&&Math.abs(bg.height-height)<2,'Background fills viewport');
+        assert.ok(media&&Math.abs(media.width/media.height-16/9)<.02&&media.height<height,'Original video proportions and contained scale');
+        if(width>1000)assert.ok(media.width<=width*.59+2,'Original desktop video width');
+        assert.equal(await page.locator('.media canvas').evaluate(el=>getComputedStyle(el).objectFit),'contain');
+        assert.ok(await page.locator('.stage').evaluate(el=>el.style.getPropertyValue('--scene-top').length>0),'Neutral edge color is extended');
         await page.locator('.chat-launch').click();
         assert.equal(await page.locator('#sl-chat').evaluate(el=>el.open),true);
         await page.locator('.chat-topic').first().click();
