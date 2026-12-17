@@ -64,3 +64,6 @@ Usuário solicitou planejar primeiro o Hero e corrigir a mídia no próximo incr
 
 ## F07 — implementação do wireframe aprovado (17/12/2026)
 G2: usuário aprovou imagem Cinematic Editorial 1648×928, solicitou Hero idêntico e adiou alteração da mídia. Hero e aparência do header/chat apenas no estado 0, faixa inferior, CTA e avanço funcional adaptados ao wireframe. Motor e mídia inalterados. Demais painéis e diálogo de atendimento preservados. Sem indicador online sem fonte e sem chevron de submenu sem função. Testes e captura comparativa pendentes no commit. G3/aceite funcional e G4 pendentes, main intacta. Kit mestre v0.13 revisão 8ac89947ec2f3c4a01ddf24ec340ad7dd29bb0a2.
+
+## F09 — fidelidade ao Hero aprovado, rodada 2
+Baseline 44b3d47b90d1822bad420afbceaf7a845da3fe6a (CI 50072105161 sucesso); captura do usuário aprovou direção, pediu aproximação ao wireframe. Primeira pausa 20, demais 65/97/136/173/239 intactas. Foreground bege original sobre vídeo e sob UI, dissipação por frame ao sair, deslocamento óptico sem escala. Refinamentos de headline, tagline, vidro e navegação. MP4, chat interno e demais painéis preservados. Aguardam renderização, reteste e aceite. Kit mestre 8ac89947ec2f3c4a01ddf24ec340ad7dd29bb0a2. Main intacta.

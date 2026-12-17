@@ -26,7 +26,7 @@ const server=http.createServer((req,res)=>{
         await page.goto(origin,{waitUntil:'domcontentloaded'});
         await page.waitForFunction(()=>document.querySelector('.stage').dataset.state==='paused');
         await page.evaluate(()=>document.fonts.ready);
-        assert.equal(await page.locator('.stage').getAttribute('data-frame'),'24');
+        assert.equal(await page.locator('.stage').getAttribute('data-frame'),'20');
         assert.equal(await page.locator('.panel').count(),6);
         assert.equal(await page.locator('.after').count(),0);
         const bg=await page.locator('.stage').boundingBox(),media=await page.locator('.media').boundingBox();
@@ -40,6 +40,10 @@ const server=http.createServer((req,res)=>{
         assert.ok(matte.bright>0&&matte.white/matte.bright>.95,'Bright neutral matte normalized to white');
         const hero=page.locator('.panel.hero');
         assert.equal(await hero.locator('.hero-accent').textContent(),'clínica');
+        await page.locator('.hero-liquid').evaluate(el=>el.decode());
+        assert.equal(await page.locator('.hero-liquid').evaluate(el=>getComputedStyle(el).opacity),'1');
+        const liquid=await page.locator('.hero-liquid').boundingBox();assert.ok(liquid&&Math.abs(liquid.width-width)<2&&Math.abs(liquid.y+liquid.height-height)<2,'Foreground fills the lower viewport');
+        assert.equal(await page.locator('.hero-liquid').evaluate(el=>getComputedStyle(el).pointerEvents),'none');
         assert.equal(await page.locator('.hero-next').isVisible(),true);
         assert.equal(await page.locator('.bottom').getAttribute('aria-hidden'),'false');
         for(const sel of ['.hero .first','.hero .second','.hero .copy','.hero-next','.hero .primary','.hero .secondary']){
@@ -56,14 +60,15 @@ const server=http.createServer((req,res)=>{
         await page.screenshot({path:'chat-'+width+'.png'});
         await page.keyboard.press('Escape');
         assert.equal(await page.locator('#sl-chat').evaluate(el=>el.open),false);
-        assert.equal(await page.locator('.stage').getAttribute('data-frame'),'24');
+        assert.equal(await page.locator('.stage').getAttribute('data-frame'),'20');
         await page.locator('.stage').focus();
 
-        for(const [i,f] of [24,65,97,136,173,239].entries()){
+        for(const [i,f] of [20,65,97,136,173,239].entries()){
           if(i===1)await page.locator('.hero-next').click();else if(i>1)await page.keyboard.press('ArrowDown');
           await page.waitForFunction(i=>document.querySelector('.stage').dataset.stop===String(i)&&document.querySelector('.stage').dataset.state==='paused',i);
           assert.equal(await page.locator('.stage').getAttribute('data-frame'),String(f));
           assert.equal(await page.locator('.panel.visible').count(),1);
+          assert.equal(await page.locator('.hero-liquid').evaluate(el=>getComputedStyle(el).opacity),i===0?'1':'0','Foreground confined to Hero');
           assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
           assert.equal(await page.locator('.stage').getAttribute('data-media-error'),null);
           await page.screenshot({path:'cinematic-'+width+'-'+i+'.png'});

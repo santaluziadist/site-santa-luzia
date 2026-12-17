@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1648" height="470" viewBox="0 0 1648 470" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="deep" x1=".05" y1=".1" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fbf4e9"/><stop offset=".25" stop-color="#e7cfad"/><stop offset=".57" stop-color="#cda77c"/><stop offset=".8" stop-color="#ead7bf"/><stop offset="1" stop-color="#f6e8d3"/></linearGradient>
+ <linearGradient id="rear" x1=".15" y1=".1" x2=".6" y2="1"><stop stop-color="#fffdf8"/><stop offset=".21" stop-color="#f7e8d2"/><stop offset=".48" stop-color="#e6c59d"/><stop offset=".69" stop-color="#d3b18c"/><stop offset="1" stop-color="#f9eddd"/></linearGradient>
+ <linearGradient id="fold" x1=".03" y1=".04" x2=".63" y2=".85"><stop stop-color="#fffdf9"/><stop offset=".18" stop-color="#fef3e2"/><stop offset=".42" stop-color="#eed5b7"/><stop offset=".67" stop-color="#d2ae84"/><stop offset=".86" stop-color="#e2c8aa"/><stop offset="1" stop-color="#fdf2e0"/></linearGradient>
+ <linearGradient id="front" x1=".35" y1="0" x2=".63" y2="1"><stop stop-color="#fffaf1"/><stop offset=".14" stop-color="#f3dfc2"/><stop offset=".43" stop-color="#e1c19b"/><stop offset=".7" stop-color="#d4b18b"/><stop offset="1" stop-color="#e9d2b8"/></linearGradient>
+ <linearGradient id="right" x1=".7" y1="0" x2=".25" y2=".95"><stop stop-color="#fffefb"/><stop offset=".22" stop-color="#f6e5cd"/><stop offset=".51" stop-color="#d9b58c"/><stop offset=".77" stop-color="#f2dbc0"/><stop offset="1" stop-color="#fff8ed"/></linearGradient>
+ <linearGradient id="silk" x1="0" y1="0" x2=".9" y2=".8"><stop stop-color="#fff" stop-opacity=".98"/><stop offset=".4" stop-color="#fff7e8" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <radialGradient id="sheen"><stop stop-color="#fffdf8" stop-opacity=".85"/><stop offset="1" stop-color="#fffdf8" stop-opacity="0"/></radialGradient>
+ <filter id="soft" x="-.1" y="-.4" width="1.2" height="1.8"><feGaussianBlur stdDeviation="7"/></filter>
+ <filter id="fine" x="-.1" y="-.4" width="1.2" height="1.8"><feGaussianBlur stdDeviation="2.4"/></filter>
+ <clipPath id="sea"><path d="M0 209 C142 232 234 197 340 204 C482 211 555 259 711 263 C900 265 1009 212 1158 158 C1324 97 1497 45 1648 7 L1648 470 H0Z"/></clipPath>
+</defs>
+<g clip-path="url(#sea)">
+ <path d="M0 196 C150 233 260 179 378 207 C540 246 623 283 767 261 C985 229 1129 153 1296 99 C1458 48 1546 25 1648 0 V470 H0Z" fill="url(#rear)"/>
+ <path d="M-40 223 C138 257 258 190 402 235 C581 292 707 321 911 259 C1141 189 1380 124 1680 67 L1680 480 H-40Z" fill="url(#deep)"/>
+ <path d="M-30 235 C134 237 253 173 377 220 C533 280 612 303 744 307 C500 361 252 318 -30 372Z" fill="url(#fold)"/>
+ <path d="M-25 240 C125 241 260 185 378 228 C484 264 558 288 678 298 C543 304 447 280 353 251 C221 210 117 268 -25 276Z" fill="url(#silk)" filter="url(#fine)"/>
+ <path d="M1668 48 C1467 98 1335 153 1191 201 C1030 254 886 302 741 315 C939 355 1121 326 1311 263 C1460 214 1573 181 1668 154Z" fill="url(#right)"/>
+ <path d="M1658 66 C1441 126 1327 174 1162 224 C991 278 867 312 751 316 C929 328 1061 297 1212 248 C1365 199 1517 148 1658 105Z" fill="url(#silk)" filter="url(#soft)"/>
+ <path d="M-40 357 C121 317 204 283 358 316 C503 347 621 385 793 372 C951 360 1055 320 1190 307 C1370 290 1474 346 1680 267 V490 H-40Z" fill="url(#front)"/>
+ <path d="M-10 351 C147 313 247 285 382 324 C550 373 652 395 800 375 C925 358 1019 324 1145 314 C997 347 941 393 773 402 C611 411 513 384 369 349 C231 315 122 353 -10 385Z" fill="url(#silk)" filter="url(#soft)"/>
+ <path d="M-30 435 C147 392 277 404 401 431 C560 466 717 463 884 424 C1082 378 1238 341 1423 383 C1520 405 1590 406 1680 372 V490 H-30Z" fill="url(#fold)"/>
+ <path d="M-10 425 C165 388 286 403 414 431 C582 467 730 456 885 421 C1052 383 1223 347 1420 382 C1544 405 1599 399 1658 377" fill="none" stroke="#fff8ec" stroke-opacity=".75" stroke-width="10" filter="url(#soft)"/>
+ <ellipse cx="252" cy="280" rx="242" ry="65" fill="url(#sheen)" transform="rotate(-9 252 280)"/>
+ <ellipse cx="1444" cy="155" rx="283" ry="63" fill="url(#sheen)" transform="rotate(-19 1444 155)"/>
+ <ellipse cx="1045" cy="418" rx="350" ry="58" fill="url(#sheen)" transform="rotate(-9 1045 418)"/>
+</g>
+</svg>
