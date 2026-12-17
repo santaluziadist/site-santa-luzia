@@ -18,3 +18,6 @@ Marca: preservar logo e identidade azul/branca como referência de marca; compos
 - docs/project/QA.md: evidências e achados.
 ## Lacunas
 Não há validação final da direção atual. Conversão real, métricas de campo, licença e conteúdo de todos os ativos comerciais, funcionamento dos destinos externos e dados de produto devem ser confirmados conforme a tarefa. Não presumir homologação do kit ou execução de ferramentas externas.
+
+## Diretriz atual — 17/12/2026
+A experiência cinematográfica de seis pausas substitui o mapeamento linear anterior. Desenvolver o conteúdo e a estética como versão institucional final desde cada incremento, sem linguagem de demonstração, mantendo revisão em plan e autorização de main separada. Fontes de verdade: metodologia santaluziadist/dev-website-informations- (1eb1ad0ecffe5878cb290745c0580740835953b9) e conteúdo institucional santaluziadist/documenta-o (e1a693aaacb83cebe24f6685d72259660ced20fc), especialmente empresa/00, 01, 03, 04, 05. Usar fatos confirmados, não propostas ou alegações clínicas não verificadas. Não usar Work/Codex.

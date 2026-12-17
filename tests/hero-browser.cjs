@@ -15,8 +15,35 @@ const server=http.createServer((req,res)=>{
 (async()=>{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const browser=await chromium.launch({headless:true});
-  const url='http://127.0.0.1:'+server.address().port;
+  const origin='http://127.0.0.1:'+server.address().port;
+  const hasCinematic=fs.existsSync(path.join(root,'site-anterior.html'));
+  const url=origin+(hasCinematic?'/site-anterior.html':'');
   try{
+    if(hasCinematic){
+      for(const [width,height] of [[1440,900],[390,844],[320,650]]){
+        const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+        const errors=[];page.on('pageerror',e=>errors.push(e.message));
+        await page.goto(origin,{waitUntil:'domcontentloaded'});
+        await page.waitForFunction(()=>document.querySelector('.stage').dataset.state==='paused');
+        await page.evaluate(()=>document.fonts.ready);
+        assert.equal(await page.locator('.stage').getAttribute('data-frame'),'24');
+        assert.equal(await page.locator('.panel').count(),6);
+        assert.equal(await page.locator('.after').count(),0);
+        for(const [i,f] of [24,65,97,136,173,239].entries()){
+          if(i>0)await page.keyboard.press('ArrowDown');
+          await page.waitForFunction(i=>document.querySelector('.stage').dataset.stop===String(i)&&document.querySelector('.stage').dataset.state==='paused',i);
+          assert.equal(await page.locator('.stage').getAttribute('data-frame'),String(f));
+          assert.equal(await page.locator('.panel.visible').count(),1);
+          assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+          assert.equal(await page.locator('.stage').getAttribute('data-media-error'),null);
+          await page.screenshot({path:'cinematic-'+width+'-'+i+'.png'});
+        }
+        await page.keyboard.press('ArrowUp');
+        await page.waitForFunction(()=>document.querySelector('.stage').dataset.stop==='4');
+        assert.deepEqual(errors,[]);
+        await page.close();
+      }
+    }
     for(const [width,height] of [[1440,900],[1366,768],[1366,607],[1024,900],[768,844],[390,844],[320,844]]){
       const id=width===1366&&height===607?"1366-607":String(width);
       const page=await browser.newPage({viewport:{width,height}});
