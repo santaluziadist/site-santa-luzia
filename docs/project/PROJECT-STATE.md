@@ -58,3 +58,6 @@ Usuário rejeitou ampliação dos produtos no background; solicitou ampliar some
 
 ## F09 — emenda branca da animação
 Captura do usuário mostra retângulo residual e desvanecimento das bordas. Palco branco uniforme e composição de cada quadro normalizando pixels claros de baixa saturação para branco; máscara de recorte/fade removida. Mantida geometria central e chat. A fonte contém enquadramento próprio: não reconstruir objetos fora do quadro sem nova mídia. Plan exclusivamente.
+
+## F04 — planejamento Hero de excelência (17/12/2026)
+Usuário solicitou planejar primeiro o Hero e corrigir a mídia no próximo incremento, sem ampliar produtos. Fonte metodológica passa a ser o mestre explícito 7psdigitaltech-eng/dev-website-informations- v0.13.0, revisão 8ac89947ec2f3c4a01ddf24ec340ad7dd29bb0a2; não modificar o mestre. Plano compacto em docs/project/HERO-EXCELLENCE-PLAN.md. G2/G3 da nova direção pendentes de mockups/aceite; baseline funcional preservada, main intacta. Nesta rodada somente documentação.
