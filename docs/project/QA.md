@@ -77,3 +77,6 @@ Skills studio-components, studio-accessibility, studio-motion, studio-responsive
 
 ## F09 — correção de escala (17/12/2026)
 CI anterior 50067552785 concluído com sucesso. Captura do usuário evidenciou zoom excessivo dos produtos em cover. Corrigida composição sem aumentar a mídia; amostragem de 24x14 pixels e seleção de tons neutros claros nas extremidades, fallback branco. Teste atualizado para verificar dimensão do palco, proporção 16:9, limite original de escala e cor de fundo. Nova renderização e CI pendentes no commit; verificar uniformidade da emenda e recorte real em cada pausa.
+
+## F09 — emenda branca da animação
+Captura 1366×768 fornecida pelo usuário: fundo do quadro cinza-claro visível frente ao entorno. Normalização da matriz de pixels 640×360, preservação de cores saturadas, retirada da máscara e fundo #fff. Testes ajustados para branco do palco, máscara ausente, proporção original e pixels neutros normalizados. A correção pode clarear áreas neutras do produto; nitidez, custo de renderização e recortes intrínsecos da mídia permanecem limitações a avaliar visualmente. CI e inspeção de preview pendentes neste registro.

@@ -55,3 +55,6 @@ Usuário autorizou ampliar animação a todo background e desenvolver chat moder
 
 ## F09 — correção de escala do vídeo (17/12/2026)
 Usuário rejeitou ampliação dos produtos no background; solicitou ampliar somente o fundo do vídeo. Restauradas dimensões e proporção central anteriores ao cover; fundo do palco estendido por cores neutras amostradas das bordas de cada quadro e máscara suave original. Removida a camada de proteção que acompanhava o cover. Chat, textos, seis pausas e navegação preservados. Escopo exclusivo plan.
+
+## F09 — emenda branca da animação
+Captura do usuário mostra retângulo residual e desvanecimento das bordas. Palco branco uniforme e composição de cada quadro normalizando pixels claros de baixa saturação para branco; máscara de recorte/fade removida. Mantida geometria central e chat. A fonte contém enquadramento próprio: não reconstruir objetos fora do quadro sem nova mídia. Plan exclusivamente.

@@ -34,7 +34,10 @@ const server=http.createServer((req,res)=>{
         assert.ok(media&&Math.abs(media.width/media.height-16/9)<.02&&media.height<height,'Original video proportions and contained scale');
         if(width>1000)assert.ok(media.width<=width*.59+2,'Original desktop video width');
         assert.equal(await page.locator('.media canvas').evaluate(el=>getComputedStyle(el).objectFit),'contain');
-        assert.ok(await page.locator('.stage').evaluate(el=>el.style.getPropertyValue('--scene-top').length>0),'Neutral edge color is extended');
+        assert.equal(await page.locator('.stage').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
+        assert.equal(await page.locator('.media canvas').evaluate(el=>getComputedStyle(el).maskImage),'none','No rectangular fading mask');
+        const matte=await page.locator('.media canvas').evaluate(el=>{const p=el.getContext('2d').getImageData(0,0,el.width,el.height).data;let bright=0,white=0;for(let i=0;i<p.length;i+=4){let lo=Math.min(p[i],p[i+1],p[i+2]),hi=Math.max(p[i],p[i+1],p[i+2]);if(lo>=225&&hi-lo<=15){bright++;if(lo===255)white++;}}return {bright,white};});
+        assert.ok(matte.bright>0&&matte.white/matte.bright>.95,'Bright neutral matte normalized to white');
         await page.locator('.chat-launch').click();
         assert.equal(await page.locator('#sl-chat').evaluate(el=>el.open),true);
         await page.locator('.chat-topic').first().click();
