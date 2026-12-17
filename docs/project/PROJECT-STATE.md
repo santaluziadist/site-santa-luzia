@@ -49,3 +49,6 @@ Usuário aprovou o comportamento do protótipo com seis pausas e solicitou maior
 
 ## F09 — acabamento institucional da jornada (17/12/2026)
 Usuário gostou do incremento do Hero e solicitou eliminar aparência de demonstração, desenvolver cada incremento com padrão final e consultar os dois repositórios de referência. Página inicial da plan já usa experiencia.html no build; removido encerramento de demonstração, preservadas seis pausas e mídia, conteúdo dos cinco painéis restantes alinhado ao posicionamento real e refinamento tipográfico/espacial sem novos adornos. Link de portfólio mantém acesso à página institucional anterior. G4 pendente. Próxima ação: inspeção visual desktop/mobile, adaptar individualmente seções conforme aprovação, mantendo main intacta.
+
+## F09 — background integral e atendimento (17/12/2026)
+Usuário autorizou ampliar animação a todo background e desenvolver chat moderno. Canvas ocupa viewport, cover sem deformação, proteção de legibilidade somente nas pausas, mesmas seis paradas e motor. Atendimento comercial em diálogo nativo com identidade original, assuntos e mensagem editável encaminhada ao WhatsApp oficial mediante ação do visitante; sem bot, backend ou respostas simuladas. Chat oculto durante intro/transições. Escopo plan, main não autorizada.

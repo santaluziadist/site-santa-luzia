@@ -29,6 +29,19 @@ const server=http.createServer((req,res)=>{
         assert.equal(await page.locator('.stage').getAttribute('data-frame'),'24');
         assert.equal(await page.locator('.panel').count(),6);
         assert.equal(await page.locator('.after').count(),0);
+        const bg=await page.locator('.media').boundingBox();assert.ok(bg&&Math.abs(bg.width-width)<2&&Math.abs(bg.height-height)<2,'Full viewport background');
+        assert.equal(await page.locator('.media canvas').evaluate(el=>getComputedStyle(el).objectFit),'cover');
+        await page.locator('.chat-launch').click();
+        assert.equal(await page.locator('#sl-chat').evaluate(el=>el.open),true);
+        await page.locator('.chat-topic').first().click();
+        assert.ok((await page.locator('#chat-message').inputValue()).includes('cotação'));
+        assert.ok(decodeURIComponent(await page.locator('.chat-send').getAttribute('href')).includes('cotação'));
+        await page.screenshot({path:'chat-'+width+'.png'});
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('#sl-chat').evaluate(el=>el.open),false);
+        assert.equal(await page.locator('.stage').getAttribute('data-frame'),'24');
+        await page.locator('.stage').focus();
+
         for(const [i,f] of [24,65,97,136,173,239].entries()){
           if(i>0)await page.keyboard.press('ArrowDown');
           await page.waitForFunction(i=>document.querySelector('.stage').dataset.stop===String(i)&&document.querySelector('.stage').dataset.state==='paused',i);
