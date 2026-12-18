@@ -168,7 +168,56 @@ body:has(.stage[data-state="paused"][data-stop="0"]) .bottom{background:linear-g
 .stage .media canvas{mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
 .stage .hero-liquid{display:none}
 @media(max-width:700px){.stage .media{height:48svh;max-width:90vw;top:48%;translate:none}}
-</style></head><body><a class="skip" href="#stage">Ir para o conteúdo</a><a class="skip skip-end" href="#contato" data-stop="5">Ir ao final da jornada</a><header class="intro-hidden" inert><a href="#inicio" class="brand" data-stop="0" aria-label="Santa Luzia Distribuidora"><img src="assets/santa-luzia-symbol.png" width="36" height="36" alt=""><span>Santa Luzia<small>Distribuidora</small></span></a><nav id="nav" aria-label="Navegação principal"><a href="#inicio" data-stop="0">Início</a><a href="#produtos" data-stop="1">Produtos <svg class="hero-products-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></a><a href="#empresa" data-stop="2">A empresa</a><a href="#distribuicao" data-stop="3">Distribuição</a><a href="#instituicoes" data-stop="4">Instituições</a><a href="#contato" data-stop="5">Contato</a></nav><a class="contact" href="https://wa.me/5591992944871" target="_blank" rel="noopener"><span class="hero-contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.6a9 9 0 0 1-9.1 9 9 9 0 0 1-4.1-1L3 21l1.4-4.6a9 9 0 1 1 16.6-4.8Z"/><path d="M8 7.7c-.8.4-1.2 1.2-.9 2.3.5 2.4 3.8 5.6 6.2 6.2 1.2.3 2-.1 2.5-.9l.5-1-2.8-1.6-1 1c-1.4-.6-2.6-1.8-3.2-3.2l.9-.9-1.3-2.5Z"/></svg></span>Fale conosco</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu</button></header><main><section id="journey" aria-label="Jornada nutricional Santa Luzia"><div class="stage" id="stage" tabindex="-1"><div class="media" aria-hidden="true"><canvas width="720" height="1280"></canvas></div><img class="hero-liquid" src="assets/hero-liquid.svg" alt="" aria-hidden="true" width="1648" height="470" decoding="async"><article class="panel hero" id="inicio" aria-hidden="true" inert><h1 aria-label="Nutrição clínica para quem cuida de vidas."><span class="first"><span class="eyebrow">Distribuição especializada</span>Nutrição<br><span class="hero-accent">clínica</span></span><span class="second">para quem<br> cuida de <em>vidas.</em></span></h1><div class="copy"><p>Dietas enterais, nutrição oral e suplementos. Da rotina hospitalar ao cuidado em casa, com atendimento regional e apoio técnico.</p><div class="actions"><a class="primary" href="https://wa.me/5591992944871" target="_blank" rel="noopener">Fale com nossa equipe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="secondary" href="#produtos" data-stop="1">Ver produtos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 5v9l9 5 9-5V8m-9 5v9"/></svg></a></div></div></article><article class="panel other" id="produtos" aria-hidden="true" inert><div class="left"><h2>Nutrição para <em>cada necessidade.</em></h2></div><div class="right"><p>Dietas enterais em sistemas aberto e fechado, suplementos orais e fórmulas especializadas das linhas NVTRO e Prodiet.</p><div class="actions"><a class="secondary" href="site-anterior.html#produtos">Conheça o portfólio</a></div></div></article>
+
+/* Hero V2 visual-spec: approved cinematic-editorial mockup + user's exact liquid image. */
+.stage .hero-liquid{
+ display:block;
+ left:0;right:0;bottom:-2.5svh;top:auto;
+ width:100%;height:clamp(270px,48svh,560px);
+ object-fit:fill;object-position:center bottom;z-index:0;
+ opacity:var(--hero-liquid-opacity,0);
+ pointer-events:none;
+ transition:none;
+}
+.stage .media{
+ transform:translate(-50%,-50%) translateY(var(--hero-optical-shift,0px)) scale(var(--hero-figure-scale,1));
+ transform-origin:center center;
+}
+body:has(.stage[data-stop="0"]) header{isolation:isolate}
+body:has(.stage[data-stop="0"]) header::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ inset:clamp(9px,1.5svh,18px) clamp(18px,4.6vw,80px);
+ background:linear-gradient(125deg,rgba(255,255,255,.93),rgba(247,250,255,.79));
+ border:1px solid rgba(255,255,255,.9);
+ border-radius:999px;
+ box-shadow:0 12px 45px rgba(22,53,101,.075);
+ backdrop-filter:blur(20px) saturate(1.25);
+}
+.hero .first{top:20.5%}
+.hero .second{top:37%}
+.hero .copy{top:51%}
+body:has(.stage[data-stop="0"]) .bottom{
+ background:rgba(255,253,249,.62);
+ border-color:rgba(255,255,255,.98);
+ box-shadow:0 12px 35px rgba(140,98,45,.07),inset 0 1px 0 #fff;
+ backdrop-filter:blur(18px) saturate(1.15);
+}
+@media(max-width:1000px){
+ body:has(.stage[data-stop="0"]) header::before{inset:8px 12px}
+}
+@media(max-width:700px){
+ .stage .media{
+  transform:translate(-50%,-50%) translateY(var(--hero-mobile-optical-shift,0px)) scale(var(--hero-mobile-figure-scale,1));
+ }
+ .stage .hero-liquid{height:clamp(175px,31svh,270px);bottom:-1svh}
+ .hero .first{top:18%}
+ .hero .second{top:auto}
+ .hero .copy{top:auto}
+ body:has(.stage[data-stop="0"]) header::before{border-radius:28px;inset:7px 12px}
+}
+@media(prefers-reduced-motion:reduce){.stage .hero-liquid{transition:none}}
+
+</style></head><body><a class="skip" href="#stage">Ir para o conteúdo</a><a class="skip skip-end" href="#contato" data-stop="5">Ir ao final da jornada</a><header class="intro-hidden" inert><a href="#inicio" class="brand" data-stop="0" aria-label="Santa Luzia Distribuidora"><img src="assets/santa-luzia-symbol.png" width="36" height="36" alt=""><span>Santa Luzia<small>Distribuidora</small></span></a><nav id="nav" aria-label="Navegação principal"><a href="#inicio" data-stop="0">Início</a><a href="#produtos" data-stop="1">Produtos <svg class="hero-products-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></a><a href="#empresa" data-stop="2">A empresa</a><a href="#distribuicao" data-stop="3">Distribuição</a><a href="#instituicoes" data-stop="4">Instituições</a><a href="#contato" data-stop="5">Contato</a></nav><a class="contact" href="https://wa.me/5591992944871" target="_blank" rel="noopener"><span class="hero-contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.6a9 9 0 0 1-9.1 9 9 9 0 0 1-4.1-1L3 21l1.4-4.6a9 9 0 1 1 16.6-4.8Z"/><path d="M8 7.7c-.8.4-1.2 1.2-.9 2.3.5 2.4 3.8 5.6 6.2 6.2 1.2.3 2-.1 2.5-.9l.5-1-2.8-1.6-1 1c-1.4-.6-2.6-1.8-3.2-3.2l.9-.9-1.3-2.5Z"/></svg></span>Fale conosco</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu</button></header><main><section id="journey" aria-label="Jornada nutricional Santa Luzia"><div class="stage" id="stage" tabindex="-1"><div class="media" aria-hidden="true"><canvas width="720" height="1280"></canvas></div><img class="hero-liquid" src="assets/hero-liquid-sea.png" alt="" aria-hidden="true" width="1648" height="470" decoding="async"><article class="panel hero" id="inicio" aria-hidden="true" inert><h1 aria-label="Nutrição clínica para quem cuida de vidas."><span class="first"><span class="eyebrow">Distribuição especializada</span>Nutrição<br><span class="hero-accent">clínica</span></span><span class="second">para quem<br> cuida de <em>vidas.</em></span></h1><div class="copy"><p>Dietas enterais, nutrição oral e suplementos. Da rotina hospitalar ao cuidado em casa, com atendimento regional e apoio técnico.</p><div class="actions"><a class="primary" href="https://wa.me/5591992944871" target="_blank" rel="noopener">Fale com nossa equipe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="secondary" href="#produtos" data-stop="1">Ver produtos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 5v9l9 5 9-5V8m-9 5v9"/></svg></a></div></div></article><article class="panel other" id="produtos" aria-hidden="true" inert><div class="left"><h2>Nutrição para <em>cada necessidade.</em></h2></div><div class="right"><p>Dietas enterais em sistemas aberto e fechado, suplementos orais e fórmulas especializadas das linhas NVTRO e Prodiet.</p><div class="actions"><a class="secondary" href="site-anterior.html#produtos">Conheça o portfólio</a></div></div></article>
 <article class="panel other" id="empresa" aria-hidden="true" inert><div class="left"><h2>Uma parceria para <em>continuar o cuidado.</em></h2></div><div class="right"><p>Desde 2022, unimos nutrição clínica, abastecimento regional e relacionamento técnico para apoiar hospitais, clínicas e Home Care.</p></div></article>
 <article class="panel other" id="distribuicao" aria-hidden="true" inert><div class="left"><h2>Presença regional. <em>Cuidado mais próximo.</em></h2></div><div class="right"><p>Com base comercial em Belém, distribuímos a linha NVTRO com exclusividade no Pará, Maranhão, Piauí e Amapá.</p></div></article>
 <article class="panel other" id="instituicoes" aria-hidden="true" inert><div class="left"><h2>Do hospital <em>ao cuidado em casa.</em></h2></div><div class="right"><p>Atendimento a instituições de saúde, suporte técnico a nutricionistas e fornecimento para a continuidade da terapia nutricional no domicílio.</p></div></article>
@@ -206,7 +255,17 @@ function extendBackground(){
  ctx.putImageData(image,0,0);
 }
 // Blend the separate foreground and optical position with the actual journey frame.
-function composeHero(n){stage.style.setProperty('--hero-liquid-opacity','0');}
+function composeHero(n){
+ const smooth=x=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t);};
+ // The approved liquid overlay belongs only to the first, ingredient-focused hero.
+ const focus=1-smooth(Math.max(0,n-stops[0])/Math.min(34,stops[1]-stops[0]));
+ const sea=1-smooth(Math.max(0,n-stops[0])/Math.min(16,stops[1]-stops[0]));
+ stage.style.setProperty('--hero-liquid-opacity',sea.toFixed(3));
+ stage.style.setProperty('--hero-figure-scale',(1+1.55*focus).toFixed(3));
+ stage.style.setProperty('--hero-optical-shift',(33*focus).toFixed(2)+'svh');
+ stage.style.setProperty('--hero-mobile-figure-scale',(1+.16*focus).toFixed(3));
+ stage.style.setProperty('--hero-mobile-optical-shift',(3.5*focus).toFixed(2)+'svh');
+}
 let lastPaint=-1;
 function paint(n,loaded){if(n===lastPaint)return;const i=Math.floor(n/6),img=loaded.images[i-loaded.lo],k=n%6;if(!img)throw Error('Missing frame');ctx.drawImage(img,(k%2)*720,Math.floor(k/2)*1280,720,1280,0,0,720,1280);if(stops.includes(n))extendBackground();composeHero(n);lastPaint=n;frame=n;stage.dataset.frame=String(n);}
 function hideContent(){chatLaunch.hidden=true;panels.forEach(el=>{el.classList.remove('visible');el.setAttribute('aria-hidden','true');el.inert=true});bottom.classList.remove('visible');bottom.inert=true;bottom.setAttribute('aria-hidden','true');}
