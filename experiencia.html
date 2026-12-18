@@ -352,28 +352,16 @@ body:has(.stage[data-stop="0"]) .bottom .hero-fact small{font-size:1.01vw}
 }
 @media(prefers-reduced-motion:reduce){.hero .actions a,.hero-next,body:has(.stage[data-stop="0"]) nav a{transition:none}}
 
-/* Unified hero pass: coherent surfaces, typography, optical grading and interaction. */
+
+/* Final hero optical grade: preserve highlights and remove neutral backdrop without global dimming. */
 body:has(.stage[data-stop="0"]) .stage{background:#fff}
-body:has(.stage[data-stop="0"]) .stage .media{mix-blend-mode:multiply}
-body:has(.stage[data-stop="0"]) .stage .media canvas{filter:brightness(.91) contrast(1.08) saturate(1.28);mask-image:radial-gradient(ellipse 52% 50% at 50% 43%,#000 43%,#000e 64%,transparent 100%),linear-gradient(to bottom,transparent,#000 9%,#000 59%,transparent 91%);mask-composite:intersect}
-body:has(.stage[data-stop="0"]) .stage .hero-liquid{height:40svh;filter:saturate(.88) contrast(.98);mask-image:linear-gradient(to bottom,transparent,#000 36%)}
-body:has(.stage[data-stop="0"]) nav{background:linear-gradient(155deg,#fffdfd,#f4f8fbc4);border:1px solid #e3eaf3;box-shadow:0 6px 24px #1029420b,inset 0 1px 0 white}
-body:has(.stage[data-stop="0"]) .hero .primary{background:#075be8;box-shadow:0 6px 18px #075be825;border:1px solid #075be8}
-body:has(.stage[data-stop="0"]) .hero .secondary{background:#fff;border:1px solid #c5d6ec}
-body:has(.stage[data-state="paused"][data-stop="0"]) .bottom{background:linear-gradient(165deg,#ffffffc4 0%,#ffffff50 48%,#ffffff82 100%);border:1px solid #ffffffdf;box-shadow:0 12px 32px #60462014,inset 0 1px 1px #fff,inset 0 -1px 0 #ffffff70;backdrop-filter:blur(22px) saturate(1.08);border-radius:26px}
-.bottom .hero-fact+.hero-fact{border-left-color:#173b6326}
-.hero-next{background:#ffffffb8;border:1px solid #fff;box-shadow:0 5px 18px #10294213}
-@media(min-width:1001px) and (min-height:651px){
-.hero h1{font-size:min(7vw,12.3svh);font-weight:750;letter-spacing:-.045em;line-height:.94}
-.hero .first{top:20%;left:0}
-.hero .eyebrow{font-size:clamp(11px,1vw,16px);margin-bottom:3svh}
-.hero .copy{top:51%;width:28vw;font-size:clamp(14px,1.22vw,19px);line-height:1.48}
-.hero .second{top:37%;right:0;font-size:min(3.65vw,6.5svh)}
-.hero .actions a{min-height:6.1svh;padding-inline:1.25vw}
-body:has(.stage[data-state="paused"][data-stop="0"]) .bottom{left:7%;right:7%;height:9svh;bottom:10%}
-body:has(.stage[data-stop="0"]) .bottom .hero-fact strong{font-size:1.16vw}
-body:has(.stage[data-stop="0"]) .bottom .hero-fact small{font-size:1.02vw}
-}
+body:has(.stage[data-stop="0"]) .stage .media{mix-blend-mode:normal}
+body:has(.stage[data-stop="0"]) .stage .media canvas{filter:none;mask-image:radial-gradient(ellipse 52% 50% at 50% 43%,#000 45%,#000e 65%,transparent 100%),linear-gradient(to bottom,transparent,#000 9%,#000 60%,transparent 90%);mask-composite:intersect}
+body:has(.stage[data-stop="0"]) .stage .hero-liquid{height:40svh;filter:saturate(.94);mask-image:linear-gradient(to bottom,transparent,#000 35%)}
+body:has(.stage[data-stop="0"]) nav{background:#ffffffd9;border:1px solid #e3eaf3;box-shadow:0 6px 24px #1029420b}
+body:has(.stage[data-stop="0"]) .hero .primary{background:#075be8;box-shadow:0 6px 18px #075be825}
+body:has(.stage[data-state="paused"][data-stop="0"]) .bottom{background:linear-gradient(155deg,#ffffff80,#ffffff28);border:1px solid #ffffffdb;box-shadow:0 8px 24px #60462010,inset 0 1px 0 #fff;backdrop-filter:blur(12px) saturate(1.08);border-radius:22px}
+@media(min-width:1001px) and (min-height:651px){.hero h1{font-size:min(7vw,12.3svh);font-weight:750;letter-spacing:-.045em;line-height:.94}.hero .first{top:20%;left:0}.hero .copy{top:51%;width:28vw;font-size:clamp(14px,1.22vw,19px);line-height:1.48}.hero .second{top:37%;right:0;font-size:min(3.65vw,6.5svh)}body:has(.stage[data-state="paused"][data-stop="0"]) .bottom{left:7%;right:7%;height:9svh;bottom:10%}}
 @media(max-width:700px){body:has(.stage[data-stop="0"]) .stage .hero-liquid{height:30svh}}
 </style></head><body><a class="skip" href="#stage">Ir para o conteúdo</a><a class="skip skip-end" href="#contato" data-stop="6">Ir ao final da jornada</a><header class="intro-hidden" inert><a href="#inicio" class="brand" data-stop="0" aria-label="Santa Luzia Distribuidora"><img src="assets/santa-luzia-symbol.png" width="36" height="36" alt=""><span>Santa Luzia<small>Distribuidora</small></span></a><nav id="nav" aria-label="Navegação principal"><a href="#inicio" data-stop="0">Início</a><a href="#empresa" data-stop="1">Quem somos</a><a href="#instituicoes" data-stop="2">Parceiros</a><a href="#distribuicao" data-stop="3">Soluções</a><a href="#produtos" data-stop="4">Produtos</a><a href="#faq" data-stop="5">FAQ</a><a href="#contato" data-stop="6">Contato</a></nav><a class="contact" href="https://wa.me/5591992944871" target="_blank" rel="noopener"><span class="hero-contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.6a9 9 0 0 1-9.1 9 9 9 0 0 1-4.1-1L3 21l1.4-4.6a9 9 0 1 1 16.6-4.8Z"/><path d="M8 7.7c-.8.4-1.2 1.2-.9 2.3.5 2.4 3.8 5.6 6.2 6.2 1.2.3 2-.1 2.5-.9l.5-1-2.8-1.6-1 1c-1.4-.6-2.6-1.8-3.2-3.2l.9-.9-1.3-2.5Z"/></svg></span>Fale conosco</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu</button></header><main><section id="journey" aria-label="Jornada nutricional Santa Luzia"><div class="stage" id="stage" tabindex="-1"><div class="media" aria-hidden="true"><canvas width="720" height="1280"></canvas></div><img class="hero-liquid" src="assets/hero-liquid-sea.png" alt="" aria-hidden="true" width="1648" height="470" decoding="async"><article class="panel hero" id="inicio" aria-hidden="true" inert><h1 aria-label="Nutrição clínica para quem cuida de vidas."><span class="first"><span class="eyebrow">Distribuição especializada</span>Nutrição<br><span class="hero-accent">clínica</span></span><span class="second">para quem<br> cuida de <em>vidas.</em></span></h1><div class="copy"><p>Dietas enterais, nutrição oral e suplementos. Da rotina hospitalar ao cuidado em casa, com atendimento regional e apoio técnico.</p><div class="actions"><a class="primary" href="https://wa.me/5591992944871" target="_blank" rel="noopener">Fale com nossa equipe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="secondary" href="#produtos" data-stop="4">Ver produtos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 5v9l9 5 9-5V8m-9 5v9"/></svg></a></div></div></article><article class="panel other" id="empresa" aria-hidden="true" inert><div class="left"><h2>Uma parceria para <em>continuar o cuidado.</em></h2></div><div class="right"><p>Desde 2022, unimos nutrição clínica, abastecimento regional e relacionamento técnico para apoiar hospitais, clínicas e Home Care.</p></div></article>
 <article class="panel other" id="instituicoes" aria-hidden="true" inert><div class="left"><h2>Do hospital <em>ao cuidado em casa.</em></h2></div><div class="right"><p>Atendimento a instituições de saúde, suporte técnico a nutricionistas e fornecimento para a continuidade da terapia nutricional no domicílio.</p></div></article>
@@ -399,6 +387,22 @@ async function preload(from,to){const lo=Math.floor(Math.min(from,to)/6),hi=Math
 // Normalize the light neutral matte of each frame to the page's pure white.
 // Only bright, low-chroma pixels are corrected; saturated product colors stay intact.
 // One read/write per new frame, at the native 640 x 360 source resolution.
+// Grade the paused hero in source pixel space, preserving warm ingredients and shadow detail.
+function gradeHero(){
+ const im=ctx.getImageData(0,0,720,1280),p=im.data;
+ const smooth=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)};
+ for(let i=0;i<p.length;i+=4){
+  const r=p[i],g=p[i+1],b=p[i+2],lo=Math.min(r,g,b),hi=Math.max(r,g,b),ch=hi-lo;
+  const neutral=(1-smooth(8,30,ch))*smooth(165,238,lo);
+  const lift=neutral*.87;
+  const mean=(r+g+b)/3;
+  const sat=1+.20*(1-neutral);
+  p[i]=Math.min(255,Math.max(0,r+(r-mean)*(sat-1)+(255-r)*lift));
+  p[i+1]=Math.min(255,Math.max(0,g+(g-mean)*(sat-1)+(255-g)*lift));
+  p[i+2]=Math.min(255,Math.max(0,b+(b-mean)*(sat-1)+(255-b)*lift));
+ }
+ ctx.putImageData(im,0,0);
+}
 function extendBackground(){
  const image=ctx.getImageData(0,0,720,1280),p=image.data;
  for(let i=0;i<p.length;i+=4){
@@ -426,7 +430,7 @@ function composeHero(n){
  stage.style.setProperty('--hero-mobile-optical-shift',(3.5*focus).toFixed(2)+'svh');
 }
 let lastPaint=-1;
-function paint(n,loaded){if(n===lastPaint)return;const i=Math.floor(n/6),img=loaded.images[i-loaded.lo],k=n%6;if(!img)throw Error('Missing frame');ctx.drawImage(img,(k%2)*720,Math.floor(k/2)*1280,720,1280,0,0,720,1280);if(n!==stops[0]&&stops.includes(n))extendBackground();composeHero(n);lastPaint=n;frame=n;stage.dataset.frame=String(n);}
+function paint(n,loaded){if(n===lastPaint)return;const i=Math.floor(n/6),img=loaded.images[i-loaded.lo],k=n%6;if(!img)throw Error('Missing frame');ctx.drawImage(img,(k%2)*720,Math.floor(k/2)*1280,720,1280,0,0,720,1280);if(n===stops[0])gradeHero();else if(stops.includes(n))extendBackground();composeHero(n);lastPaint=n;frame=n;stage.dataset.frame=String(n);}
 function hideContent(){chatLaunch.hidden=true;panels.forEach(el=>{el.classList.remove('visible');el.setAttribute('aria-hidden','true');el.inert=true});bottom.classList.remove('visible');bottom.inert=true;bottom.setAttribute('aria-hidden','true');}
 function showContent(i){chatLaunch.hidden=true;const el=panels[i];el.classList.add('visible');el.setAttribute('aria-hidden','false');el.inert=false;bottom.classList.toggle('visible',i===0);bottom.inert=i!==0;bottom.setAttribute('aria-hidden',String(i!==0));header.classList.remove('intro-hidden');header.inert=false;[...nav.querySelectorAll('a')].forEach(a=>{if(Number(a.dataset.stop)===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});stage.dataset.stop=String(i);stage.dataset.state='paused';}
 function prune(){
