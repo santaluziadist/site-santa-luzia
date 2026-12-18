@@ -252,117 +252,45 @@ body:has(.stage[data-stop="0"]) .bottom .hero-fact strong{font-size:clamp(13px,1
 body:has(.stage[data-stop="0"]) .bottom .hero-fact small{font-size:clamp(11px,1.02vw,17px);color:#203e64}
 body:has(.stage[data-stop="0"]) .stage .hero-liquid{height:clamp(250px,45svh,520px)}
 }
-/* Reference geometry normalized to the approved 1648 x 928 composition. */
-body:has(.stage[data-stop="0"]) .stage{background:radial-gradient(ellipse at 52% 48%,#fff 25%,#faf9fb 78%,#f5f6fa 100%)}
-body:has(.stage[data-stop="0"]) .stage .media canvas{filter:contrast(1.08) saturate(1.12);mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
-body:has(.stage[data-stop="0"]) .stage .hero-liquid{filter:saturate(.9) contrast(.94);mask-image:none;object-fit:fill}
-body:has(.stage[data-stop="0"]) nav{box-shadow:0 14px 34px #193e8120,inset 0 1px 0 #fff;background:linear-gradient(145deg,#fffdfd,#f6f8fcbb)}
-body:has(.stage[data-stop="0"]) .hero .primary{background:linear-gradient(120deg,#008dff,#0059ed 45%,#062b8b);box-shadow:0 10px 25px #0055e32c,inset 0 1px 2px #ffffff80}
-@media(min-width:1001px) and (min-height:651px){
-.hero h1{font-size:min(7.05vw,12.5svh);font-weight:800;letter-spacing:-.065em;line-height:.9}
-.hero .first{top:21%;left:.2vw}
-.hero .eyebrow{font-size:1.18vw;margin-bottom:2.8svh;gap:1.7vw}
-.hero .second{top:37.5%;right:-1.4vw;font-size:min(3.95vw,7svh);line-height:1;letter-spacing:-.065em;border-left:3px solid #0065ed;padding-left:1.1vw}
-.hero .copy{top:50.7%;left:.2vw;width:29vw;font-size:1.29vw;line-height:1.29}
-.hero .copy p{margin-bottom:2.9svh}
-.hero .actions{gap:1.05vw}
-.hero .actions a{min-height:6.3svh;font-size:1.1vw;padding-inline:1.35vw}
-body:has(.stage[data-state="paused"][data-stop="0"]) .bottom{left:5.6%;right:5.6%;bottom:9.7%;height:9.5svh;padding:0 2vw;grid-template-columns:1fr 1.08fr .94fr;background:linear-gradient(135deg,#ffffffc9,#fff8f0a8);border:2px solid #ffffffed;box-shadow:0 9px 25px #9b784416}
-body:has(.stage[data-stop="0"]) .bottom .hero-fact strong{font-size:1.28vw;font-weight:750}
-body:has(.stage[data-stop="0"]) .bottom .hero-fact small{font-size:1.12vw}
-.bottom .hero-fact>svg{width:2.45vw;height:2.45vw;stroke-width:1.9}
-body:has(.stage[data-stop="0"]) .stage .hero-liquid{height:43svh;bottom:0}
-}
 
-/* Reference alignment: 16:9 baseline, hero only. */
-body:has(.stage[data-stop="0"]) .stage{background:radial-gradient(ellipse at 52% 48%,#fff 42%,#faf9fb 100%)}
-body:has(.stage[data-stop="0"]) .stage .media{mix-blend-mode:normal}
-body:has(.stage[data-stop="0"]) .stage .media canvas{filter:brightness(1.075) contrast(1.08) saturate(1.19);mask-image:linear-gradient(to right,transparent,#000 20%,#000 80%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
-body:has(.stage[data-stop="0"]) nav{box-shadow:0 12px 30px #193e8116,inset 0 1px 0 #fff}
-@media(min-width:1001px) and (min-height:651px){
-.hero .second{border-left:0;right:-.4vw;top:36.9%;padding-left:1.7vw}
-.hero .second::before{width:3px;left:4px;transform:skew(-15deg)}
-.hero .eyebrow{gap:1.8vw}
-.hero .copy{top:50.7%;width:29vw}
-.hero .actions a{padding-inline:1.2vw}
-body:has(.stage[data-state="paused"][data-stop="0"]) .bottom{background:linear-gradient(135deg,#ffffff9c,#fff8f075);backdrop-filter:blur(12px)}
-body:has(.stage[data-stop="0"]) .bottom .hero-fact strong{font-size:1.32vw}
-body:has(.stage[data-stop="0"]) .bottom .hero-fact small{font-size:1.15vw}
-body:has(.stage[data-stop="0"]) .stage .hero-liquid{height:44svh;filter:saturate(.94) contrast(.96)}
-}
-
-/* Requested hero corrections */
-.chat-launch{display:none!important}
-body:has(.stage[data-stop="0"]) .stage .media canvas{filter:brightness(1.015) contrast(1.13) saturate(1.55);mask-image:linear-gradient(to right,transparent,#000 23%,#000 77%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 65%,transparent 91%);mask-composite:intersect}
-body:has(.stage[data-stop="0"]) .stage .hero-liquid{mask-image:linear-gradient(to bottom,transparent 0%,#000 24%);filter:saturate(1.16) contrast(1.02)}
-body:has(.stage[data-state="paused"][data-stop="0"]) .bottom{background:linear-gradient(115deg,#ffffffd9,#ffffffa6);border:1px solid #ffffffde;box-shadow:0 8px 26px #1029420c;backdrop-filter:blur(20px) saturate(1.12);border-radius:22px}
-@media(min-width:1001px){body:has(.stage[data-stop="0"]) nav{gap:clamp(1px,.3vw,6px);padding-inline:clamp(7px,.8vw,14px)}body:has(.stage[data-stop="0"]) nav a{padding-inline:clamp(7px,.75vw,13px);white-space:nowrap}body:has(.stage[data-state="paused"][data-stop="0"]) .bottom{height:9svh;bottom:10%;grid-template-columns:1fr 1.12fr 1fr}body:has(.stage[data-stop="0"]) .bottom .hero-fact strong{font-size:1.18vw}body:has(.stage[data-stop="0"]) .bottom .hero-fact small{font-size:1.03vw}.bottom .hero-fact>svg{width:2.15vw;height:2.15vw}}
-
-/* Art direction refinement: preserve approved composition and journey. */
+/* Consolidated hero system — replaces six successive override blocks. */
 body:has(.stage[data-stop="0"]) .stage{background:#fff}
 body:has(.stage[data-stop="0"]) .stage .media{mix-blend-mode:multiply}
-body:has(.stage[data-stop="0"]) .stage .media canvas{filter:contrast(1.23) saturate(1.38);mask-image:radial-gradient(ellipse 52% 49% at 50% 46%,#000 48%,#000d 66%,transparent 100%),linear-gradient(to bottom,transparent,#000 10%,#000 60%,transparent 90%);mask-composite:intersect}
-body:has(.stage[data-stop="0"]) .stage .hero-liquid{filter:saturate(1.02) contrast(.98);mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 100%)}
-body:has(.stage[data-stop="0"]) nav{background:linear-gradient(135deg,#ffffffef,#f6f8fc9c);box-shadow:0 6px 24px #1029420b,inset 0 1px 0 #fff}
-body:has(.stage[data-state="paused"][data-stop="0"]) .bottom{background:linear-gradient(115deg,#ffffff70,#fffaf44d);border:1px solid #ffffffcf;box-shadow:0 8px 28px #59462a0c,inset 0 1px 0 #ffffffb0;backdrop-filter:blur(16px) saturate(1.05);border-radius:24px}
-.bottom .hero-fact+.hero-fact{border-left-color:#173b632b}
-.bottom .hero-fact strong{letter-spacing:-.018em}
-@media(min-width:1001px) and (min-height:651px){
-.hero h1{font-size:min(6.85vw,12.2svh);letter-spacing:-.047em;font-weight:760;line-height:.94}
-.hero .second{letter-spacing:-.045em;font-weight:400}
-body:has(.stage[data-stop="0"]) nav{gap:clamp(3px,.45vw,8px);padding-inline:clamp(10px,1vw,17px)}
-body:has(.stage[data-stop="0"]) nav a{font-size:clamp(12px,1.03vw,17px);padding-inline:clamp(8px,.8vw,14px)}
-body:has(.stage[data-state="paused"][data-stop="0"]) .bottom{height:9.2svh;left:6.4%;right:6.4%;bottom:10%}
-.bottom .hero-fact{gap:1.1vw}
-}
-
-/* Editorial redesign — clinical precision, restrained glass and continuous motion. */
-body:has(.stage[data-stop="0"]) .stage{background:#fff}
-body:has(.stage[data-stop="0"]) .stage .media{mix-blend-mode:multiply}
-body:has(.stage[data-stop="0"]) .stage .media canvas{filter:brightness(.96) contrast(1.28) saturate(1.42);mask-image:radial-gradient(ellipse 49% 48% at 50% 43%,#000 35%,#000e 58%,transparent 100%),linear-gradient(to bottom,transparent,#000 12%,#000 57%,transparent 84%);mask-composite:intersect}
-body:has(.stage[data-stop="0"]) .stage .hero-liquid{height:38svh;filter:saturate(.94) contrast(.97);mask-image:linear-gradient(to bottom,transparent,#000 35%)}
-body:has(.stage[data-stop="0"]) nav{background:#ffffffb8;border:1px solid #e5ebf3;box-shadow:0 5px 24px #10294208;backdrop-filter:blur(18px)}
-body:has(.stage[data-stop="0"]) nav a{transition:background .24s ease,color .24s ease,transform .24s ease}
+body:has(.stage[data-stop="0"]) .stage .media canvas{filter:none;mask-image:linear-gradient(to right,transparent,#000 20%,#000 80%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 62%,transparent 91%);mask-composite:intersect}
+body:has(.stage[data-stop="0"]) .stage .hero-liquid{height:39svh;filter:saturate(.96);mask-image:linear-gradient(to bottom,transparent,#000 32%)}
+body:has(.stage[data-stop="0"]) nav{background:#ffffffd9;border:1px solid #e3eaf3;box-shadow:0 6px 24px #1029420b;backdrop-filter:blur(18px)}
+body:has(.stage[data-stop="0"]) nav a{transition:background .24s ease,color .24s ease}
 body:has(.stage[data-stop="0"]) nav a:not([aria-current]):hover{background:#eaf3ff;color:#005ce5}
-body:has(.stage[data-state="paused"][data-stop="0"]) .bottom{background:linear-gradient(145deg,#ffffffa8,#ffffff38);border:1px solid #ffffffd9;box-shadow:0 12px 36px #654b2310,inset 0 1px 0 #fff;backdrop-filter:blur(24px) saturate(1.15);border-radius:18px}
-.bottom .hero-fact+.hero-fact{border-left-color:#173b6320}
-.bottom .hero-fact strong{font-weight:650;letter-spacing:-.015em}
-.hero-next{border:1px solid #ffffffc9;background:#ffffffa8;backdrop-filter:blur(12px);box-shadow:0 4px 18px #10294212;transition:background .25s ease,box-shadow .25s ease}
+body:has(.stage[data-stop="0"]) .hero .primary{background:#075be8;box-shadow:0 6px 18px #075be825}
+body:has(.stage[data-stop="0"]) .hero .secondary{background:#fff;border:1px solid #c5d6ec}
+body:has(.stage[data-state="paused"][data-stop="0"]) .bottom{background:linear-gradient(155deg,#ffffff9c,#ffffff45);border:1px solid #ffffffed;box-shadow:0 8px 28px #60462012,inset 0 1px 0 #fff;backdrop-filter:blur(18px) saturate(1.08);border-radius:24px}
+.bottom .hero-fact+.hero-fact{border-left-color:#173b6326}
+.bottom .hero-fact strong{font-weight:680;letter-spacing:-.015em}
+.hero-next{background:#ffffffc9;border:1px solid #fff;box-shadow:0 4px 18px #10294212;transition:background .25s ease}
 .hero-next svg{width:20px;height:20px;stroke-width:1.8}
-.hero-next:hover{background:#fff;box-shadow:0 6px 24px #10294220}
-.hero .actions a{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease}
-.hero .actions a:hover{transform:translateY(-2px)}
+.hero-next:hover{background:#fff}
+.chat-launch{display:none!important}
 @media(min-width:1001px) and (min-height:651px){
-.hero h1{font-size:min(6.65vw,11.9svh);font-weight:730;letter-spacing:-.042em;line-height:.96}
-.hero .first{top:22%;left:0}
-.hero .eyebrow{font-size:clamp(11px,.92vw,15px);letter-spacing:.18em;margin-bottom:2.6svh}
-.hero .copy{top:51%;width:28vw;font-size:clamp(14px,1.18vw,19px);line-height:1.5}
-.hero .second{top:36%;right:0;font-size:min(3.65vw,6.5svh);line-height:1.08;letter-spacing:-.035em}
-.hero .actions a{min-height:5.8svh;font-size:1.02vw}
-body:has(.stage[data-state="paused"][data-stop="0"]) .bottom{left:9%;right:9%;height:8.8svh;bottom:10.5%;padding-inline:1.5vw}
-body:has(.stage[data-stop="0"]) .bottom .hero-fact strong{font-size:1.13vw}
-body:has(.stage[data-stop="0"]) .bottom .hero-fact small{font-size:1.01vw}
+.hero h1{font-size:min(7vw,12.3svh);font-weight:750;letter-spacing:-.045em;line-height:.94}
+.hero .first{top:20%;left:0}
+.hero .eyebrow{font-size:clamp(11px,1vw,16px);margin-bottom:3svh}
+.hero .copy{top:51%;left:0;width:28vw;font-size:clamp(14px,1.22vw,19px);line-height:1.48}
+.hero .copy p{margin-bottom:2.9svh}
+.hero .second{top:37%;right:0;font-size:min(3.65vw,6.5svh);line-height:1.08;letter-spacing:-.035em;border-left:0;padding-left:1.7vw}
+.hero .second::before{width:3px;left:4px;transform:skew(-15deg)}
+.hero .actions{gap:1.05vw}
+.hero .actions a{min-height:6.1svh;padding-inline:1.25vw;font-size:1.05vw}
+body:has(.stage[data-stop="0"]) nav{gap:clamp(3px,.45vw,8px);padding-inline:clamp(10px,1vw,17px)}
+body:has(.stage[data-stop="0"]) nav a{font-size:clamp(12px,1.03vw,17px);padding-inline:clamp(8px,.8vw,14px);white-space:nowrap}
+body:has(.stage[data-state="paused"][data-stop="0"]) .bottom{left:7%;right:7%;height:9svh;bottom:10%;padding:0 1.5vw;grid-template-columns:1fr 1.12fr 1fr}
+body:has(.stage[data-stop="0"]) .bottom .hero-fact strong{font-size:1.16vw}
+body:has(.stage[data-stop="0"]) .bottom .hero-fact small{font-size:1.02vw}
+.bottom .hero-fact>svg{width:2.15vw;height:2.15vw}
 .hero-next{width:44px;height:44px;top:calc(100% + 10px)}
 }
 @media(max-width:700px){body:has(.stage[data-stop="0"]) .stage .hero-liquid{height:30svh}}
-@media(prefers-reduced-motion:no-preference){
-.hero.visible .first,.hero.visible .second,.hero.visible .copy{animation:editorial-reveal .65s cubic-bezier(.16,1,.3,1) both}
-.hero.visible .second{animation-delay:.06s}.hero.visible .copy{animation-delay:.12s}
-@keyframes editorial-reveal{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
-}
-@media(prefers-reduced-motion:reduce){.hero .actions a,.hero-next,body:has(.stage[data-stop="0"]) nav a{transition:none}}
-
-
-/* Final hero optical grade: preserve highlights and remove neutral backdrop without global dimming. */
-body:has(.stage[data-stop="0"]) .stage{background:#fff}
-body:has(.stage[data-stop="0"]) .stage .media{mix-blend-mode:normal}
-body:has(.stage[data-stop="0"]) .stage .media canvas{filter:none;mask-image:radial-gradient(ellipse 52% 50% at 50% 43%,#000 45%,#000e 65%,transparent 100%),linear-gradient(to bottom,transparent,#000 9%,#000 60%,transparent 90%);mask-composite:intersect}
-body:has(.stage[data-stop="0"]) .stage .hero-liquid{height:40svh;filter:saturate(.94);mask-image:linear-gradient(to bottom,transparent,#000 35%)}
-body:has(.stage[data-stop="0"]) nav{background:#ffffffd9;border:1px solid #e3eaf3;box-shadow:0 6px 24px #1029420b}
-body:has(.stage[data-stop="0"]) .hero .primary{background:#075be8;box-shadow:0 6px 18px #075be825}
-body:has(.stage[data-state="paused"][data-stop="0"]) .bottom{background:linear-gradient(155deg,#ffffff80,#ffffff28);border:1px solid #ffffffdb;box-shadow:0 8px 24px #60462010,inset 0 1px 0 #fff;backdrop-filter:blur(12px) saturate(1.08);border-radius:22px}
-@media(min-width:1001px) and (min-height:651px){.hero h1{font-size:min(7vw,12.3svh);font-weight:750;letter-spacing:-.045em;line-height:.94}.hero .first{top:20%;left:0}.hero .copy{top:51%;width:28vw;font-size:clamp(14px,1.22vw,19px);line-height:1.48}.hero .second{top:37%;right:0;font-size:min(3.65vw,6.5svh)}body:has(.stage[data-state="paused"][data-stop="0"]) .bottom{left:7%;right:7%;height:9svh;bottom:10%}}
-@media(max-width:700px){body:has(.stage[data-stop="0"]) .stage .hero-liquid{height:30svh}}
+@media(prefers-reduced-motion:no-preference){.hero.visible .first,.hero.visible .second,.hero.visible .copy{animation:editorial-reveal .55s cubic-bezier(.16,1,.3,1) both}.hero.visible .second{animation-delay:.05s}.hero.visible .copy{animation-delay:.1s}@keyframes editorial-reveal{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}}
+@media(prefers-reduced-motion:reduce){.hero-next,body:has(.stage[data-stop="0"]) nav a{transition:none}}
 </style></head><body><a class="skip" href="#stage">Ir para o conteúdo</a><a class="skip skip-end" href="#contato" data-stop="6">Ir ao final da jornada</a><header class="intro-hidden" inert><a href="#inicio" class="brand" data-stop="0" aria-label="Santa Luzia Distribuidora"><img src="assets/santa-luzia-symbol.png" width="36" height="36" alt=""><span>Santa Luzia<small>Distribuidora</small></span></a><nav id="nav" aria-label="Navegação principal"><a href="#inicio" data-stop="0">Início</a><a href="#empresa" data-stop="1">Quem somos</a><a href="#instituicoes" data-stop="2">Parceiros</a><a href="#distribuicao" data-stop="3">Soluções</a><a href="#produtos" data-stop="4">Produtos</a><a href="#faq" data-stop="5">FAQ</a><a href="#contato" data-stop="6">Contato</a></nav><a class="contact" href="https://wa.me/5591992944871" target="_blank" rel="noopener"><span class="hero-contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.6a9 9 0 0 1-9.1 9 9 9 0 0 1-4.1-1L3 21l1.4-4.6a9 9 0 1 1 16.6-4.8Z"/><path d="M8 7.7c-.8.4-1.2 1.2-.9 2.3.5 2.4 3.8 5.6 6.2 6.2 1.2.3 2-.1 2.5-.9l.5-1-2.8-1.6-1 1c-1.4-.6-2.6-1.8-3.2-3.2l.9-.9-1.3-2.5Z"/></svg></span>Fale conosco</a><button class="menu" aria-controls="nav" aria-expanded="false">Menu</button></header><main><section id="journey" aria-label="Jornada nutricional Santa Luzia"><div class="stage" id="stage" tabindex="-1"><div class="media" aria-hidden="true"><canvas width="720" height="1280"></canvas></div><img class="hero-liquid" src="assets/hero-liquid-sea.png" alt="" aria-hidden="true" width="1648" height="470" decoding="async"><article class="panel hero" id="inicio" aria-hidden="true" inert><h1 aria-label="Nutrição clínica para quem cuida de vidas."><span class="first"><span class="eyebrow">Distribuição especializada</span>Nutrição<br><span class="hero-accent">clínica</span></span><span class="second">para quem<br> cuida de <em>vidas.</em></span></h1><div class="copy"><p>Dietas enterais, nutrição oral e suplementos. Da rotina hospitalar ao cuidado em casa, com atendimento regional e apoio técnico.</p><div class="actions"><a class="primary" href="https://wa.me/5591992944871" target="_blank" rel="noopener">Fale com nossa equipe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="secondary" href="#produtos" data-stop="4">Ver produtos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 5v9l9 5 9-5V8m-9 5v9"/></svg></a></div></div></article><article class="panel other" id="empresa" aria-hidden="true" inert><div class="left"><h2>Uma parceria para <em>continuar o cuidado.</em></h2></div><div class="right"><p>Desde 2022, unimos nutrição clínica, abastecimento regional e relacionamento técnico para apoiar hospitais, clínicas e Home Care.</p></div></article>
 <article class="panel other" id="instituicoes" aria-hidden="true" inert><div class="left"><h2>Do hospital <em>ao cuidado em casa.</em></h2></div><div class="right"><p>Atendimento a instituições de saúde, suporte técnico a nutricionistas e fornecimento para a continuidade da terapia nutricional no domicílio.</p></div></article>
 <article class="panel other" id="distribuicao" aria-hidden="true" inert><div class="left"><h2>Presença regional. <em>Cuidado mais próximo.</em></h2></div><div class="right"><p>Com base comercial em Belém, distribuímos a linha NVTRO com exclusividade no Pará, Maranhão, Piauí e Amapá.</p></div></article>
@@ -394,9 +322,9 @@ function gradeHero(){
  for(let i=0;i<p.length;i+=4){
   const r=p[i],g=p[i+1],b=p[i+2],lo=Math.min(r,g,b),hi=Math.max(r,g,b),ch=hi-lo;
   const neutral=(1-smooth(8,30,ch))*smooth(165,238,lo);
-  const lift=neutral*.87;
+  const lift=neutral*.96;
   const mean=(r+g+b)/3;
-  const sat=1+.20*(1-neutral);
+  const sat=1+.42*(1-neutral);
   p[i]=Math.min(255,Math.max(0,r+(r-mean)*(sat-1)+(255-r)*lift));
   p[i+1]=Math.min(255,Math.max(0,g+(g-mean)*(sat-1)+(255-g)*lift));
   p[i+2]=Math.min(255,Math.max(0,b+(b-mean)*(sat-1)+(255-b)*lift));
